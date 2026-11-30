@@ -85,9 +85,9 @@ A interface web destinada à exploração do repositório de conhecimento foi co
 \subsection{Caminho de Prototipação}
 \label{sec-edugraph-prototipacao-caminho}
 
-A exploração visual produziu uma série de seis protótipos, designados de \texttt{html1} a \texttt{html6}, cada um representando um estágio de refinamento sobre o anterior. As decisões estéticas e de interação foram orientadas por uma curadoria de referências que não buscou reproduzir trabalhos existentes, mas extrair princípios aplicáveis ao contexto do repositório. Como referências de excelência em direção de arte e composição, foram observadas as premiações do portal \textit{The FWA}\footnote{Disponível em: \url{https://thefwa.com/awards}.} e o trabalho do estúdio \textit{Trionn}\footnote{Disponível em: \url{https://trionn.com/}.}, dos quais se depreenderam diretrizes relativas à hierarquia visual, ao uso de espaço em branco e à construção de uma narrativa de rolagem. Para componentes específicos, o desenho inspirou-se sobretudo em implementações de código aberto da plataforma CodePen, estudadas e adaptadas ao contexto do projeto: a seção de cartões apoiou-se em implementações de referência de efeitos de cartão\footnote{Disponíveis em: \url{https://codepen.io/vii120/pen/VYmmdMK}, \url{https://codepen.io/vii120/pen/wBooYGr} e \url{https://codepen.io/nassimberrada/pen/EayPjpM}.}, e o tratamento dos botões derivou de uma implementação dedicada a microinterações\footnote{Disponível em: \url{https://codepen.io/Umer_Farooq/pen/eYJgKGN}.}. Tais referências serviram de ponto de partida conceitual, tendo sido reescritas e adaptadas à paleta, à tipografia e à semântica do projeto.
+A exploração visual produziu seis protótipos, de \texttt{html1} a \texttt{html6}, cada um refinando o anterior. As decisões estéticas e de interação foram orientadas por uma curadoria de referências, usadas para extrair princípios, e não para reproduzir trabalhos existentes. Das premiações do portal \textit{The FWA}\footnote{Disponível em: \url{https://thefwa.com/awards}.} e do trabalho do estúdio \textit{Trionn}\footnote{Disponível em: \url{https://trionn.com/}.} vieram diretrizes de hierarquia visual, de uso do espaço em branco e de narrativa de rolagem. Para componentes específicos, o desenho partiu de implementações de código aberto da plataforma CodePen: a seção de cartões, de efeitos de cartão\footnote{Disponíveis em: \url{https://codepen.io/vii120/pen/VYmmdMK}, \url{https://codepen.io/vii120/pen/wBooYGr} e \url{https://codepen.io/nassimberrada/pen/EayPjpM}.}, e o tratamento dos botões, de uma implementação dedicada a microinterações\footnote{Disponível em: \url{https://codepen.io/Umer_Farooq/pen/eYJgKGN}.}. Essas referências foram reescritas e adaptadas à paleta, à tipografia e à semântica do projeto.
 
-A passagem de um protótipo ao seguinte foi guiada por objetivos de design explícitos. As primeiras iterações concentraram-se em tornar a interface mais dinâmica, introduzindo elementos de movimento e resposta à interação do usuário. O destaque era a visualização central da página inicial, na qual as áreas do conhecimento da BNCC revelavam as suas conexões com os pilares do Pensamento Computacional à medida que o usuário interagia com elas. Incorporaram-se, ainda, microinterações de realce, transições suaves entre estados, uma legenda com os tipos de relação do grafo ilustrativo, como \textit{base para}, \textit{compõe}, \textit{fundamenta}, \textit{alimenta} e \textit{orienta}, e uma faixa em movimento contínuo com nomes de matérias e de temas da Computação (Figura~\ref{fig-prototipo-inicial}).
+As primeiras iterações buscaram tornar a interface mais dinâmica, com movimento e resposta à interação do usuário. O destaque era a visualização central da página inicial, em que as áreas do conhecimento da BNCC revelavam as suas conexões com os pilares do Pensamento Computacional à medida que o usuário interagia com elas, acompanhada de microinterações de realce, transições suaves, uma legenda com os tipos de relação do grafo ilustrativo, como \textit{base para} e \textit{compõe}, e uma faixa em movimento contínuo com nomes de matérias e de temas da Computação (Figura~\ref{fig-prototipo-inicial}).
 
 \begin{figure}[H]
     \centering
@@ -96,9 +96,9 @@ A passagem de um protótipo ao seguinte foi guiada por objetivos de design expl�
     \label{fig-prototipo-inicial}
 \end{figure}
 
-A etapa seguinte teve por objetivo conferir à interface um caráter mais profissional e, sobretudo, reposicionar a sua identidade: afastá-la da estética predominantemente tecnológica e aproximá-la do universo do ensino. Essa reorientação foi central, dado que o público-alvo do repositório são professores da educação básica, e não desenvolvedores. A interface inicial apoiava-se em uma paleta fria, ancorada em um verde de matiz tecnológico e em cinzas neutros característicos de produtos de \textit{software}. A busca por uma aparência mais acolhedora motivou o abandono progressivo desse repertório em favor de tons mais cálidos e de uma linguagem visual associada ao texto impresso. Nessa etapa, incorporou-se também um recurso de acessibilidade voltado ao ajuste do tamanho da fonte, coerente com a natureza educacional da ferramenta e com a acessibilidade do seu público.
+A etapa seguinte buscou um caráter mais profissional e, sobretudo, aproximar a identidade da interface do universo do ensino, afastando-a da estética tecnológica, já que o público do repositório são professores da educação básica, e não desenvolvedores. A paleta fria do início, ancorada em um verde de matiz tecnológico e em cinzas neutros, deu lugar a tons mais cálidos e a uma linguagem visual associada ao texto impresso, e entrou o ajuste do tamanho da fonte, recurso de acessibilidade coerente com a natureza educacional da ferramenta.
 
-Essa reorientação consolidou-se na adoção de uma identidade visual de inspiração editorial. A paleta foi reconstruída em torno de um fundo de tom papel, complementado por um verde mais quente como cor de destaque e por um acento em ocre dourado. A tipografia foi inteiramente revista: uma fonte serifada passou a conduzir títulos e citações, conferindo um tom literário, enquanto uma fonte sem serifa de desenho humanista assumiu os textos correntes; a fonte monoespaçada foi reduzida a um papel acessório, limitado a rótulos. No plano estrutural, o protótipo deixou de ser uma página única de apresentação e passou a articular uma sequência de seções narrativas --- a visualização das conexões, a rede de relações de cada área, indicadores numéricos do repositório, os depoimentos de professores e um explorador de habilidades por série ---, convertendo a página em um percurso de leitura que conduzia o usuário do conceito geral até pontos de entrada concretos no repositório (Figura~\ref{fig-prototipo-intermediario}).
+Essa reorientação consolidou-se em uma identidade visual de inspiração editorial: um fundo de tom papel, um verde mais quente como cor de destaque e um acento em ocre dourado; uma fonte serifada nos títulos e nas citações, uma fonte sem serifa de desenho humanista nos textos correntes e a fonte monoespaçada apenas nos rótulos. No plano estrutural, o protótipo deixou de ser uma página única de apresentação e passou a encadear seções narrativas --- a visualização das conexões, a rede de relações de cada área, indicadores numéricos do repositório, os depoimentos de professores e um explorador de habilidades por série ---, conduzindo o usuário do conceito geral até pontos de entrada concretos no repositório (Figura~\ref{fig-prototipo-intermediario}).
 
 \begin{figure}[H]
     \centering
@@ -107,14 +107,14 @@ Essa reorientação consolidou-se na adoção de uma identidade visual de inspir
     \label{fig-prototipo-intermediario}
 \end{figure}
 
-A seção de cartões foi o elemento que demandou o maior número de iterações. O objetivo perseguido foi alcançar uma apresentação que tratasse cada cartão como uma peça em exposição, à maneira de um museu, com ênfase no enquadramento, no espaçamento generoso e na valorização individual de cada item. As implementações de referência estudadas na plataforma CodePen forneceram o vocabulário de efeitos de cartão que serviu de base, sucessivamente adaptado. O resultado, mantido no site, materializa essa metáfora por meio de uma interação de rolagem em camadas sobrepostas: a camada de depoimentos, em primeiro plano, desliza progressivamente para revelar, ao fundo, o explorador de habilidades por série. Os cartões adotam o tom editorial do conjunto, com a citação composta em fonte serifada e em itálico, separada da identificação do autor por um filete fino, em uma composição que privilegia a legibilidade e a sobriedade.
+A seção de cartões foi a que exigiu mais iterações. O objetivo era tratar cada cartão como uma peça em exposição, à maneira de um museu, com enquadramento e espaçamento generosos. O resultado, mantido no site, é uma rolagem em camadas: a camada de depoimentos, em primeiro plano, desliza para revelar, ao fundo, o explorador de habilidades por série. Os cartões seguem o tom editorial do conjunto, com a citação em fonte serifada e itálica, separada da identificação do autor por um filete fino.
 
 \subsection{Protótipo Final}
 \label{sec-edugraph-prototipacao-final}
 
-A última iteração consolidou as decisões acumuladas em uma versão final, que reuniu a identidade visual definitiva, o suporte a um modo de exibição escuro e a incorporação da identidade institucional do laboratório responsável pelo trabalho. Essa versão encerrou o ciclo de exploração em HTML e estabeleceu a referência visual que foi transposta para os componentes da aplicação em React.
+A última iteração reuniu a identidade visual definitiva, o modo de exibição escuro e a identidade institucional do laboratório responsável pelo trabalho, encerrando o ciclo de exploração em HTML e servindo de referência para os componentes em React.
 
-A paleta da versão final foi reconstruída a partir de uma referência cromática extraída do universo do tênis, articulando dois repertórios visuais complementares: o do torneio de Roland-Garros e o da marca Lacoste. Do primeiro deriva o tom de terracota associado ao saibro das quadras (\textit{terre battue}), empregado como cor quente de destaque; do segundo, o verde de matiz profundo característico da marca, somado ao marfim, que conferem sobriedade e elegância ao conjunto. A composição organizava-se, assim, em torno de um fundo em tom marfim, de verdes em duas intensidades --- um verde escuro para elementos estruturais e um verde mais vivo para realces --- e de um terracota terroso para acentos pontuais. A Figura~\ref{fig-prototipo-final} apresenta a interface resultante em seu modo de exibição claro. A tipografia consolidada nas etapas anteriores foi mantida, e, reforçando a metáfora central do projeto, a versão final das telas de entrar e de criar conta incorporou um plano de fundo animado composto por uma rede de partículas que se deslocam e se conectam dinamicamente, evocando visualmente a estrutura de um grafo vivo.
+A paleta final partiu de uma referência ao universo do tênis: do torneio de Roland-Garros veio o terracota do saibro das quadras (\textit{terre battue}), usado como cor quente de destaque, e da marca Lacoste, o verde profundo e o marfim. A composição organizava-se em torno de um fundo marfim, de verdes em duas intensidades --- um escuro para os elementos estruturais e um mais vivo para os realces --- e do terracota para acentos pontuais (Figura~\ref{fig-prototipo-final}). A tipografia foi mantida, e as telas de entrar e de criar conta ganharam um fundo animado, uma rede de partículas que se deslocam e se conectam, como um grafo vivo.
 
 \begin{figure}[H]
     \centering
@@ -123,7 +123,7 @@ A paleta da versão final foi reconstruída a partir de uma referência cromáti
     \label{fig-prototipo-final}
 \end{figure}
 
-A passagem do protótipo para o React foi feita por partes e com fidelidade ao que tinha sido aprovado: cada trecho da interface foi transposto com as mesmas medidas, cores, fontes e tempos de animação do protótipo, e cada desvio consciente foi anotado no próprio código, com a sua justificativa. Os desvios foram poucos. A página de grafos, cujo protótipo só tinha o tema claro, ganhou o tema escuro, como o resto do site. As telas de entrar e de criar conta, que no protótipo eram uma camada sobre a página inicial, viraram páginas, com o mesmo cabeçalho das demais e um cartão translúcido, que deixa ver o fundo animado (Seção~\ref{sec-edugraph-contas}).
+A passagem do protótipo para o React foi feita por partes, com fidelidade ao que tinha sido aprovado: as mesmas medidas, cores, fontes e tempos de animação, com cada desvio consciente anotado no código. Os desvios foram poucos: a página de grafos, cujo protótipo só tinha o tema claro, ganhou o tema escuro, e as telas de conta, que eram uma camada sobre a página inicial, viraram páginas, com o cabeçalho das demais e um cartão translúcido que deixa ver o fundo animado (Seção~\ref{sec-edugraph-contas}).
 
 
 %%% Início de seção. %%%
@@ -325,9 +325,9 @@ O rodapé (Figura~\ref{fig-rodape}) fecha todas as páginas em três faixas. Na 
 \section{Página Inicial}
 \label{sec-edugraph-inicial}
 
-A página inicial é a porta de entrada do EduGraph e foi construída como um percurso de leitura, como no protótipo (Seção~\ref{sec-edugraph-prototipacao}): conforme o professor rola a página, cada seção apresenta uma parte da proposta, até levá-lo ao grafo da sua turma. São cinco seções --- a abertura, o globo de conexões, os números, os depoimentos e as turmas ---, e quase todas reagem à rolagem ou ao \textit{mouse}.
+A página inicial é a porta de entrada do EduGraph e foi construída como um percurso de leitura, como no protótipo (Seção~\ref{sec-edugraph-prototipacao}): conforme o professor rola a página, as suas cinco seções --- a abertura, o globo de conexões, os números, os depoimentos e as turmas --- apresentam a proposta até levá-lo ao grafo da sua turma, e quase todas reagem à rolagem ou ao \textit{mouse}.
 
-A abertura (Figura~\ref{fig-home-hero}) apresenta a proposta logo de início. À esquerda ficam o rótulo ``BNCC~$\cdot$~Pensamento Computacional'', o título ``Conhecimento \textit{conectado.}'' e um parágrafo que convida o professor a ver como cada habilidade se liga às matérias que ele já ensina. À direita, dois caminhos, separados por um ``ou'': o botão ``Criar conta gratuita'', sob o convite ``Junte-se à comunidade'', e o botão ``Entrar'', para quem já tem conta.
+A abertura (Figura~\ref{fig-home-hero}) traz, à esquerda, o título ``Conhecimento \textit{conectado.}'' e um parágrafo que convida o professor a ver como cada habilidade se liga às matérias que ele já ensina e, à direita, dois caminhos separados por um ``ou'': ``Criar conta gratuita'' e ``Entrar''.
 
 \begin{figure}[H]
     \centering
@@ -336,15 +336,13 @@ A abertura (Figura~\ref{fig-home-hero}) apresenta a proposta logo de início. À
     \label{fig-home-hero}
 \end{figure}
 
-Logo abaixo, a seção ``Cada matéria tem sua rede.'' traz o efeito mais marcante da página: um globo de nós que ilustra a ideia do EduGraph, com matérias, como Matemática, Ciências e Português, e conceitos da Computação, como Algoritmo, Lógica e Abstração, ligados entre si (Figura~\ref{fig-home-globo}). O globo é desenhado em SVG e funciona em três tempos.
+Logo abaixo, a seção ``Cada matéria tem sua rede.'' traz o efeito mais marcante da página: um globo de nós, desenhado em SVG, que liga matérias, como Matemática e Ciências, a conceitos da Computação, como Algoritmo e Lógica (Figura~\ref{fig-home-globo}). Ele funciona em três tempos:
 
 \begin{enumerate}
-    \item \textbf{O giro.} Quando a seção chega ao topo, ela fica presa na tela, com o recurso \textit{sticky} do CSS, enquanto o professor percorre uma área de rolagem quase três vezes mais alta que a janela. Nesse trecho, em vez de a página subir, a rolagem faz o globo dar uma volta completa em torno do próprio eixo. Para isso, um laço com o \texttt{requestAnimationFrame} mede, a cada quadro, quanto do trecho já foi rolado, e esse valor, de 0 a 1, vira o ângulo de giro. Os 15 nós ficam sobre a superfície de uma esfera; a cada ângulo, a posição de cada um é girada e projetada no plano da tela, e os nós que estão na parte de trás ficam menores e mais apagados, o que dá a sensação de profundidade.
-    \item \textbf{O realce.} Ao passar o \textit{mouse} sobre um nó, as suas ligações acendem em verde, com o nome de cada relação, como ``base para'' e ``fundamenta'', e o resto do globo se apaga. Um aviso no alto da seção, ``Passe o mouse nas matérias para ver as conexões'', convida a esse gesto e some conforme a página é rolada.
-    \item \textbf{A saída.} Perto do fim do trecho, o globo desliza para a esquerda e cresce um pouco, e um texto surge pela direita, com o link ``Ver todos os grafos'', que leva à página de grafos.
+    \item \textbf{O giro.} Quando a seção chega ao topo, ela fica presa na tela, com o recurso \textit{sticky} do CSS, e a rolagem, em vez de subir a página, faz o globo dar uma volta completa em torno do próprio eixo: um laço com o \texttt{requestAnimationFrame} mede, a cada quadro, quanto do trecho já foi rolado e transforma esse valor no ângulo de giro. Os 15 nós ficam sobre uma esfera, e a posição de cada um é girada e projetada na tela; os nós de trás ficam menores e mais apagados, o que dá a sensação de profundidade.
+    \item \textbf{O realce.} Com o \textit{mouse} sobre um nó, as suas ligações acendem em verde, com o nome de cada relação, como ``base para'', e o resto do globo se apaga.
+    \item \textbf{A saída.} No fim do trecho, o globo desliza para a esquerda, e um texto surge pela direita, com o link ``Ver todos os grafos''.
 \end{enumerate}
-
-A figura mostra dois momentos: à esquerda, o globo com o \textit{mouse} sobre Matemática; à direita, depois de girar, com o texto já à vista.
 
 \begin{figure}[H]
     \centering
@@ -353,7 +351,7 @@ A figura mostra dois momentos: à esquerda, o globo com o \textit{mouse} sobre M
     \label{fig-home-globo}
 \end{figure}
 
-Em seguida, uma faixa mostra três números do repositório: as habilidades mapeadas, as unidades temáticas conectadas e os anos disponíveis (Figura~\ref{fig-home-numeros}). Os valores vêm do próprio repositório, pela API, e acompanham o crescimento da base sem que o código precise mudar. Quando a faixa aparece na tela, os números são contados de zero até o valor final em pouco mais de um segundo, começando devagar, acelerando no meio e desacelerando no fim. Para saber a hora de começar, o componente usa um observador de interseção, um recurso do navegador que avisa quando um elemento entra na área visível: a contagem começa quando cerca de um terço da faixa está à vista e acontece uma vez só. Se o repositório não responder, os números ficam como um travessão, e o resto da página funciona normalmente.
+Em seguida, uma faixa mostra três números do repositório, vindos da API: as habilidades mapeadas, as unidades temáticas conectadas e os anos disponíveis (Figura~\ref{fig-home-numeros}). Quando a faixa aparece na tela, os números são contados de zero até o valor final em pouco mais de um segundo; para saber a hora de começar, o componente usa um observador de interseção, recurso do navegador que avisa quando um elemento entra na área visível. Se o repositório não responder, os números ficam como um travessão, e a página segue normalmente.
 
 \begin{figure}[H]
     \centering
@@ -362,7 +360,7 @@ Em seguida, uma faixa mostra três números do repositório: as habilidades mape
     \label{fig-home-numeros}
 \end{figure}
 
-A seção de depoimentos, ``Quem ensina, \textit{sabe o que funciona.}'', usa a mesma ideia do globo: ela fica presa na tela, e a rolagem conta uma pequena história em duas fases (Figura~\ref{fig-home-depoimentos}). Na primeira, um desfile: à esquerda, o número do depoimento, o nome, a função e a etapa de quem fala; à direita, um cartão grande, inclinado em perspectiva, com a citação em letra serifada e itálica. A cada trecho rolado, o cartão desliza e dá lugar ao seguinte, e uma linha em terracota, no pé da seção, mostra quanto do desfile já passou. Na segunda fase, a cortina: toda a camada dos depoimentos desliza para a esquerda e revela, por trás dela, a seção das turmas. No protótipo, essa parede de cartões era feita em três dimensões, com uma biblioteca de gráficos 3D; no site, ela foi refeita só com HTML e CSS, e a inclinação do cartão vem de uma transformação em perspectiva, sem nenhuma biblioteca.
+A seção de depoimentos, ``Quem ensina, \textit{sabe o que funciona.}'', também fica presa na tela, e a rolagem conta uma pequena história em duas fases (Figura~\ref{fig-home-depoimentos}). Na primeira, um desfile: à esquerda, o nome, a função e a etapa de quem fala; à direita, um cartão grande, inclinado em perspectiva, com a citação, que desliza e dá lugar ao seguinte a cada trecho rolado. Na segunda, a cortina: a camada dos depoimentos desliza para a esquerda e revela, por trás dela, a seção das turmas. No protótipo, essa parede de cartões era feita com uma biblioteca de gráficos 3D; no site, foi refeita só com HTML e CSS.
 
 \begin{figure}[H]
     \centering
@@ -371,7 +369,7 @@ A seção de depoimentos, ``Quem ensina, \textit{sabe o que funciona.}'', usa a 
     \label{fig-home-depoimentos}
 \end{figure}
 
-Revelada pela cortina, a seção ``Encontre as habilidades da sua turma.'' mostra um cartão para cada ano que o repositório tem (Figura~\ref{fig-home-turmas}). Os cartões também vêm da base: quando ela ganha um ano novo, ele aparece na grade sem nenhuma mudança no código. Ao clicar em um cartão, abre-se um balão com os componentes curriculares daquele ano, em forma de \textit{chips}; o professor escolhe o da sua turma e clica em ``Ver o grafo desta turma'', e a página de grafos abre com o ano, a área e o componente já escolhidos na busca, faltando só a pergunta. Sem um componente escolhido, a busca abre só com o ano. O balão se posiciona sozinho, abrindo para baixo ou para cima do cartão conforme o espaço que resta na tela, e fecha no X, com a tecla Esc ou com um clique fora dele.
+Revelada pela cortina, a seção ``Encontre as habilidades da sua turma.'' mostra um cartão para cada ano do repositório (Figura~\ref{fig-home-turmas}). Ao clicar em um cartão, abre-se um balão com os componentes curriculares daquele ano; o professor escolhe o da sua turma, clica em ``Ver o grafo desta turma'', e a página de grafos abre com o ano, a área e o componente já escolhidos, faltando só a pergunta. O balão abre para baixo ou para cima do cartão, conforme o espaço na tela, e fecha no X, com a tecla Esc ou com um clique fora dele.
 
 \begin{figure}[H]
     \centering
@@ -385,15 +383,15 @@ Revelada pela cortina, a seção ``Encontre as habilidades da sua turma.'' mostr
 \section{Página de Grafos}
 \label{sec-edugraph-grafos}
 
-A página de grafos é onde o professor explora a BNCC desenhada como um grafo. Um grafo é composto por nós, também chamados de vértices, que representam entidades, e por arestas, que representam relações entre elas \cite{healy2013hierarquico}. Quando as relações têm sentido, como a que vai de um componente curricular a cada uma das suas unidades temáticas, as arestas são orientadas, e o grafo é chamado de grafo orientado, ou dígrafo. No EduGraph, cada nó traz ainda o tipo do elemento da BNCC que representa --- ano, área do conhecimento, componente curricular, unidade temática, objeto de conhecimento ou habilidade ---, e cada aresta, o tipo da relação.
+A página de grafos é onde o professor explora a BNCC desenhada como um grafo. Um grafo é composto por nós, ou vértices, que representam entidades, e por arestas, que representam relações entre elas \cite{healy2013hierarquico}; quando as relações têm sentido, como a que vai de um componente curricular a cada uma das suas unidades temáticas, o grafo é chamado de orientado. No EduGraph, cada nó traz ainda o tipo do elemento da BNCC que representa --- ano, área do conhecimento, componente curricular, unidade temática, objeto de conhecimento ou habilidade ---, e cada aresta, o tipo da relação.
 
-A página ocupa exatamente a altura da janela e se divide em duas faixas: no alto, o cabeçalho e a busca guiada; embaixo, o palco, a área de trabalho em que o grafo é desenhado, com o painel de contexto à esquerda, a coluna de controles à direita e a legenda no canto inferior direito. O rodapé fica abaixo da dobra e aparece quando a página é rolada. As subseções a seguir percorrem a página na ordem em que o professor a usa: a busca (Seção~\ref{sec-edugraph-grafos-busca}), o desenho (Seção~\ref{sec-edugraph-grafos-canvas}), os dois layouts (Seção~\ref{sec-edugraph-grafos-layouts}), as interações com o desenho (Seção~\ref{sec-edugraph-grafos-interacoes}) e o caminho que leva a resposta da API até a tela (Seção~\ref{sec-edugraph-grafos-json}).
+A página ocupa exatamente a altura da janela: no alto ficam o cabeçalho e a busca guiada; embaixo, o palco, em que o grafo é desenhado, com o painel de contexto à esquerda, a coluna de controles à direita e a legenda no canto inferior direito. As subseções a seguir percorrem a página na ordem de uso: a busca (Seção~\ref{sec-edugraph-grafos-busca}), o desenho (Seção~\ref{sec-edugraph-grafos-canvas}), os layouts (Seção~\ref{sec-edugraph-grafos-layouts}), as interações (Seção~\ref{sec-edugraph-grafos-interacoes}) e o caminho da resposta da API até a tela (Seção~\ref{sec-edugraph-grafos-json}).
 
 
 \subsection{Busca Guiada}
 \label{sec-edugraph-grafos-busca}
 
-Ao abrir a página, o palco mostra um convite, ``Explore o grafo.'', que explica em uma frase como usar a busca, e o painel de contexto, à esquerda, resume os gestos que o desenho aceita, como passar o \textit{mouse} sobre um nó para destacar as suas conexões e dar um duplo clique para expandi-las (Figura~\ref{fig-grafos-convite}).
+Ao abrir a página, o palco mostra um convite, ``Explore o grafo.'', que explica como usar a busca, e o painel de contexto resume os gestos que o desenho aceita, como dar um duplo clique em um nó para expandir as suas conexões (Figura~\ref{fig-grafos-convite}).
 
 \begin{figure}[H]
     \centering
@@ -402,9 +400,9 @@ Ao abrir a página, o palco mostra um convite, ``Explore o grafo.'', que explica
     \label{fig-grafos-convite}
 \end{figure}
 
-A busca guiada fica logo abaixo do cabeçalho e permite montar uma pergunta apenas escolhendo opções, sem escrever nenhuma consulta. O professor escolhe, nesta ordem, o ano, a área do conhecimento, o componente curricular e a pergunta. Cada lista só é liberada depois da anterior e mostra apenas o que o repositório tem para a escolha feita antes, como os componentes curriculares daquele ano. As listas vêm da API no momento da escolha, de modo que um ano, uma área ou um componente novo aparece na busca sem nenhuma mudança no código. Ao lado da pergunta, uma frase explica o que ela mostra: a pergunta ``Caminho até uma habilidade'', por exemplo, mostra de que unidade temática e de que objeto de conhecimento a habilidade vem.
+A busca guiada, logo abaixo do cabeçalho, permite montar uma pergunta apenas escolhendo opções, sem escrever nenhuma consulta. O professor escolhe, nesta ordem, o ano, a área do conhecimento, o componente curricular e a pergunta; cada lista só é liberada depois da anterior e mostra apenas o que o repositório tem para a escolha feita antes. As listas vêm da API, de modo que um componente novo aparece na busca sem mudança no código, e, ao lado da pergunta, uma frase explica o que ela mostra: ``Caminho até uma habilidade'', por exemplo, mostra de que unidade temática e de que objeto de conhecimento a habilidade vem.
 
-Algumas perguntas pedem um complemento --- uma habilidade, um objeto de conhecimento ou uma unidade temática --- e, para esses casos, aparece um campo com filtro por texto (Figura~\ref{fig-grafos-busca}). O professor digita uma palavra, e a lista mostra só as opções que a contêm, com o trecho encontrado destacado e, abaixo de cada opção, de onde ela vem. Na figura, a palavra ``tempo'' encontra a habilidade EF01CI05 e mostra, embaixo do texto dela, o objeto de conhecimento e a unidade temática a que ela pertence. O filtro roda no próprio navegador, a cada tecla, sobre as opções já carregadas, sem consultar o banco de dados. Ele ignora maiúsculas e acentos, de modo que ``numeros'' encontra ``Números'', e, quando o professor digita várias palavras, exige todas, em qualquer ordem, mostrando primeiro as opções que começam pelo que foi digitado. O campo também funciona pelo teclado: as setas percorrem a lista, o Enter escolhe e o Esc fecha.
+Quando a pergunta pede um complemento, como uma habilidade, aparece um campo com filtro por texto (Figura~\ref{fig-grafos-busca}): o professor digita uma palavra, e a lista mostra só as opções que a contêm, com o trecho destacado e, abaixo de cada uma, de onde ela vem --- na figura, ``tempo'' encontra a habilidade EF01CI05, com o seu objeto de conhecimento e a sua unidade temática. O filtro roda no próprio navegador, a cada tecla, sem consultar o banco de dados; ignora maiúsculas e acentos, de modo que ``numeros'' encontra ``Números''; e funciona também pelo teclado, com as setas, o Enter e o Esc.
 
 \begin{figure}[H]
     \centering
@@ -413,7 +411,7 @@ Algumas perguntas pedem um complemento --- uma habilidade, um objeto de conhecim
     \label{fig-grafos-busca}
 \end{figure}
 
-Enquanto falta alguma escolha, o botão ``Ver no grafo'' fica desligado, e a linha de status, abaixo da busca, diz o que falta, como ``falta escolher: habilidade''. Com tudo escolhido, o botão envia a pergunta à API, e a resposta é desenhada no palco. Enquanto ela não chega, o palco mostra o estado de carregamento: pontos que pulsam no lugar dos nós e um aviso de que a consulta está em andamento. Se algo dá errado, como o servidor não responder em 15 segundos, aparece um cartão de erro, com o código e a explicação do problema e dois botões, ``Tentar novamente'' e ``Voltar ao início'' (Figura~\ref{fig-grafos-estados}). Quando o professor chega pelo balão de uma turma, na página inicial, a busca já abre com o ano, a área e o componente preenchidos (Seção~\ref{sec-edugraph-inicial}).
+Enquanto falta alguma escolha, o botão ``Ver no grafo'' fica desligado, e a linha de status diz o que falta, como ``falta escolher: habilidade''. Com tudo escolhido, o botão envia a pergunta à API; enquanto a resposta não chega, o palco mostra pontos que pulsam no lugar dos nós, e, se algo dá errado, como o servidor não responder em 15 segundos, aparece um cartão de erro com a explicação do problema e os botões ``Tentar novamente'' e ``Voltar ao início'' (Figura~\ref{fig-grafos-estados}).
 
 \begin{figure}[H]
     \centering
@@ -426,7 +424,7 @@ Enquanto falta alguma escolha, o botão ``Ver no grafo'' fica desligado, e a lin
 \subsection{O Motor de Visualização em Canvas 2D}
 \label{sec-edugraph-grafos-canvas}
 
-O grafo é desenhado por um motor próprio, escrito para o site sobre o \textit{canvas} (Seção~\ref{sec-referencial-tecnologias}), sem bibliotecas de visualização. Cada nó tem a cor do seu tipo e um tamanho que diminui de cima para baixo na estrutura da BNCC: o ano é o maior nó, e a habilidade, o menor (Figura~\ref{fig-grafos-forcas}). Embaixo de cada nó fica um rótulo curto --- o nome do ano, da área, do componente ou da unidade temática, o texto do objeto de conhecimento cortado em 28 caracteres ou o código da habilidade, em letra monoespaçada ---, escrito sobre um contorno da cor do fundo, que o mantém legível quando ele passa por cima de uma aresta. As arestas são linhas com uma seta na ponta, que mostra o sentido da relação, como do componente curricular para cada uma das suas unidades temáticas; a legenda, no canto do palco, lembra que a seta mostra o sentido.
+O grafo é desenhado por um motor próprio, escrito para o site sobre o \textit{canvas} (Seção~\ref{sec-referencial-tecnologias}), sem bibliotecas de visualização. Cada nó tem a cor do seu tipo e um tamanho que diminui de cima para baixo na estrutura da BNCC, do ano, o maior, à habilidade, o menor (Figura~\ref{fig-grafos-forcas}). Embaixo de cada nó fica um rótulo curto, como o nome da unidade temática ou o código da habilidade, escrito sobre um contorno da cor do fundo, que o mantém legível sobre as arestas, e cada aresta tem uma seta que mostra o sentido da relação.
 
 \begin{figure}[H]
     \centering
@@ -435,17 +433,17 @@ O grafo é desenhado por um motor próprio, escrito para o site sobre o \textit{
     \label{fig-grafos-forcas}
 \end{figure}
 
-O desenho se adapta ao zoom. Quando o professor afasta a câmera, os rótulos e as setas somem, para não poluir a tela, e voltam quando ele aproxima; as linhas mantêm a mesma espessura na tela, e as letras crescem mais devagar que o desenho, para continuarem legíveis. Em telas de alta densidade, como as de muitos notebooks e celulares, o \textit{canvas} é desenhado com mais pixels do que ocupa na página, na proporção da densidade da tela, e o grafo sai nítido, sem bordas serrilhadas.
+O desenho se adapta ao zoom: ao afastar a câmera, os rótulos e as setas somem, para não poluir a tela, e as letras crescem mais devagar que o desenho, para continuarem legíveis. Em telas de alta densidade, o \textit{canvas} é desenhado com mais pixels do que ocupa na página, e o grafo sai nítido, sem bordas serrilhadas.
 
-O motor também reage ao \textit{mouse}. Quando o ponteiro passa sobre um nó, o nó cresce um pouco, os seus vizinhos e as arestas que os ligam a ele ficam em destaque, com o tipo de cada relação escrito em uma pequena etiqueta, e o resto do desenho se apaga; uma caixa mostra o texto completo do nó, como o código e a descrição de uma habilidade. Como o \textit{canvas} é apenas uma imagem, é o motor que guarda a posição de cada nó e, a cada movimento do \textit{mouse}, procura o nó mais próximo do ponteiro cujo desenho contém aquele ponto, com uma margem de seis pixels.
+Quando o ponteiro passa sobre um nó, o nó cresce um pouco, os seus vizinhos e as arestas que os ligam ficam em destaque, com o tipo de cada relação em uma pequena etiqueta, e o resto do desenho se apaga; uma caixa mostra o texto completo do nó, como a descrição de uma habilidade. Como o \textit{canvas} é apenas uma imagem, é o motor que guarda a posição de cada nó e descobre, a cada movimento do \textit{mouse}, qual nó está sob o ponteiro.
 
-Por fim, o motor só desenha quando algo muda na tela. O laço de animação, feito com o \texttt{requestAnimationFrame}, pede um novo quadro apenas enquanto a simulação ainda está se acomodando, enquanto o professor arrasta um nó ou o fundo, durante a troca de layout ou quando o ponteiro passa para outro nó; com o desenho parado, o motor dorme, e o que já foi desenhado continua na tela. A diferença foi medida durante o desenvolvimento: com o grafo parado, o motor desenhava antes cerca de 59 quadros por segundo, gastando perto de 228 milissegundos de processamento a cada segundo sem mudar nenhum pixel; depois da mudança, ele passou a não desenhar nada até o próximo gesto do professor.
+Por fim, o motor só desenha quando algo muda na tela: o laço de animação, feito com o \texttt{requestAnimationFrame}, pede novos quadros apenas enquanto a simulação se acomoda, enquanto o professor arrasta algo ou durante a troca de layout; com o desenho parado, o motor dorme. A diferença foi medida durante o desenvolvimento: com o grafo parado, o motor desenhava antes cerca de 59 quadros por segundo, gastando perto de 228 milissegundos de processamento a cada segundo sem mudar nenhum pixel, e passou a não desenhar nada até o próximo gesto.
 
 
 \subsection{Layout por Forças e Layout Hierárquico}
 \label{sec-edugraph-grafos-layouts}
 
-Desenhar um grafo consiste em atribuir uma posição a cada nó e traçar as arestas entre eles, em geral como segmentos de reta. Um mesmo grafo admite muitos desenhos diferentes, e a qualidade de cada um costuma ser avaliada por critérios estéticos associados à sua legibilidade. Para grafos em geral, buscam-se arestas de comprimentos semelhantes, simetria e uma distribuição uniforme dos nós \cite{kobourov2013forca}; para grafos orientados que representam hierarquias, acrescenta-se que as arestas apontem em uma mesma direção, sejam curtas e retas e se cruzem o mínimo possível, já que os cruzamentos dificultam a compreensão do desenho \cite{healy2013hierarquico}. Os algoritmos de desenho, ou de layout, calculam as posições dos nós buscando atender a esses critérios, e duas famílias se destacam: a dos algoritmos baseados em forças e a dos algoritmos hierárquicos, ou em camadas. O EduGraph oferece as duas ao professor, por dois botões da coluna de controles, e a escolha fica guardada para as próximas visitas. A Figura~\ref{fig-vis-layouts} mostra o mesmo grafo desenhado pelas duas abordagens.
+Desenhar um grafo consiste em atribuir uma posição a cada nó e traçar as arestas entre eles. Um mesmo grafo admite muitos desenhos, e a qualidade de cada um é avaliada por critérios de legibilidade: para grafos em geral, arestas de comprimentos semelhantes, simetria e nós bem distribuídos \cite{kobourov2013forca}; para hierarquias, arestas curtas, retas, apontando na mesma direção e com o mínimo de cruzamentos \cite{healy2013hierarquico}. Os algoritmos de layout buscam esses critérios, e duas famílias se destacam: a dos baseados em forças e a dos hierárquicos, ou em camadas. O EduGraph oferece as duas, por dois botões da coluna de controles, e guarda a escolha para as próximas visitas (Figura~\ref{fig-vis-layouts}).
 
 \begin{figure}[H]
     \centering
@@ -454,42 +452,42 @@ Desenhar um grafo consiste em atribuir uma posição a cada nó e traçar as are
     \label{fig-vis-layouts}
 \end{figure}
 
-A troca entre os layouts é animada: em 400 milissegundos, cada nó desliza da posição antiga para a nova, em um movimento que começa e termina devagar. Ao voltar para o layout por forças, os nós retomam as posições que tinham antes da troca. No modo sem animação (Seção~\ref{sec-edugraph-acessibilidade}), a troca acontece de uma vez, e o grafo de uma busca nova já aparece assentado, sem movimento.
+A troca entre os layouts é animada: em 400 milissegundos, cada nó desliza da posição antiga para a nova, e, ao voltar para as forças, os nós retomam as posições que tinham. No modo sem animação (Seção~\ref{sec-edugraph-acessibilidade}), a troca acontece de uma vez.
 
 
 \subsubsection{Layout por Forças}
 \label{sec-edugraph-grafos-layouts-forcas}
 
-No layout por forças, o grafo é tratado como um sistema físico: os nós se repelem, como cargas elétricas, as arestas funcionam como molas que aproximam os nós ligados entre si, e uma simulação move os nós, passo a passo, até que o sistema se estabilize em um desenho equilibrado \cite{kobourov2013forca}. O EduGraph segue o modelo de simulação da biblioteca D3.js, que organiza o cálculo em forças independentes, aplicadas a cada passo \cite{bostock2026d3force}:
+No layout por forças, o grafo é tratado como um sistema físico: os nós se repelem, como cargas elétricas, as arestas funcionam como molas, e uma simulação move os nós, passo a passo, até o sistema se estabilizar em um desenho equilibrado \cite{kobourov2013forca}. O EduGraph segue o modelo da biblioteca D3.js, que organiza o cálculo em forças independentes, aplicadas a cada passo \cite{bostock2026d3force}:
 
 \begin{itemize}
-    \item \textbf{Repulsão:} todos os nós se repelem uns aos outros, o que espalha o desenho e evita que os nós se amontoem;
-    \item \textbf{Molas:} cada aresta puxa ou empurra os dois nós que liga, conforme a distância entre eles esteja acima ou abaixo de uma distância desejada;
+    \item \textbf{Repulsão:} todos os nós se repelem, o que espalha o desenho;
+    \item \textbf{Molas:} cada aresta puxa ou empurra os nós que liga, aproximando-os de uma distância desejada;
     \item \textbf{Colisão:} impede que dois nós fiquem um sobre o outro;
     \item \textbf{Centralização:} uma força fraca puxa os nós para o centro, mantendo o grafo à vista.
 \end{itemize}
 
-Calcular a repulsão entre todos os pares de nós seria caro, porque o número de pares cresce com o quadrado do número de nós. Para evitar esse custo, a simulação usa a aproximação de Barnes--Hut: as posições dos nós são guardadas em uma \textit{quadtree}, estrutura que divide o plano em quadrantes cada vez menores, e um grupo de nós distante é tratado como se fosse um único nó, situado no seu centro de massa \cite{bostock2026d3force}.
+Como calcular a repulsão entre todos os pares de nós seria caro, a simulação usa a aproximação de Barnes--Hut: as posições ficam em uma \textit{quadtree}, estrutura que divide o plano em quadrantes cada vez menores, e um grupo de nós distante é tratado como um único nó, no seu centro de massa \cite{bostock2026d3force}.
 
-A cada passo, as forças alteram a velocidade de cada nó, um atrito reduz essa velocidade, e a velocidade, por sua vez, desloca o nó. A intensidade das forças é multiplicada por um parâmetro chamado $\alpha$, uma espécie de temperatura da simulação, que começa alta e diminui um pouco a cada passo; quando fica abaixo de um valor mínimo, a simulação para, e o desenho fica parado \cite{bostock2026d3force}. No EduGraph, a temperatura volta a subir quando o professor arrasta um nó ou quando um novo trecho do grafo entra na tela, e o desenho se reacomoda.
+A cada passo, as forças alteram a velocidade de cada nó, um atrito a reduz, e a velocidade desloca o nó. A intensidade das forças é multiplicada por um parâmetro $\alpha$, uma espécie de temperatura, que diminui a cada passo até a simulação parar \cite{bostock2026d3force}; no EduGraph, ela volta a subir quando o professor arrasta um nó ou quando um novo trecho do grafo entra na tela.
 
-O layout por forças é o padrão do site (Figura~\ref{fig-grafos-forcas}). Para que o grafo não apareça embaralhado, o motor calcula os primeiros passos da simulação antes do primeiro desenho --- até 200 passos ou 300 milissegundos --- e anima só o que falta. Os nós de uma busca nova partem de um círculo em volta do centro, e, como os pequenos sorteios da simulação usam uma sequência pseudoaleatória que começa sempre do mesmo ponto, a mesma resposta produz sempre o mesmo desenho.
+O layout por forças é o padrão do site (Figura~\ref{fig-grafos-forcas}). Para que o grafo não apareça embaralhado, o motor calcula até 200 passos da simulação antes do primeiro desenho e anima só o que falta, e, como os sorteios da simulação usam uma sequência pseudoaleatória que começa sempre do mesmo ponto, a mesma resposta produz sempre o mesmo desenho.
 
 
 \subsubsection{Layout Hierárquico}
 \label{sec-edugraph-grafos-layouts-hierarquico}
 
-O layout hierárquico organiza o grafo em camadas horizontais, como um organograma: cada nó fica em um nível, e as arestas descem de um nível para o seguinte, de cima para baixo. Esse arranjo combina com a estrutura da BNCC, em que o ano fica acima das áreas do conhecimento, as áreas acima dos componentes curriculares, e assim por diante, até as habilidades. O EduGraph monta esse desenho com base no esquema proposto por Sugiyama, Tagawa e Toda \apud{sugiyama1981methods}{healy2013hierarquico}, em cinco etapas, resumidas na Figura~\ref{fig-vis-etapas-hierarquico}:
+O layout hierárquico organiza o grafo em camadas, como um organograma, o que combina com a estrutura da BNCC: o ano no alto, depois as áreas, os componentes e assim por diante, até as habilidades. O EduGraph monta esse desenho com base no esquema de Sugiyama, Tagawa e Toda \apud{sugiyama1981methods}{healy2013hierarquico}, em cinco etapas (Figura~\ref{fig-vis-etapas-hierarquico}):
 
 \begin{enumerate}
-    \item \textbf{Quebra de ciclos.} Para que todas as arestas possam apontar para baixo, o grafo não pode ter ciclos, isto é, caminhos que voltam ao ponto de partida. Uma busca em profundidade percorre o grafo e, quando encontra uma aresta que fecharia um ciclo, inverte o seu sentido, apenas para o cálculo do desenho \cite{healy2013hierarquico}.
-    \item \textbf{Escolha dos níveis.} Cada nó recebe um nível. Primeiro, pelo caminho mais longo: os nós dos quais não sai nenhuma aresta ficam no nível mais baixo, e cada nó fica acima de todos aqueles para os quais aponta. Depois, sempre que há folga, os nós são aproximados dos seus vizinhos, para encurtar as arestas; esse ajuste corresponde à construção da árvore inicial do método de \citeonline{gansner1993technique}.
-    \item \textbf{Nós fictícios.} Uma aresta que atravessa mais de um nível é dividida por nós invisíveis, um em cada nível intermediário, de modo que toda aresta passe a ligar níveis vizinhos. São esses nós que permitem desenhar as arestas longas com dobras \cite{healy2013hierarquico}.
-    \item \textbf{Ordem em cada nível.} Os nós de cada nível são reordenados para que as arestas se cruzem menos. Pela heurística do baricentro, cada nó é colocado na média das posições dos seus vizinhos no nível de cima ou no de baixo \cite{healy2013hierarquico}. O processo varre os níveis para baixo e para cima, conta os cruzamentos depois de cada varredura, guarda a melhor ordem encontrada e para depois de quatro varreduras seguidas sem melhora.
-    \item \textbf{Posições.} A altura de cada nó decorre do seu nível. A posição horizontal é calculada pelo método de Brandes e Köpf, que alinha cada nó com os vizinhos do nível de cima ou do de baixo, em quatro variações, e combina os resultados, deixando as arestas curtas e as arestas longas o mais retas possível \apud{brandes2002fast}{healy2013hierarquico}.
+    \item \textbf{Quebra de ciclos.} Para que todas as arestas apontem para baixo, o grafo não pode ter ciclos; uma busca em profundidade inverte, só para o cálculo, as arestas que os fecham \cite{healy2013hierarquico}.
+    \item \textbf{Escolha dos níveis.} Cada nó recebe um nível, primeiro pelo caminho mais longo, que põe cada nó acima daqueles para os quais aponta, e depois aproximando os nós dos vizinhos para encurtar as arestas, como na árvore inicial do método de \citeonline{gansner1993technique}.
+    \item \textbf{Nós fictícios.} Uma aresta que atravessa vários níveis é dividida por nós invisíveis, um em cada nível intermediário, o que permite desenhá-la com dobras \cite{healy2013hierarquico}.
+    \item \textbf{Ordem em cada nível.} Para reduzir os cruzamentos, cada nó é colocado na média das posições dos seus vizinhos no nível de cima ou no de baixo, a heurística do baricentro \cite{healy2013hierarquico}; o processo varre os níveis nos dois sentidos, guarda a melhor ordem e para depois de quatro varreduras sem melhora.
+    \item \textbf{Posições.} A altura vem do nível, e a posição horizontal, do método de Brandes e Köpf, que alinha cada nó com os vizinhos em quatro variações e combina os resultados, deixando as arestas longas o mais retas possível \apud{brandes2002fast}{healy2013hierarquico}.
 \end{enumerate}
 
-Quando o grafo tem partes desconectadas, cada parte é arranjada separadamente, e as partes são depois acomodadas lado a lado. Todas essas etapas foram implementadas no próprio site, sem bibliotecas externas, e o desenho é refeito a cada mudança no grafo, como depois de uma expansão.
+Partes desconectadas do grafo são arranjadas separadamente e acomodadas lado a lado. Todas as etapas foram implementadas no próprio site, sem bibliotecas, e o desenho é refeito a cada mudança no grafo.
 
 \begin{figure}[H]
     \centering
@@ -511,9 +509,9 @@ Quando o grafo tem partes desconectadas, cada parte é arranjada separadamente, 
 \subsection{Interações, Painel e Legenda}
 \label{sec-edugraph-grafos-interacoes}
 
-O professor explora o desenho com o \textit{mouse}. A roda aproxima e afasta o grafo, de 18\% a 300\% do tamanho, sempre em torno do ponto que está sob o ponteiro, que fica parado enquanto o resto cresce ou encolhe. Na coluna de controles, os botões de mais e de menos fazem o mesmo, e um terceiro botão recentraliza o grafo, ajustando o zoom para que ele caiba inteiro no palco. Arrastar o fundo move a câmera; arrastar um nó o leva para outro lugar, onde ele fica preso, enquanto os vizinhos acompanham o movimento, puxados pelas arestas. Um clique em um nó o seleciona, marcado por um anel, e abre os seus detalhes no painel; um clique no fundo, ou a tecla Esc, desfaz a seleção.
+O professor explora o desenho com o \textit{mouse}. A roda aproxima e afasta o grafo, de 18\% a 300\%, em torno do ponto sob o ponteiro, e os botões da coluna de controles fazem o mesmo, além de recentralizar o grafo para que ele caiba inteiro no palco. Arrastar o fundo move a câmera; arrastar um nó o prende onde for solto, e os vizinhos acompanham, puxados pelas arestas. Um clique em um nó o seleciona e abre os seus detalhes no painel; um clique no fundo, ou o Esc, desfaz a seleção.
 
-O painel de contexto, à esquerda do palco, mostra o que o repositório sabe sobre o nó selecionado (Figura~\ref{fig-grafos-painel}): o tipo do nó, o texto completo como título, todas as propriedades e as conexões, agrupadas pelo tipo da relação e pelo sentido, como as unidades temáticas ligadas a um componente curricular. Cada conexão funciona como um atalho: se o vizinho está no desenho, o clique o seleciona e leva a câmera até ele; se está fora, o clique expande o grafo até ele. Mais abaixo, um link leva à página oficial da BNCC, e os nós vistos por último ficam à mão, em \textit{chips}, para voltar a eles com um clique. O painel se comporta como uma janela solta sobre o desenho: pode ser arrastado pela alça do alto, ter a largura ajustada pela borda direita, entre 320 e 620 pixels, e ser recolhido em uma aba, e a posição, a largura e o recolhimento ficam guardados para as próximas visitas. No pé do painel fica o assistente do grafo, com o qual o professor poderá fazer perguntas em linguagem natural, como ``que habilidades do 1.º ano tratam de medidas de tempo?'', que serão transformadas em buscas no grafo.
+O painel de contexto mostra o que o repositório sabe sobre o nó selecionado (Figura~\ref{fig-grafos-painel}): o tipo, o texto completo, as propriedades e as conexões, agrupadas pelo tipo da relação e pelo sentido. Cada conexão é um atalho: se o vizinho está no desenho, o clique leva a câmera até ele; se está fora, o clique expande o grafo até ele. Mais abaixo ficam um link para a página oficial da BNCC e os nós vistos por último, em \textit{chips}. O painel pode ser arrastado, ter a largura ajustada e ser recolhido em uma aba, e essas escolhas ficam guardadas. No pé dele fica o assistente do grafo, ao qual o professor poderá fazer perguntas em linguagem natural, como ``que habilidades do 1.º ano tratam de medidas de tempo?'', transformadas em buscas no grafo.
 
 \begin{figure}[H]
     \centering
@@ -522,7 +520,7 @@ O painel de contexto, à esquerda do palco, mostra o que o repositório sabe sob
     \label{fig-grafos-painel}
 \end{figure}
 
-Para fazer o desenho crescer, o professor expande um nó, com um duplo clique nele, pelo botão ``Expandir conexões deste nó'', no painel, ou por uma conexão que está fora do desenho. O site busca na API os vizinhos do nó, até cem por vez, e os junta ao grafo: os nós novos entram em uma espiral em volta do centro, a simulação volta a se mexer para acomodá-los, e a câmera se afasta só o necessário para que todos caibam no palco (Figura~\ref{fig-grafos-expandir}). Cada expansão pode ser desfeita: uma pílula no alto do palco, ``Desfazer expansão'', com a contagem ao lado, devolve o desenho ao estado anterior, com as mesmas posições, até dez passos para trás.
+Para o desenho crescer, o professor expande um nó, com um duplo clique ou pelo botão ``Expandir conexões deste nó'', no painel. O site busca na API os vizinhos do nó e os junta ao grafo, a simulação volta a se mexer para acomodá-los, e a câmera se afasta só o necessário para que todos caibam no palco (Figura~\ref{fig-grafos-expandir}). A pílula ``Desfazer expansão'', no alto do palco, devolve o desenho ao estado anterior, até dez passos para trás.
 
 \begin{figure}[H]
     \centering
@@ -531,7 +529,7 @@ Para fazer o desenho crescer, o professor expande um nó, com um duplo clique ne
     \label{fig-grafos-expandir}
 \end{figure}
 
-A legenda, no canto inferior direito do palco, lista os tipos de nó presentes no desenho, cada um com a sua cor, a sua forma e a quantidade de nós (Figura~\ref{fig-grafos-legenda}). Um clique em um tipo o oculta, e o item fica riscado; outro clique o traz de volta. A ocultação acontece só no desenho, sem uma nova consulta: os nós escondidos continuam no grafo, são contados no resumo do alto do palco, como ``3 ocultos'', e podem ser vistos pelo painel quando aparecem entre as conexões de outro nó.
+A legenda lista os tipos de nó presentes no desenho, com a cor, a forma e a quantidade de cada um (Figura~\ref{fig-grafos-legenda}). Um clique em um tipo o oculta, e o item fica riscado; a ocultação acontece só no desenho, sem nova consulta, e os nós escondidos continuam contados no resumo do alto do palco.
 
 \begin{figure}[H]
     \centering
@@ -540,7 +538,7 @@ A legenda, no canto inferior direito do palco, lista os tipos de nó presentes n
     \label{fig-grafos-legenda}
 \end{figure}
 
-Por fim, o perfil, que ocupa o lugar dos botões de conta no cabeçalho dessa página, reúne as preferências de acessibilidade do desenho (Figura~\ref{fig-grafos-perfil}): as quatro opções de cor, as formas em vez de cores e a opção de desativar animações e física, as mesmas do botão de cores da coluna de controles. Esses recursos são apresentados na Seção~\ref{sec-edugraph-acessibilidade}.
+Por fim, o perfil, no lugar dos botões de conta do cabeçalho, reúne as preferências de acessibilidade do desenho --- as opções de cor, as formas e a opção de desativar animações e física (Figura~\ref{fig-grafos-perfil}) ---, apresentadas na Seção~\ref{sec-edugraph-acessibilidade}.
 
 \begin{figure}[H]
     \centering
@@ -553,7 +551,7 @@ Por fim, o perfil, que ocupa o lugar dos botões de conta no cabeçalho dessa p�
 \subsection{Do JSON ao Desenho}
 \label{sec-edugraph-grafos-json}
 
-Quando o professor clica em ``Ver no grafo'', a API devolve, além da consulta executada e dos seus parâmetros, a resposta do banco de dados em JSON tipado: cada valor chega acompanhado do seu tipo, o que permite ao site reconhecer, em qualquer lugar da resposta, o que é um nó, o que é uma relação e o que é um caminho. Na pergunta ``Caminho até uma habilidade'', com a habilidade EF01CI05, por exemplo, a resposta traz um caminho. Dentro dele, a habilidade chega marcada como um nó, com o rótulo \texttt{HabilidadeCien} e as propriedades código e descrição, e a relação \texttt{DESENVOLVE}, que a liga ao seu objeto de conhecimento, chega marcada como uma relação, com o seu tipo e os identificadores dos dois nós que ela liga. A Figura~\ref{fig-pipeline-canvas} resume as etapas que levam essa resposta até a tela.
+Quando o professor clica em ``Ver no grafo'', a API devolve a resposta do banco de dados em JSON tipado: cada valor chega com o seu tipo, o que permite ao site reconhecer, em qualquer lugar da resposta, o que é nó, relação ou caminho. Na pergunta ``Caminho até uma habilidade'', com a EF01CI05, por exemplo, a habilidade chega marcada como nó, com o rótulo \texttt{HabilidadeCien} e as propriedades código e descrição, e a relação \texttt{DESENVOLVE}, que a liga ao seu objeto de conhecimento, chega marcada como relação, com os identificadores dos nós que liga. A Figura~\ref{fig-pipeline-canvas} resume as etapas até a tela.
 
 \begin{figure}[H]
     \centering
@@ -573,22 +571,22 @@ Quando o professor clica em ``Ver no grafo'', a API devolve, além da consulta e
     \label{fig-pipeline-canvas}
 \end{figure}
 
-Primeiro, o site lê o JSON e converte cada valor conforme o seu tipo: os números, que chegam como texto, viram números, e os nós, as relações e os caminhos viram objetos que o resto do site entende. Em seguida, ele junta os nós e as relações que aparecem em qualquer lugar da resposta --- em colunas, em listas ou dentro de caminhos ---, sem repetir nenhum, já que um mesmo nó pode aparecer em vários caminhos. Se uma relação chegou sem os nós das suas pontas, o site os busca em uma consulta extra. O desenho é limitado a 300 nós, com os da resposta em primeiro lugar, e, quando o limite é atingido, o resumo no alto do palco informa quantos nós ficaram de fora. Depois, cada nó ganha o seu visual a partir do começo do seu rótulo: um rótulo que começa por \texttt{Habilidade}, como \texttt{HabilidadeCien}, recebe a cor, a forma, o tamanho e a fonte das habilidades; um que começa por \texttt{UnidadeTematica}, os das unidades temáticas; e assim por diante. Um rótulo fora desse padrão não quebra o desenho: o nó aparece em cinza, com o tamanho padrão. Por fim, os nós recebem as posições iniciais, o layout escolhido os arruma, e o motor os desenha no \textit{canvas}.
+Primeiro, o site converte cada valor conforme o seu tipo, e os nós, as relações e os caminhos viram objetos que o resto do site entende. Em seguida, junta os nós e as relações que aparecem em qualquer lugar da resposta, sem repetir nenhum, busca em uma consulta extra as pontas de relações que chegaram sem elas e limita o desenho a 300 nós, informando no resumo do palco quantos ficaram de fora. Depois, cada nó ganha o seu visual a partir do começo do rótulo: um rótulo que começa por \texttt{Habilidade}, como \texttt{HabilidadeCien}, recebe a cor, a forma e o tamanho das habilidades, e um rótulo fora do padrão aparece em cinza, sem quebrar o desenho. Por fim, o layout arruma os nós, e o motor os desenha.
 
-Como o site depende apenas do começo dos rótulos e das relações que a resposta traz, e não dos nomes completos, o desenho funciona com qualquer resposta que siga esse padrão. Quando um componente curricular novo for carregado no repositório, com rótulos como \texttt{HabilidadeLP}, ele chegará ao site já com as cores, as formas e os tamanhos certos, sem nenhuma mudança no código.
+Como depende apenas do começo dos rótulos, o desenho funciona com qualquer resposta que siga esse padrão: um componente curricular novo, com rótulos como \texttt{HabilidadeLP}, chegará ao site já com as cores, as formas e os tamanhos certos, sem mudança no código.
 
 
 %%% Início de seção. %%%
 \section{Telas Complementares}
 \label{sec-edugraph-complementares}
 
-Além da página inicial e da de grafos, o EduGraph reúne as telas que completam o repositório de conhecimento: o fórum, as ontologias, as arquiteturas pedagógicas e as telas de conta. As três primeiras abrem com a mesma faixa de título (Seção~\ref{sec-edugraph-arquitetura}), e cada uma tem um detalhe visual próprio, apresentado a seguir.
+Além da página inicial e da de grafos, o EduGraph reúne as telas que completam o repositório de conhecimento: o fórum, as ontologias, as arquiteturas pedagógicas e as telas de conta. As três primeiras abrem com a mesma faixa de título (Seção~\ref{sec-edugraph-arquitetura}), e cada uma tem um detalhe visual próprio.
 
 
 \subsection{Fórum}
 \label{sec-edugraph-forum}
 
-No fórum, os professores poderão conversar sobre o currículo, as aulas e o próprio grafo. A página abre com a lista das conversas em andamento, da mais recente para a mais antiga (Figura~\ref{fig-forum-lista}). Cada conversa é um cartão com o título, a última mensagem, as pessoas que participam, em pequenos círculos com as iniciais, e o número de respostas; no alto do cartão aparecem os códigos das habilidades da BNCC discutidas, cada um com um ponto na cor das habilidades no desenho do grafo. Ao passar o \textit{mouse}, o cartão sobe um pouco, ganha uma borda verde e mostra o convite ``Entrar na conversa''; ao clicar, a conversa se abre.
+No fórum, os professores poderão conversar sobre o currículo, as aulas e o próprio grafo. A página abre com a lista das conversas em andamento, da mais recente para a mais antiga (Figura~\ref{fig-forum-lista}): cada conversa é um cartão com o título, a última mensagem, os participantes, em círculos com as iniciais, o número de respostas e os códigos das habilidades da BNCC discutidas, com um ponto na cor das habilidades no grafo. Ao passar o \textit{mouse}, o cartão sobe um pouco e mostra o convite ``Entrar na conversa''.
 
 \begin{figure}[H]
     \centering
@@ -597,7 +595,7 @@ No fórum, os professores poderão conversar sobre o currículo, as aulas e o pr
     \label{fig-forum-lista}
 \end{figure}
 
-A conversa é desenhada como um caminho em um grafo (Figura~\ref{fig-forum-conversa}). Cada mensagem é um nó, representado pelo círculo com as iniciais de quem a escreveu, e uma linha vertical, na mesma cor das arestas do desenho do grafo, liga as mensagens na ordem em que foram escritas. Cada pessoa tem sempre a mesma cor, tirada da paleta do site, o que ajuda a acompanhar quem está falando, e a primeira mensagem traz a marca ``abriu a conversa''. O último nó do caminho, tracejado e com um sinal de mais, é o lugar da resposta: o professor poderá escrever ali e, ao responder, a sua mensagem entra no fim do caminho, como um novo nó. Acima das mensagens, as habilidades em discussão aparecem de novo, e um botão na faixa de título leva de volta à lista de conversas.
+A conversa é desenhada como um caminho em um grafo (Figura~\ref{fig-forum-conversa}): cada mensagem é um nó, o círculo com as iniciais de quem a escreveu, sempre na mesma cor para a mesma pessoa, e uma linha vertical, na cor das arestas do grafo, liga as mensagens na ordem em que foram escritas. O último nó, tracejado e com um sinal de mais, é o lugar da resposta: o professor poderá escrever ali, e a sua mensagem entrará no fim do caminho, como um novo nó.
 
 \begin{figure}[H]
     \centering
@@ -610,7 +608,7 @@ A conversa é desenhada como um caminho em um grafo (Figura~\ref{fig-forum-conve
 \subsection{Ontologias}
 \label{sec-edugraph-ontologias}
 
-Na página de ontologias, o professor poderá baixar as ontologias criadas no projeto para descrever a BNCC e o pensamento computacional e reutilizá-las nos seus próprios projetos (Figura~\ref{fig-ontologias}). Elas aparecem em cartões, dois por linha, que podem ser filtrados por componente curricular com os \textit{chips} do alto da lista, ao lado da contagem das ontologias exibidas. O detalhe que marca a página é a aba do formato: presa à borda de cima de cada cartão, como a etiqueta de uma pasta de arquivos, ela indica se o arquivo é OWL, em verde, ou TTL, em terracota. Abaixo da aba vêm o título, uma descrição, uma ficha com o componente, os anos, o número de classes e a versão e, no pé do cartão, o tamanho do arquivo, a data da última atualização e o botão de baixar. Uma nota no fim da página explica os dois formatos: o OWL (\textit{Web Ontology Language}) é o padrão do World Wide Web Consortium (W3C) para ontologias, e o TTL, do formato Turtle, descreve a mesma ontologia em um texto mais fácil de ler; os dois abrem em editores de ontologias.
+Na página de ontologias, o professor poderá baixar as ontologias criadas no projeto para descrever a BNCC e o pensamento computacional e reutilizá-las nos seus próprios projetos (Figura~\ref{fig-ontologias}). Elas aparecem em cartões, que podem ser filtrados por componente curricular, cada um com uma aba presa à borda de cima, como a etiqueta de uma pasta de arquivos, que indica o formato do arquivo: OWL (\textit{Web Ontology Language}), o padrão do World Wide Web Consortium (W3C) para ontologias, em verde, ou TTL, do formato Turtle, em terracota. O cartão traz ainda o título, uma descrição, uma ficha com o componente, os anos, o número de classes e a versão e o botão de baixar.
 
 \begin{figure}[H]
     \centering
@@ -623,7 +621,7 @@ Na página de ontologias, o professor poderá baixar as ontologias criadas no pr
 \subsection{Arquiteturas Pedagógicas}
 \label{sec-edugraph-arquiteturas}
 
-Na página de arquiteturas pedagógicas, o professor poderá planejar uma aula em quatro eixos: o metodológico, que trata de como a aula é conduzida; o organizacional, de como a turma, o tempo e o espaço se organizam; o de conteúdo, do que a aula ensina; e o tecnológico, dos recursos com que ela acontece. Cada eixo é um cartão com sete caixas de escolha, quatro campos curtos para escrever e um espaço livre para anotações (Figura~\ref{fig-arquiteturas}). No eixo metodológico, por exemplo, o professor escolhe a estratégia, como a resolução de problemas, o papel do professor e o dos alunos, o tipo de atividade e a forma de avaliação e escreve o objetivo de aprendizagem e o critério de avaliação da aula. No canto de cada cartão, um pequeno círculo vai se enchendo, como um gráfico de pizza, conforme as caixas são escolhidas, ao lado da contagem, como ``6 de 7 escolhas''.
+Na página de arquiteturas pedagógicas, o professor poderá planejar uma aula em quatro eixos: o metodológico, de como a aula é conduzida; o organizacional, de como a turma, o tempo e o espaço se organizam; o de conteúdo, do que a aula ensina; e o tecnológico, dos recursos que ela usa. Cada eixo é um cartão com sete caixas de escolha, quatro campos curtos e um espaço para anotações (Figura~\ref{fig-arquiteturas}); no metodológico, por exemplo, o professor escolhe a estratégia, como a resolução de problemas, e escreve o objetivo de aprendizagem. No canto de cada cartão, um pequeno círculo se enche, como um gráfico de pizza, conforme as caixas são escolhidas.
 
 \begin{figure}[H]
     \centering
@@ -632,7 +630,7 @@ Na página de arquiteturas pedagógicas, o professor poderá planejar uma aula e
     \label{fig-arquiteturas}
 \end{figure}
 
-No fim da página, a faixa do documento resume o andamento dos quatro eixos, com o mesmo círculo para cada um, e oferece dois botões (Figura~\ref{fig-arquiteturas-baixar}): ``Limpar tudo'', que pede uma confirmação antes de apagar, e ``Baixar documento'', com o qual o professor poderá baixar um documento com as suas escolhas, gerado no próprio navegador. Tudo o que o professor preenche fica guardado no navegador e volta quando ele abre a página de novo, mesmo dias depois.
+No fim da página, a faixa do documento resume o andamento dos quatro eixos e oferece dois botões (Figura~\ref{fig-arquiteturas-baixar}): ``Limpar tudo'', que pede confirmação, e ``Baixar documento'', com o qual o professor poderá baixar um documento com as suas escolhas. Tudo o que ele preenche fica guardado no navegador e volta quando a página é aberta de novo.
 
 \begin{figure}[H]
     \centering
@@ -645,7 +643,7 @@ No fim da página, a faixa do documento resume o andamento dos quatro eixos, com
 \subsection{Entrar e Criar Conta}
 \label{sec-edugraph-contas}
 
-As telas de entrar e de criar conta darão a cada professor o seu acesso ao EduGraph (Figuras~\ref{fig-entrar} e~\ref{fig-criar-conta}). As duas usam a mesma moldura: o cabeçalho do site, um cartão no centro da tela e o rodapé, que só aparece quando a página é rolada. Para entrar, o professor informa o e-mail e a senha, com o link ``Esqueceu?'' na linha da senha; para criar a conta, informa o nome, o e-mail e uma senha de pelo menos oito caracteres. Os formulários conferem cada campo antes do envio: um campo vazio, um e-mail sem o formato certo ou uma senha curta ganham uma mensagem logo abaixo, como ``Use um e-mail válido.'', e o cursor vai direto para o primeiro campo com problema. Uma tela leva à outra pelo convite no cabeçalho, como ``Novo por aqui? Criar conta'', e a de entrar tem ainda, no pé do cartão, um link para a criação de conta. O cartão é translúcido, como um vidro fosco: ele desfoca o que está atrás e deixa ver o fundo animado, o elemento mais vivo dessas telas.
+As telas de entrar e de criar conta darão a cada professor o seu acesso ao EduGraph (Figuras~\ref{fig-entrar} e~\ref{fig-criar-conta}). As duas usam a mesma moldura: o cabeçalho do site, um cartão no centro da tela e o rodapé, abaixo da dobra. Para entrar, o professor informa o e-mail e a senha; para criar a conta, o nome, o e-mail e uma senha de pelo menos oito caracteres. Os formulários conferem cada campo antes do envio: um e-mail sem o formato certo ou uma senha curta ganham uma mensagem logo abaixo, e o cursor vai para o primeiro campo com problema. O cartão é translúcido, como um vidro fosco, e deixa ver o fundo animado, o elemento mais vivo dessas telas.
 
 \begin{figure}[H]
     \centering
@@ -661,7 +659,7 @@ As telas de entrar e de criar conta darão a cada professor o seu acesso ao EduG
     \label{fig-criar-conta}
 \end{figure}
 
-O fundo é uma rede de vértices em movimento, que lembra um grafo vivo (Figura~\ref{fig-contas-vertices}). Como o desenho do grafo, ele é feito em um \textit{canvas}, que ocupa a tela inteira, atrás do cabeçalho, do cartão e do rodapé, e é animado quadro a quadro com o \texttt{requestAnimationFrame} (Seção~\ref{sec-referencial-tecnologias}). Ao abrir a tela, os vértices são espalhados ao acaso, cada um com uma das cores da paleta do site --- verde, terracota, dourado ou bege --- e com uma pequena velocidade, em uma direção qualquer. A cada quadro, cada vértice anda um pouco e, quando passa um pouco da borda da tela, volta, como uma bola que rebate na parede. Entre dois vértices que estão a menos de 200 pixels um do outro, o motor traça uma aresta, mais forte quanto mais perto eles estão; assim, as ligações aparecem e somem sozinhas conforme os vértices se movem. A figura mostra o mesmo trecho do fundo em três momentos, com alguns segundos entre eles.
+O fundo é uma rede de vértices em movimento, que lembra um grafo vivo (Figura~\ref{fig-contas-vertices}). Ele é desenhado em um \textit{canvas} que ocupa a tela inteira, atrás do cartão e do rodapé, e animado com o \texttt{requestAnimationFrame} (Seção~\ref{sec-referencial-tecnologias}). Os vértices são espalhados ao acaso, cada um com uma cor da paleta do site e uma pequena velocidade; a cada quadro, cada um anda um pouco e, ao passar da borda da tela, volta, como uma bola que rebate na parede. Entre vértices a menos de 200 pixels um do outro, o motor traça uma aresta, mais forte quanto mais perto eles estão, de modo que as ligações aparecem e somem sozinhas.
 
 \begin{figure}[H]
     \centering
@@ -679,7 +677,7 @@ Os vértices também passam por baixo do rodapé, que nessas telas é translúci
     \label{fig-contas-rodape}
 \end{figure}
 
-O fundo responde ainda ao \textit{mouse}. Um vértice acompanha o ponteiro e se liga aos vizinhos, como se o professor puxasse a rede, e, ao clicar e segurar, novos vértices nascem no lugar do clique: três de uma vez e mais um a cada vinte avos de segundo, enquanto o botão continua pressionado (Figura~\ref{fig-contas-clique}). Os vértices novos surgem aos poucos, do transparente ao opaco, e se espalham pela tela. No tema claro, a rede é mais densa, com vértices menores e arestas mais finas; no escuro, ela segue os valores do protótipo final, que a adaptou do projeto de código aberto canvas-particle-network, de Julian Laval\footnote{Disponível em: \url{https://github.com/JulianLaval/canvas-particle-network}.}.
+O fundo responde ainda ao \textit{mouse}: um vértice acompanha o ponteiro e se liga aos vizinhos, e, ao clicar e segurar, novos vértices nascem no lugar do clique, surgindo aos poucos e se espalhando pela tela (Figura~\ref{fig-contas-clique}). A rede veio do protótipo final, que a adaptou do projeto de código aberto canvas-particle-network, de Julian Laval\footnote{Disponível em: \url{https://github.com/JulianLaval/canvas-particle-network}.}.
 
 \begin{figure}[H]
     \centering
@@ -688,26 +686,26 @@ O fundo responde ainda ao \textit{mouse}. Um vértice acompanha o ponteiro e se 
     \label{fig-contas-clique}
 \end{figure}
 
-Para quem prefere menos movimento, um botão de acessibilidade, acima dos botões de tamanho das letras, oferece a opção ``Desativar animações e física'', a mesma da página de grafos: com ela ligada, o fundo fica parado, e a escolha vale também para o grafo. O fundo fica parado, ainda, quando o próprio sistema operacional do usuário pede menos movimento na tela, uma preferência que o navegador informa ao site.
+Para quem prefere menos movimento, um botão de acessibilidade oferece a opção ``Desativar animações e física'', a mesma da página de grafos, que deixa o fundo parado; ele também fica parado quando o sistema operacional do usuário pede menos movimento na tela.
 
 
 %%% Início de seção. %%%
 \section{Acessibilidade}
 \label{sec-edugraph-acessibilidade}
 
-A acessibilidade na web consiste em tornar páginas e aplicações web utilizáveis por todas as pessoas, inclusive as que têm alguma deficiência. A principal referência na área são as Diretrizes de Acessibilidade para Conteúdo Web (\textit{Web Content Accessibility Guidelines}, WCAG), do W3C, que reúnem recomendações voltadas a pessoas com cegueira e baixa visão, surdez, mobilidade reduzida, fotossensibilidade e limitações cognitivas, entre outras condições, organizadas em quatro princípios: o conteúdo deve ser perceptível, operável, compreensível e robusto \cite{w3c2024wcag22}.
+A acessibilidade na web consiste em tornar páginas e aplicações web utilizáveis por todas as pessoas, inclusive as que têm alguma deficiência. A principal referência na área são as Diretrizes de Acessibilidade para Conteúdo Web (\textit{Web Content Accessibility Guidelines}, WCAG), do W3C, que reúnem recomendações para pessoas com cegueira e baixa visão, surdez, mobilidade reduzida, fotossensibilidade e limitações cognitivas, entre outras, organizadas em quatro princípios: o conteúdo deve ser perceptível, operável, compreensível e robusto \cite{w3c2024wcag22}.
 
 Os recursos de acessibilidade do EduGraph foram pensados a partir dessas diretrizes e ficam perto de onde são usados:
 
 \begin{itemize}
-    \item \textbf{Tamanho das letras:} dois botões, com a letra ``A'' em tamanho grande e pequeno, ampliam ou reduzem o texto do site inteiro, de 60\% a 160\% do tamanho padrão (Seção~\ref{sec-edugraph-navegacao}). A Figura~\ref{fig-acess-fonte} mostra o início da página inicial em 100\% e em 160\%;
+    \item \textbf{Tamanho das letras:} dois botões, com a letra ``A'' em tamanho grande e pequeno, ampliam ou reduzem o texto do site inteiro, de 60\% a 160\% do tamanho padrão (Figura~\ref{fig-acess-fonte});
     \item \textbf{Zoom no grafo:} o professor pode aproximar e afastar apenas o grafo, pela roda do \textit{mouse} ou pelos botões ao lado do desenho, sem alterar o resto da página, o que ajuda a ver os nós e os seus rótulos de perto;
-    \item \textbf{Formas em vez de cores:} os tipos de nó podem ser identificados também por formas --- losango para o ano, estrela para a área, hexágono para o componente, quadrado para a unidade temática, triângulo para o objeto de conhecimento e círculo para a habilidade ---, já que as WCAG recomendam que a cor não seja o único meio de transmitir uma informação \cite{w3c2024wcag22};
+    \item \textbf{Formas em vez de cores:} os tipos de nó podem ser identificados também por formas --- losango, estrela, hexágono, quadrado, triângulo e círculo ---, já que as WCAG recomendam que a cor não seja o único meio de transmitir uma informação \cite{w3c2024wcag22};
     \item \textbf{Paletas para daltonismo:} além das cores padrão, o grafo pode ser exibido em paletas próprias para protanopia, deuteranopia e tritanopia;
-    \item \textbf{Desligar animações e física:} o movimento da simulação pode ser desligado, e o grafo aparece já assentado, o que alivia computadores com menos recursos e ajuda quem se incomoda com movimento na tela. Nas telas de conta, a mesma opção deixa parado o fundo de vértices, que também para quando o sistema operacional do usuário pede menos movimento; esse mesmo pedido desliga os pequenos deslizes dos cartões do fórum e dos campos das arquiteturas pedagógicas;
+    \item \textbf{Desligar animações e física:} o movimento da simulação pode ser desligado, e o grafo aparece já assentado, o que alivia computadores com menos recursos e ajuda quem se incomoda com movimento na tela; a mesma opção deixa parado o fundo das telas de conta, que também para quando o sistema operacional pede menos movimento;
     \item \textbf{Tema claro e escuro:} o site pode ser usado com fundo claro ou escuro (Seção~\ref{sec-edugraph-identidade});
-    \item \textbf{Teclado e foco:} os campos da busca funcionam pelas setas, pelo Enter e pelo Esc, e a tecla Esc também fecha os balões e desfaz a seleção do grafo. Os \textit{chips}, os cartões do fórum e os botões das páginas de conteúdo ganham um contorno verde quando recebem o foco pelo teclado, o que mostra onde o professor está na página (Figura~\ref{fig-acess-foco});
-    \item \textbf{Leitores de tela:} os botões que só têm ícone recebem um nome, como ``Alternar modo claro e escuro'', que os leitores de tela anunciam; as opções que ligam e desligam informam se estão marcadas; os balões se apresentam como diálogos; os campos da busca seguem o padrão de caixa de combinação recomendado pelo W3C; e a linha de status da busca e os erros dos formulários são anunciados assim que aparecem.
+    \item \textbf{Teclado e foco:} os campos da busca funcionam pelas setas, pelo Enter e pelo Esc, e os \textit{chips}, os cartões do fórum e os botões das páginas de conteúdo ganham um contorno verde quando recebem o foco pelo teclado (Figura~\ref{fig-acess-foco});
+    \item \textbf{Leitores de tela:} os botões que só têm ícone recebem um nome, como ``Alternar modo claro e escuro'', anunciado pelos leitores de tela; as opções que ligam e desligam informam se estão marcadas; e a linha de status da busca e os erros dos formulários são anunciados assim que aparecem.
 \end{itemize}
 
 \begin{figure}[H]
@@ -759,7 +757,7 @@ As escolhas do usuário ficam guardadas no navegador e valem nas visitas seguint
     \end{tabular}}
 \end{table}
 
-As paletas para daltonismo existem porque parte das pessoas não distingue bem certas cores. No tipo mais comum, o daltonismo vermelho-verde, que atinge cerca de 8\% dos homens de origem caucasiana, cores vermelhas e verdes de brilho parecido se confundem; na tritanopia, bem mais rara, a dificuldade está nos tons de azul. Como o grafo usa uma cor para cada tipo de nó, duas cores que se confundem fazem dois tipos parecerem um só. Por isso, cada paleta do EduGraph foi montada com cores do Design Universal de Cores (\textit{Color Universal Design}, CUD), um conjunto de cores pensado para ser distinguível por pessoas com todos os tipos de visão de cores \cite{okabe2008cud}, escolhendo, para cada tipo de daltonismo, as cores que continuam mais diferentes entre si na visão dessas pessoas. A Figura~\ref{fig-acess-paletas} mostra o mesmo grafo em cada uma das opções. Elas ficam no botão de cores da coluna de controles e no perfil, cada paleta com uma amostra das suas seis cores e uma frase sobre o tipo de daltonismo, como ``dificuldade com vermelho'' (Figura~\ref{fig-grafos-perfil}). Escolher uma paleta troca as variáveis de cor da página; o \textit{canvas}, que lê essas variáveis, redesenha o grafo com as novas cores na hora, e a legenda e os pontos coloridos do resto do site acompanham a troca.
+As paletas para daltonismo existem porque parte das pessoas não distingue bem certas cores. No tipo mais comum, o daltonismo vermelho-verde, que atinge cerca de 8\% dos homens de origem caucasiana, cores vermelhas e verdes de brilho parecido se confundem; na tritanopia, bem mais rara, a dificuldade está nos tons de azul. Como o grafo usa uma cor para cada tipo de nó, duas cores que se confundem fazem dois tipos parecerem um só. Por isso, cada paleta do EduGraph foi montada com cores do Design Universal de Cores (\textit{Color Universal Design}, CUD), um conjunto de cores pensado para ser distinguível por pessoas com todos os tipos de visão de cores \cite{okabe2008cud}, escolhendo, para cada tipo de daltonismo, as cores que continuam mais diferentes entre si na visão dessas pessoas. A Figura~\ref{fig-acess-paletas} mostra o mesmo grafo em cada uma das opções, que ficam no botão de cores da coluna de controles e no perfil (Figura~\ref{fig-grafos-perfil}); ao escolher uma paleta, o \textit{canvas} redesenha o grafo com as novas cores na hora.
 
 \begin{figure}[H]
     \centering
@@ -787,11 +785,11 @@ Os pontos em que a acessibilidade do site ainda pode melhorar estão na Seção~
 Como todo software, a versão atual do EduGraph tem limitações, que apontam os próximos passos do trabalho (Seção~\ref{sec-conclusoes-trabalhosfuturos}):
 
 \begin{itemize}
-    \item \textbf{Janelas estreitas:} o cabeçalho foi pensado para telas largas. Em janelas com menos de cerca de 1.500 pixels de largura, os itens do menu encostam nos logotipos institucionais, e aumentar as letras tem o mesmo efeito, porque o zoom diminui o espaço disponível. Com as letras no maior tamanho, os botões fixos de tamanho das letras chegam a cobrir o ``Criar conta gratuita'' da página inicial.
-    \item \textbf{Teclado:} parte da navegação ainda depende do \textit{mouse}. Os itens do menu, o botão de tema e o ``Entrar'' do cabeçalho não são alcançados pela tecla Tab, e os nós do desenho só podem ser escolhidos com o \textit{mouse}.
-    \item \textbf{Leitores de tela:} o grafo é desenhado no \textit{canvas}, que é uma imagem sem descrição para os leitores de tela. O texto de cada nó só fica disponível no painel de contexto, depois que o nó é selecionado.
-    \item \textbf{Contraste:} algumas cores ficam abaixo do contraste mínimo de 4,5 para 1 que as WCAG pedem para o texto \cite{w3c2024wcag22}: o cinza das dicas dos campos e das notas, no tema claro, e, no tema escuro, o âmbar dos rótulos pequenos e o texto branco dos botões verdes.
+    \item \textbf{Janelas estreitas:} o cabeçalho foi pensado para telas largas. Em janelas com menos de cerca de 1.500 pixels, ou com as letras aumentadas, os itens do menu encostam nos logotipos institucionais, e, com as letras no maior tamanho, os botões fixos de tamanho das letras cobrem o ``Criar conta gratuita'' da página inicial.
+    \item \textbf{Teclado:} os itens do menu, o botão de tema e o ``Entrar'' do cabeçalho não são alcançados pela tecla Tab, e os nós do desenho só podem ser escolhidos com o \textit{mouse}.
+    \item \textbf{Leitores de tela:} o grafo, desenhado no \textit{canvas}, é uma imagem sem descrição para os leitores de tela; o texto de cada nó só aparece no painel, depois que o nó é selecionado.
+    \item \textbf{Contraste:} algumas cores ficam abaixo do contraste mínimo de 4,5 para 1 que as WCAG pedem para o texto \cite{w3c2024wcag22}: o cinza das dicas dos campos, no tema claro, e, no escuro, o âmbar dos rótulos pequenos e o branco dos botões verdes.
     \item \textbf{Animações da página inicial:} o giro do globo, o desfile dos depoimentos e a contagem dos números não obedecem à opção de desativar animações nem ao pedido de menos movimento do sistema operacional.
-    \item \textbf{Desempenho:} o motor do grafo já não desenha com o grafo parado, mas cada quadro ainda pode ficar mais barato. O fundo pontilhado do palco é desenhado ponto a ponto, e arrastar o painel de contexto faz a página inteira ser recalculada a cada movimento.
-    \item \textbf{Tamanho do desenho:} cada resposta é desenhada com até 300 nós, e o resumo do alto do palco informa quantos ficaram de fora; cada expansão traz até 100 vizinhos por vez.
+    \item \textbf{Desempenho:} cada quadro do motor ainda pode ficar mais barato: o fundo pontilhado do palco é desenhado ponto a ponto, e arrastar o painel faz a página inteira ser recalculada a cada movimento.
+    \item \textbf{Tamanho do desenho:} cada resposta é desenhada com até 300 nós, e cada expansão traz até 100 vizinhos por vez.
 \end{itemize}
