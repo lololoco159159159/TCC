@@ -289,7 +289,9 @@ Sobre essa base, o site repete um pequeno conjunto de peças visuais, o que dá 
 \section{Navegação e Elementos Comuns}
 \label{sec-edugraph-navegacao}
 
-Texto.
+Algumas peças aparecem em todas as telas e dão ao EduGraph uma navegação única: o cabeçalho, o rodapé, o botão de tema e os botões de tamanho das letras. Como são componentes compartilhados (Seção~\ref{sec-edugraph-arquitetura}), elas são escritas uma vez e entram em todas as páginas, sempre iguais.
+
+O cabeçalho (Figura~\ref{fig-header}) tem três partes. À esquerda, o logotipo leva de volta à página inicial. No centro, o menu reúne as páginas do site --- Grafos, BNCC, Fórum, Home, Ontologias e Arquiteturas pedagógicas ---, e o item da página aberta aparece em verde e sublinhado; o item BNCC abre a página oficial da BNCC, no site do MEC, em uma nova aba. À direita ficam os logotipos do LabOtim e da UFES, o botão de tema e o espaço da conta, que mostra os botões de entrar e de criar conta, o perfil, na página de grafos, ou o convite para trocar de tela, nas telas de conta, como ``Novo por aqui? Criar conta''. O menu fica sempre no centro exato da tela: as duas laterais dividem igualmente o espaço que sobra, e o espaço da conta tem largura fixa. Assim, ao passar da página inicial para a de grafos, por exemplo, os botões de conta dão lugar ao perfil sem que nenhum item do menu mude de lugar. Na figura, o cabeçalho aparece dividido em duas linhas, para caber na página.
 
 \begin{figure}[H]
     \centering
@@ -299,6 +301,8 @@ Texto.
     \notafigura{print já feito: o header saiu em duas linhas pra dar pra ler na página. em cima, o logo e a navegação; embaixo, os logos do labotim e da ufes, o botão de tema e o entrar/criar conta.}
 \end{figure}
 
+O botão de tema (Figura~\ref{fig-tema-botao}) foi desenhado como uma pequena paisagem. No tema claro, um sol aparece sobre um céu azul com nuvens; ao clicar, a bola desliza para a esquerda e vira uma lua com crateras, sobre um céu roxo com estrelas, e o site inteiro passa para o tema escuro. O deslize dura menos de meio segundo e termina com um leve quique. Ele é feito com uma transformação do CSS, um tipo de movimento que o navegador consegue calcular na placa de vídeo, sem redesenhar a página; por isso, a animação continua suave mesmo enquanto todas as cores do site mudam ao mesmo tempo.
+
 \begin{figure}[H]
     \centering
     \caption{Botão de troca de tema nos estados claro e escuro}
@@ -307,6 +311,8 @@ Texto.
     \notafigura{print já feito: o botão de tema bem de perto, com o sol no claro e a lua no escuro.}
 \end{figure}
 
+Os botões de tamanho das letras (Figura~\ref{fig-fonte-widget}) ficam fixos no meio da lateral direita da tela: um A grande, que aumenta as letras, sobre um A pequeno, que diminui, com o tamanho atual entre eles. Cada clique avança ou recua um passo de 20 pontos percentuais, de 60\% a 160\%, e o site inteiro acompanha (Seção~\ref{sec-edugraph-arquitetura}); quando um limite é alcançado, o botão que não tem mais efeito fica apagado. Na página de grafos, os mesmos botões aparecem em versão compacta, na coluna de controles do desenho.
+
 \begin{figure}[H]
     \centering
     \caption{Controle do tamanho da letra}
@@ -314,6 +320,8 @@ Texto.
     \captura[0.12\textwidth]{figuras/fig-fonte-widget.jpg}
     \notafigura{print já feito: o botãozinho do A/A na lateral, em 100\%.}
 \end{figure}
+
+O rodapé (Figura~\ref{fig-rodape}) fecha todas as páginas em três faixas. Na primeira, o logotipo vem acompanhado de uma frase de apresentação e de duas colunas de links, Plataforma e Apoio, que levam às páginas do site, à BNCC e à criação de conta. Na segunda, sob o rótulo ``Uma iniciativa de'', ficam os logotipos do LabOtim e da UFES, maiores que os do cabeçalho. Na última, uma linha discreta traz os direitos do EduGraph. Nas telas de conta, o mesmo rodapé fica translúcido e deixa ver o fundo animado que passa por trás dele (Seção~\ref{sec-edugraph-contas}).
 
 \begin{figure}[H]
     \centering
@@ -328,7 +336,9 @@ Texto.
 \section{Página Inicial}
 \label{sec-edugraph-inicial}
 
-Texto.
+A página inicial é a porta de entrada do EduGraph e foi construída como um percurso de leitura, como no protótipo (Seção~\ref{sec-edugraph-prototipacao}): conforme o professor rola a página, cada seção apresenta uma parte da proposta, até levá-lo ao grafo da sua turma. São cinco seções --- a abertura, o globo de conexões, os números, os depoimentos e as turmas ---, e quase todas reagem à rolagem ou ao \textit{mouse}.
+
+A abertura (Figura~\ref{fig-home-hero}) apresenta a proposta logo de início. À esquerda ficam o rótulo ``BNCC~$\cdot$~Pensamento Computacional'', o título ``Conhecimento \textit{conectado.}'' e um parágrafo que convida o professor a ver como cada habilidade se liga às matérias que ele já ensina. À direita, dois caminhos, separados por um ``ou'': o botão ``Criar conta gratuita'', sob o convite ``Junte-se à comunidade'', e o botão ``Entrar'', para quem já tem conta.
 
 \begin{figure}[H]
     \centering
@@ -338,6 +348,16 @@ Texto.
     \notafigura{print já feito: a home logo no começo, tema claro, janela de 1600 por 1000.}
 \end{figure}
 
+Logo abaixo, a seção ``Cada matéria tem sua rede.'' traz o efeito mais marcante da página: um globo de nós que ilustra a ideia do EduGraph, com matérias, como Matemática, Ciências e Português, e conceitos da Computação, como Algoritmo, Lógica e Abstração, ligados entre si (Figura~\ref{fig-home-globo}). O globo é desenhado em SVG e funciona em três tempos.
+
+\begin{enumerate}
+    \item \textbf{O giro.} Quando a seção chega ao topo, ela fica presa na tela, com o recurso \textit{sticky} do CSS, enquanto o professor percorre uma área de rolagem quase três vezes mais alta que a janela. Nesse trecho, em vez de a página subir, a rolagem faz o globo dar uma volta completa em torno do próprio eixo. Para isso, um laço com o \texttt{requestAnimationFrame} mede, a cada quadro, quanto do trecho já foi rolado, e esse valor, de 0 a 1, vira o ângulo de giro. Os 15 nós ficam sobre a superfície de uma esfera; a cada ângulo, a posição de cada um é girada e projetada no plano da tela, e os nós que estão na parte de trás ficam menores e mais apagados, o que dá a sensação de profundidade.
+    \item \textbf{O realce.} Ao passar o \textit{mouse} sobre um nó, as suas ligações acendem em verde, com o nome de cada relação, como ``base para'' e ``fundamenta'', e o resto do globo se apaga. Um aviso no alto da seção, ``Passe o mouse nas matérias para ver as conexões'', convida a esse gesto e some conforme a página é rolada.
+    \item \textbf{A saída.} Perto do fim do trecho, o globo desliza para a esquerda e cresce um pouco, e um texto surge pela direita, com o link ``Ver todos os grafos'', que leva à página de grafos.
+\end{enumerate}
+
+A figura mostra dois momentos: à esquerda, o globo com o \textit{mouse} sobre Matemática; à direita, depois de girar, com o texto já à vista.
+
 \begin{figure}[H]
     \centering
     \caption{Seção ``Cada matéria tem sua rede'', com o globo de nós}
@@ -345,6 +365,8 @@ Texto.
     \captura{figuras/fig-home-globo.jpg}
     \notafigura{print já feito, em duas partes: na esquerda, o globo no começo da rolagem, com o mouse em cima de matemática e as conexões dela acesas; na direita, o globo depois de rolar, já de lado, com o texto da seção aparecendo.}
 \end{figure}
+
+Em seguida, uma faixa mostra três números do repositório: as habilidades mapeadas, as unidades temáticas conectadas e os anos disponíveis (Figura~\ref{fig-home-numeros}). Os valores vêm do próprio repositório, pela API, e acompanham o crescimento da base sem que o código precise mudar. Quando a faixa aparece na tela, os números são contados de zero até o valor final em pouco mais de um segundo, começando devagar, acelerando no meio e desacelerando no fim. Para saber a hora de começar, o componente usa um observador de interseção, um recurso do navegador que avisa quando um elemento entra na área visível: a contagem começa quando cerca de um terço da faixa está à vista e acontece uma vez só. Se o repositório não responder, os números ficam como um travessão, e o resto da página funciona normalmente.
 
 \begin{figure}[H]
     \centering
@@ -354,6 +376,8 @@ Texto.
     \notafigura{print já feito: a faixa dos números, que o site conta direto do banco. no texto não cito os valores, porque a base cresce todo dia.}
 \end{figure}
 
+A seção de depoimentos, ``Quem ensina, \textit{sabe o que funciona.}'', usa a mesma ideia do globo: ela fica presa na tela, e a rolagem conta uma pequena história em duas fases (Figura~\ref{fig-home-depoimentos}). Na primeira, um desfile: à esquerda, o número do depoimento, o nome, a função e a etapa de quem fala; à direita, um cartão grande, inclinado em perspectiva, com a citação em letra serifada e itálica. A cada trecho rolado, o cartão desliza e dá lugar ao seguinte, e uma linha em terracota, no pé da seção, mostra quanto do desfile já passou. Na segunda fase, a cortina: toda a camada dos depoimentos desliza para a esquerda e revela, por trás dela, a seção das turmas. No protótipo, essa parede de cartões era feita em três dimensões, com uma biblioteca de gráficos 3D; no site, ela foi refeita só com HTML e CSS, e a inclinação do cartão vem de uma transformação em perspectiva, sem nenhuma biblioteca.
+
 \begin{figure}[H]
     \centering
     \caption{Seção de depoimentos de professores}
@@ -361,6 +385,8 @@ Texto.
     \captura{figuras/fig-home-depoimentos.jpg}
     \notafigura{print já feito: o desfile de depoimentos parado no segundo cartão.}
 \end{figure}
+
+Revelada pela cortina, a seção ``Encontre as habilidades da sua turma.'' mostra um cartão para cada ano que o repositório tem (Figura~\ref{fig-home-turmas}). Os cartões também vêm da base: quando ela ganha um ano novo, ele aparece na grade sem nenhuma mudança no código. Ao clicar em um cartão, abre-se um balão com os componentes curriculares daquele ano, em forma de \textit{chips}; o professor escolhe o da sua turma e clica em ``Ver o grafo desta turma'', e a página de grafos abre com o ano, a área e o componente já escolhidos na busca, faltando só a pergunta. Sem um componente escolhido, a busca abre só com o ano. O balão se posiciona sozinho, abrindo para baixo ou para cima do cartão conforme o espaço que resta na tela, e fecha no X, com a tecla Esc ou com um clique fora dele.
 
 \begin{figure}[H]
     \centering
@@ -511,21 +537,23 @@ Texto.
 \section{Telas Complementares}
 \label{sec-edugraph-complementares}
 
-Texto.
+Além da página inicial e da de grafos, o EduGraph reúne as telas que completam o repositório de conhecimento: o fórum, as ontologias, as arquiteturas pedagógicas e as telas de conta. As três primeiras abrem com a mesma faixa de título (Seção~\ref{sec-edugraph-arquitetura}), e cada uma tem um detalhe visual próprio, apresentado a seguir.
 
 
 \subsection{Fórum}
 \label{sec-edugraph-forum}
 
-Texto.
+No fórum, os professores poderão conversar sobre o currículo, as aulas e o próprio grafo. A página abre com a lista das conversas em andamento, da mais recente para a mais antiga (Figura~\ref{fig-forum-lista}). Cada conversa é um cartão com o título, a última mensagem, as pessoas que participam, em pequenos círculos com as iniciais, e o número de respostas; no alto do cartão aparecem os códigos das habilidades da BNCC discutidas, cada um com um ponto na cor das habilidades no desenho do grafo. Ao passar o \textit{mouse}, o cartão sobe um pouco, ganha uma borda verde e mostra o convite ``Entrar na conversa''; ao clicar, a conversa se abre.
 
 \begin{figure}[H]
     \centering
     \caption{Lista de conversas do fórum}
     \label{fig-forum-lista}
     \captura{figuras/fig-forum-lista.jpg}
-    \notafigura{print já feito: a lista de conversas do fórum, com o aviso de prévia.}
+    \notafigura{print já feito: a lista de conversas do fórum.}
 \end{figure}
+
+A conversa é desenhada como um caminho em um grafo (Figura~\ref{fig-forum-conversa}). Cada mensagem é um nó, representado pelo círculo com as iniciais de quem a escreveu, e uma linha vertical, na mesma cor das arestas do desenho do grafo, liga as mensagens na ordem em que foram escritas. Cada pessoa tem sempre a mesma cor, tirada da paleta do site, o que ajuda a acompanhar quem está falando, e a primeira mensagem traz a marca ``abriu a conversa''. O último nó do caminho, tracejado e com um sinal de mais, é o lugar da resposta: o professor poderá escrever ali e, ao responder, a sua mensagem entra no fim do caminho, como um novo nó. Acima das mensagens, as habilidades em discussão aparecem de novo, e um botão na faixa de título leva de volta à lista de conversas.
 
 \begin{figure}[H]
     \centering
@@ -539,29 +567,31 @@ Texto.
 \subsection{Ontologias}
 \label{sec-edugraph-ontologias}
 
-Texto.
+Na página de ontologias, o professor poderá baixar as ontologias criadas no projeto para descrever a BNCC e o pensamento computacional e reutilizá-las nos seus próprios projetos (Figura~\ref{fig-ontologias}). Elas aparecem em cartões, dois por linha, que podem ser filtrados por componente curricular com os \textit{chips} do alto da lista, ao lado da contagem das ontologias exibidas. O detalhe que marca a página é a aba do formato: presa à borda de cima de cada cartão, como a etiqueta de uma pasta de arquivos, ela indica se o arquivo é OWL, em verde, ou TTL, em terracota. Abaixo da aba vêm o título, uma descrição, uma ficha com o componente, os anos, o número de classes e a versão e, no pé do cartão, o tamanho do arquivo, a data da última atualização e o botão de baixar. Uma nota no fim da página explica os dois formatos: o OWL (\textit{Web Ontology Language}) é o padrão do W3C para ontologias, e o TTL, do formato Turtle, descreve a mesma ontologia em um texto mais fácil de ler; os dois abrem em editores de ontologias.
 
 \begin{figure}[H]
     \centering
     \caption{Página de ontologias}
     \label{fig-ontologias}
     \captura{figuras/fig-ontologias.jpg}
-    \notafigura{print já feito: a página de ontologias com os cartões, a aba do formato e o baixar desligado.}
+    \notafigura{print já feito: a página de ontologias, com o filtro por componente e os cartões, cada um com a aba do formato.}
 \end{figure}
 
 
 \subsection{Arquiteturas Pedagógicas}
 \label{sec-edugraph-arquiteturas}
 
-Texto.
+Na página de arquiteturas pedagógicas, o professor poderá planejar uma aula em quatro eixos: o metodológico, que trata de como a aula é conduzida; o organizacional, de como a turma, o tempo e o espaço se organizam; o de conteúdo, do que a aula ensina; e o tecnológico, dos recursos com que ela acontece. Cada eixo é um cartão com sete caixas de escolha, quatro campos curtos para escrever e um espaço livre para anotações (Figura~\ref{fig-arquiteturas}). No eixo metodológico, por exemplo, o professor escolhe a estratégia, como a resolução de problemas, o papel do professor e o dos alunos, o tipo de atividade e a forma de avaliação e escreve o objetivo de aprendizagem e o critério de avaliação da aula. No canto de cada cartão, um pequeno círculo vai se enchendo, como um gráfico de pizza, conforme as caixas são escolhidas, ao lado da contagem, como ``6 de 7 escolhas''.
 
 \begin{figure}[H]
     \centering
     \caption{Cards dos eixos das arquiteturas pedagógicas}
     \label{fig-arquiteturas}
     \captura{figuras/fig-arquiteturas.jpg}
-    \notafigura{print já feito: o card do eixo metodológico preenchido com uma aula de exemplo (escalas de tempo, 1º ano), com 6 de 7 escolhas.}
+    \notafigura{print já feito: o card do eixo metodológico preenchido com uma aula sobre os períodos do dia, com 6 de 7 escolhas.}
 \end{figure}
+
+No fim da página, a faixa do documento resume o andamento dos quatro eixos, com o mesmo círculo para cada um, e oferece dois botões (Figura~\ref{fig-arquiteturas-baixar}): ``Limpar tudo'', que pede uma confirmação antes de apagar, e ``Baixar documento'', com o qual o professor poderá baixar um documento com as suas escolhas, gerado no próprio navegador. Tudo o que o professor preenche fica guardado no navegador e volta quando ele abre a página de novo, mesmo dias depois.
 
 \begin{figure}[H]
     \centering
@@ -575,7 +605,7 @@ Texto.
 \subsection{Entrar e Criar Conta}
 \label{sec-edugraph-contas}
 
-Texto.
+As telas de entrar e de criar conta darão a cada professor o seu acesso ao EduGraph (Figuras~\ref{fig-entrar} e~\ref{fig-criar-conta}). As duas usam a mesma moldura: o cabeçalho do site, um cartão no centro da tela e o rodapé, que só aparece quando a página é rolada. Para entrar, o professor informa o e-mail e a senha, com o link ``Esqueceu?'' na linha da senha; para criar a conta, informa o nome, o e-mail e uma senha de pelo menos oito caracteres. Os formulários conferem cada campo antes do envio: um campo vazio, um e-mail sem o formato certo ou uma senha curta ganham uma mensagem logo abaixo, como ``Use um e-mail válido.'', e o cursor vai direto para o primeiro campo com problema. Uma tela leva à outra pelo convite no cabeçalho, como ``Novo por aqui? Criar conta'', e a de entrar tem ainda, no pé do cartão, um link para a criação de conta. O cartão é translúcido, como um vidro fosco: ele desfoca o que está atrás e deixa ver o fundo animado, o elemento mais vivo dessas telas.
 
 \begin{figure}[H]
     \centering
@@ -593,6 +623,8 @@ Texto.
     \notafigura{print já feito: a tela de criar conta, com o mesmo fundo.}
 \end{figure}
 
+O fundo é uma rede de vértices em movimento, que lembra um grafo vivo (Figura~\ref{fig-contas-vertices}). Como o desenho do grafo, ele é feito em um \textit{canvas}, que ocupa a tela inteira, atrás do cabeçalho, do cartão e do rodapé, e é animado quadro a quadro com o \texttt{requestAnimationFrame} (Seção~\ref{sec-referencial-tecnologias}). Ao abrir a tela, os vértices são espalhados ao acaso, cada um com uma das cores da paleta do site --- verde, terracota, dourado ou bege --- e com uma pequena velocidade, em uma direção qualquer. A cada quadro, cada vértice anda um pouco e, quando passa um pouco da borda da tela, volta, como uma bola que rebate na parede. Entre dois vértices que estão a menos de 200 pixels um do outro, o motor traça uma aresta, mais forte quanto mais perto eles estão; assim, as ligações aparecem e somem sozinhas conforme os vértices se movem. A figura mostra o mesmo trecho do fundo em três momentos, com alguns segundos entre eles.
+
 \begin{figure}[H]
     \centering
     \caption{Vértices em movimento no fundo das telas de conta, em três momentos}
@@ -600,6 +632,8 @@ Texto.
     \captura{figuras/fig-contas-vertices.jpg}
     \notafigura{print já feito: três recortes da mesma parte do fundo da tela de criar conta, com uns seis segundos entre um e outro, pra mostrar os vértices andando e as ligações mudando.}
 \end{figure}
+
+Os vértices também passam por baixo do rodapé, que nessas telas é translúcido, como o cartão (Figura~\ref{fig-contas-rodape}).
 
 \begin{figure}[H]
     \centering
@@ -609,6 +643,8 @@ Texto.
     \notafigura{print já feito: o fim da tela de criar conta, com os vértices continuando por baixo do rodapé translúcido, atrás do texto e dos logos.}
 \end{figure}
 
+O fundo responde ainda ao \textit{mouse}. Um vértice acompanha o ponteiro e se liga aos vizinhos, como se o professor puxasse a rede, e, ao clicar e segurar, novos vértices nascem no lugar do clique: três de uma vez e mais um a cada vinte avos de segundo, enquanto o botão continua pressionado (Figura~\ref{fig-contas-clique}). Os vértices novos surgem aos poucos, do transparente ao opaco, e se espalham pela tela. No tema claro, a rede é mais densa, com vértices menores e arestas mais finas; no escuro, ela segue os valores do protótipo final, que a adaptou do projeto de código aberto canvas-particle-network, de Julian Laval\footnote{Disponível em: \url{https://github.com/JulianLaval/canvas-particle-network}.}.
+
 \begin{figure}[H]
     \centering
     \caption{Vértices criados por um clique no fundo das telas de conta}
@@ -616,6 +652,8 @@ Texto.
     \captura{figuras/fig-contas-clique.jpg}
     \notafigura{print já feito: três recortes do mesmo lugar: antes do clique, logo depois de clicar e segurar, e uns segundos depois, com o monte de vértices novos que o clique criou.}
 \end{figure}
+
+Para quem prefere menos movimento, um botão de acessibilidade, acima dos botões de tamanho das letras, oferece a opção ``Desativar animações e física'', a mesma da página de grafos: com ela ligada, o fundo fica parado, e a escolha vale também para o grafo. O fundo fica parado, ainda, quando o próprio sistema operacional do usuário pede menos movimento na tela, uma preferência que o navegador informa ao site.
 
 
 %%% Início de seção. %%%
