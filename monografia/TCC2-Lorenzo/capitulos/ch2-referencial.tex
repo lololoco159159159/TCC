@@ -111,10 +111,9 @@ Desenhar um grafo consiste em atribuir uma posição a cada nó e traçar as are
 
 \begin{figure}[H]
     \centering
-    \caption{O mesmo recorte do grafo desenhado pelo layout por forças e pelo layout hierárquico}
-    \label{fig-vis-layouts}
     \captura{figuras/fig-vis-layouts.jpg}
-    \notafigura{print já feito: o mesmo grafo (1º ano, ciências, ``o ano inteiro nesta matéria'') no layout de forças, na esquerda, e no hierárquico, na direita. recortei só o desenho, sem o painel e sem a legenda.}
+    \caption{O mesmo grafo desenhado pelo layout por forças, à esquerda, e pelo layout hierárquico, à direita}
+    \label{fig-vis-layouts}
 \end{figure}
 
 
@@ -152,8 +151,6 @@ Quando o grafo tem partes desconectadas, cada parte é arranjada separadamente, 
 
 \begin{figure}[H]
     \centering
-    \caption{Etapas do layout hierárquico no EduGraph}
-    \label{fig-vis-etapas-hierarquico}
     {\small
     \fbox{\parbox[c][2.3cm][c]{2.3cm}{\centering\textbf{1. Ciclos}\\[4pt]\scriptsize inverter as arestas que fecham ciclos}}%
     \hfill$\rightarrow$\hfill
@@ -164,7 +161,8 @@ Quando o grafo tem partes desconectadas, cada parte é arranjada separadamente, 
     \fbox{\parbox[c][2.3cm][c]{2.3cm}{\centering\textbf{4. Ordem}\\[4pt]\scriptsize menos cruzamentos, pelo baricentro}}%
     \hfill$\rightarrow$\hfill
     \fbox{\parbox[c][2.3cm][c]{2.3cm}{\centering\textbf{5. Posições}\\[4pt]\scriptsize altura pelo nível; horizontal por Brandes e Köpf}}}
-    \notafigura{esquema feito no próprio latex, com as cinco etapas do jeito que estão no código (layoutHierarquico.js).}
+    \caption{Etapas do layout hierárquico no EduGraph}
+    \label{fig-vis-etapas-hierarquico}
 \end{figure}
 
 
@@ -192,8 +190,6 @@ As paletas para daltonismo existem porque parte das pessoas não distingue bem c
 
 \begin{figure}[H]
     \centering
-    \caption[O mesmo grafo nas opções de cor do EduGraph]{O mesmo grafo nas cores padrão, nas paletas para protanopia, deuteranopia e tritanopia e com formas em vez de cores}
-    \label{fig-acess-paletas}
     \setlength{\tabcolsep}{4pt}
     \begin{tabular}{ccc}
         \captura[0.31\textwidth]{figuras/fig-acess-paletas-padrao.jpg} &
@@ -204,7 +200,8 @@ As paletas para daltonismo existem porque parte das pessoas não distingue bem c
         \captura[0.31\textwidth]{figuras/fig-acess-paletas-formas.jpg} & \\
         {\footnotesize Tritanopia} & {\footnotesize Formas em vez de cores} & \\
     \end{tabular}
-    \notafigura{prints já feitos por mim no firefox: o centro do grafo do ano inteiro de ciências do 1º ano, no layout de forças, recortado de perto para os seis tipos de nó aparecerem grandes, em cada opção do menu ``cores do grafo''.}
+    \caption[O mesmo grafo nas opções de cor do EduGraph]{Detalhe do mesmo grafo nas cores padrão, nas paletas para protanopia, deuteranopia e tritanopia e com formas em vez de cores}
+    \label{fig-acess-paletas}
 \end{figure}
 
 
@@ -223,10 +220,9 @@ O Ministério da Educação mantém um portal dedicado à BNCC (\url{https://bas
 
 \begin{figure}[H]
     \centering
-    \caption{Captura de tela da página inicial do portal da BNCC}
-    \label{fig-sw-bncc}
     \captura{figuras/fig-sw-bncc.jpg}
-    \notafigura{print que eu tirei no meu navegador da página inicial do portal da bncc (o site bloqueia o acesso automático). o botão azul na direita é o vlibras.}
+    \caption{Página inicial do portal da BNCC, com o botão do VLibras à direita}
+    \label{fig-sw-bncc}
 \end{figure}
 
 Os planos de aula da Nova Escola reúnem, segundo o próprio portal, mais de seis mil planos gratuitos e alinhados à BNCC \cite{novaescola2026planos}. Os planos podem ser filtrados por ano, da creche ao 9º ano, e por disciplina, e cada habilidade da BNCC tem uma página própria, que apresenta o seu texto e os planos que a desenvolvem, como ilustra a Figura~\ref{fig-sw-novaescola}. Os cartões dos planos indicam o ano, o componente e os códigos das habilidades trabalhadas, e cada código leva à página da respectiva habilidade. A relação entre as habilidades, contudo, limita-se a essas listas de códigos, sem representação visual da estrutura do currículo.
@@ -235,19 +231,17 @@ Em acessibilidade, o portal da Nova Escola oferece atalhos para saltar ao cabeç
 
 \begin{figure}[H]
     \centering
-    \caption{Captura de tela da página da habilidade EF01CI05 nos planos de aula da Nova Escola}
-    \label{fig-sw-novaescola}
     \captura{figuras/fig-sw-novaescola.jpg}
-    \notafigura{print já feito por mim no firefox (27/11), na página da EF01CI05, de ciências do 1º ano. a faixa vazia embaixo do cabeçalho é do próprio site.}
+    \caption{Página da habilidade EF01CI05 nos planos de aula da Nova Escola}
+    \label{fig-sw-novaescola}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \caption[Captura de tela do menu de acessibilidade da Nova Escola]{Captura de tela do menu de acessibilidade da Nova Escola, nas duas partes da lista de recursos}
-    \label{fig-sw-novaescola-acess}
     \captura[0.36\textwidth]{figuras/fig-sw-novaescola-acess-1.jpg}\hspace{0.8cm}%
     \captura[0.36\textwidth]{figuras/fig-sw-novaescola-acess-2.jpg}
-    \notafigura{prints que eu tirei do menu de acessibilidade (o ícone no canto da página), o começo e o fim da lista.}
+    \caption[Menu de acessibilidade da Nova Escola]{Menu de acessibilidade da Nova Escola: o começo da lista de recursos, à esquerda, e o fim, à direita}
+    \label{fig-sw-novaescola-acess}
 \end{figure}
 
 
@@ -258,34 +252,31 @@ O Currículo de Referência em Tecnologia e Computação, do Centro de Inovaçã
 
 \begin{figure}[H]
     \centering
-    \caption[Capturas de tela do Currículo de Referência em Tecnologia e Computação]{Capturas de tela do Currículo de Referência em Tecnologia e Computação: a seleção da etapa, do eixo e do conceito, à esquerda, e uma habilidade com as habilidades e competências da BNCC relacionadas, à direita}
-    \label{fig-sw-cieb}
     \captura[0.49\textwidth]{figuras/fig-sw-cieb-1.jpg}\hfill
     \captura[0.49\textwidth]{figuras/fig-sw-cieb-2.jpg}
-    \notafigura{prints já feitos por mim no firefox (27/11), na página do currículo. fechei só o tutorial de boas-vindas do site, que escurecia a tela.}
+    \caption[Currículo de Referência em Tecnologia e Computação]{Currículo de Referência em Tecnologia e Computação: a seleção da etapa, do eixo e do conceito, à esquerda, e uma habilidade com as habilidades e competências da BNCC relacionadas, à direita}
+    \label{fig-sw-cieb}
 \end{figure}
 
 \citeonline{monteiro2024} relatam a HackEduComp, maratona em que professores e licenciandos, reunidos em equipes, planejam aulas interdisciplinares com o Pensamento Computacional. Cada plano produzido registra, entre outros elementos, a habilidade de Computação, conforme a BNCC Computação, e a habilidade do componente curricular, conforme a BNCC \cite[p.~171]{monteiro2024}. Os planos foram publicados em um repositório web, cuja interface permite filtrá-los por nível de ensino --- Fundamental I, Fundamental II e Ensino Médio --- e apresenta, na listagem, o eixo da Computação, o título, o resumo e as disciplinas relacionadas de cada plano, além de um botão para baixá-lo \cite[p.~173]{monteiro2024}, como mostra a Figura~\ref{fig-sw-hackeducomp}. O endereço do repositório indicado no artigo, no entanto, não estava acessível na data desta consulta.
 
 \begin{figure}[H]
     \centering
+    \captura[0.75\textwidth]{figuras/fig-sw-hackeducomp.jpg}
     \caption[Repositório de planos de aula da HackEduComp]{Repositório de planos de aula da HackEduComp \protect\cite{monteiro2024}}
     \label{fig-sw-hackeducomp}
-    \captura[0.75\textwidth]{figuras/fig-sw-hackeducomp.jpg}
-    \notafigura{essa é a figura 3 do artigo da monteiro (p. 174), recortada do pdf. o site do repositório não abre (testei no meu navegador também), então fica a figura do artigo.}
 \end{figure}
 
 O BNCC+ é um aplicativo para dispositivos Android, desenvolvido com o \textit{framework} Flutter e a linguagem Dart, que reúne recursos de apoio ao ensino dos eixos da BNCC Computação --- Pensamento Computacional, Mundo Digital e Cultura Digital \cite{costa2026bnccmais}. Ao abrir o aplicativo, o usuário escolhe o perfil de estudante ou de professor: o primeiro apresenta conteúdos organizados pelos eixos e pelas habilidades da BNCC Computação, e o segundo reúne o documento oficial da BNCC Computação, a consulta aos eixos, exemplos práticos de aplicação em sala de aula e materiais didáticos, como ilustra a Figura~\ref{fig-sw-bnccmais}. A versão avaliada foi disponibilizada como arquivo de instalação, e a avaliação relatada envolveu um professor de Matemática, que respondeu a um questionário de usabilidade adaptado da \textit{System Usability Scale} e indicou percepção positiva quanto à facilidade de uso e à organização visual.
 
 \begin{figure}[H]
     \centering
-    \caption[Telas do BNCC+]{Telas do BNCC+: a escolha do perfil e os perfis do estudante e do professor \protect\cite{costa2026bnccmais}}
-    \label{fig-sw-bnccmais}
     {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
     \fbox{\includegraphics[height=7.5cm]{figuras/fig-sw-bnccmais-1.jpg}}\hspace{0.6cm}%
     \fbox{\includegraphics[height=7.5cm]{figuras/fig-sw-bnccmais-2.jpg}}\hspace{0.6cm}%
     \fbox{\includegraphics[height=7.5cm]{figuras/fig-sw-bnccmais-3.jpg}}}
-    \notafigura{são as figuras 1, 2 e 3 do tcc do bncc+ (p. 12 e 13 do pdf), tiradas do pdf do jeito que estavam. o app é um apk no google drive (o link abre).}
+    \caption[Telas do BNCC+]{Telas do BNCC+, da esquerda para a direita: a escolha do perfil e os perfis do estudante e do professor \protect\cite{costa2026bnccmais}}
+    \label{fig-sw-bnccmais}
 \end{figure}
 
 
@@ -296,10 +287,9 @@ A ferramenta de autoria de currículo de \citeonline{silva2025autoria} permite a
 
 \begin{figure}[H]
     \centering
+    \captura[0.85\textwidth]{figuras/fig-sw-autoria.jpg}
     \caption[Currículo modelado na ferramenta de autoria baseada em grafos de conhecimento]{Currículo modelado na ferramenta de autoria baseada em grafos de conhecimento \protect\cite{silva2025autoria}}
     \label{fig-sw-autoria}
-    \captura[0.85\textwidth]{figuras/fig-sw-autoria.jpg}
-    \notafigura{essa é a figura 4 do artigo do ifal (p. 7 do pdf): a tela final do currículo que o professor montou na avaliação. a ferramenta não tem endereço público.}
 \end{figure}
 
 

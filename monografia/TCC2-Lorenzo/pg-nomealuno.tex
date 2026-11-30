@@ -165,19 +165,9 @@
     {Í}{{\~{Í}}}1
 }
 
-% Posição exata das figuras com [H]: os marcadores de figura ficam onde estão no texto,
-% sem se acumular na fila de figuras flutuantes.
+% Posição exata das figuras com [H]: cada figura fica onde está no texto, sem se acumular na fila
+% de figuras flutuantes. As legendas das figuras vêm embaixo da imagem, como nas monografias do curso.
 \usepackage{float}
-
-% Nota provisória embaixo de cada figura: o que a imagem deve mostrar. Sai antes da entrega.
-% Para sumir com todas de uma vez, deixar o comando vazio: \newcommand{\notafigura}[1]{}
-\newcommand{\notafigura}[1]{\par\smallskip{\footnotesize\itshape\color{red!75!black}[#1]\par}}
-
-% Marcador das figuras que ainda não têm imagem: o brasão, guardado uma vez só (o PDF não repete o
-% arquivo a cada figura). Ao entrar a imagem real, a linha vira um \includegraphics.
-\newsavebox{\caixabrasao}
-\AtBeginDocument{\sbox{\caixabrasao}{\includegraphics[width=0.16\textwidth]{figuras/brasao.jpg}}}
-\newcommand{\marcadorbrasao}{\usebox{\caixabrasao}}
 
 % Captura de tela com um filete em volta: o fundo claro do site se perderia no papel branco.
 % Uso: \captura{figuras/arquivo.jpg} ou \captura[0.6\textwidth]{figuras/arquivo.jpg}.
