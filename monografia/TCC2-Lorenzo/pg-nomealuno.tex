@@ -183,6 +183,10 @@
 % Uso: \captura{figuras/arquivo.jpg} ou \captura[0.6\textwidth]{figuras/arquivo.jpg}.
 \newcommand{\captura}[2][\textwidth]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=\dimexpr#1-0.8pt\relax]{#2}}}}
 
+% Amostra de cor das tabelas da paleta: um retângulo com a cor (hexadecimal, sem o #) e um filete
+% cinza, para as cores claras não sumirem no papel. Uso: \amostracor{F7F2E8}.
+\newcommand{\amostracor}[1]{{\setlength{\fboxsep}{0pt}\fcolorbox{gray}{white}{\colorbox[HTML]{#1}{\rule{0pt}{1.7ex}\rule{3.4ex}{0pt}}}}}
+
 
 
 % Compilar só um capítulo, para caber no tempo do Overleaf enquanto se escreve: tire o "%" da
@@ -421,6 +425,7 @@ Texto.
   \item[HTTP] \textit{Hypertext Transfer Protocol}
   \item[JPEG] \textit{Joint Photographic Experts Group}
   \item[JSON] \textit{JavaScript Object Notation}
+  \item[LabOtim] Laboratório de Otimização e Modelagem Computacional
   \item[Libras] Língua Brasileira de Sinais
   \item[MEC] Ministério da Educação
   \item[PC] Pensamento Computacional

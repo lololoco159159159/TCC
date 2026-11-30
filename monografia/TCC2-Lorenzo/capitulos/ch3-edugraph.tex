@@ -7,117 +7,270 @@
 \chapter{O EduGraph}
 \label{sec-edugraph}
 
-Texto.
+Este capítulo apresenta o EduGraph, a aplicação web desenvolvida neste trabalho. As primeiras seções mostram o site como um todo: a visão geral das telas e do que se faz em cada uma (Seção~\ref{sec-edugraph-visao}), o caminho de prototipação que definiu a interface (Seção~\ref{sec-edugraph-prototipacao}), a organização do código (Seção~\ref{sec-edugraph-arquitetura}) e a identidade visual (Seção~\ref{sec-edugraph-identidade}). Em seguida, o site é percorrido tela por tela: os elementos comuns a todas as páginas (Seção~\ref{sec-edugraph-navegacao}), a página inicial (Seção~\ref{sec-edugraph-inicial}), a página de grafos (Seção~\ref{sec-edugraph-grafos}), e as telas complementares (Seção~\ref{sec-edugraph-complementares}). Por fim, são reunidos os recursos de acessibilidade (Seção~\ref{sec-edugraph-acessibilidade}) e as limitações da versão atual (Seção~\ref{sec-edugraph-limitacoes}).
 
 
 %%% Início de seção. %%%
 \section{Visão Geral}
 \label{sec-edugraph-visao}
 
-% TODO(autor): se houver requisitos registrados, eles entram nesta seção; senão, ela apresenta
-% as funcionalidades tiradas do código.
-Texto.
+O EduGraph é uma aplicação web voltada aos professores da educação básica, que reúne, em um só lugar, recursos para estudar a BNCC, planejar as aulas e trocar experiências com outros professores. O site tem sete telas, ligadas pelo mesmo cabeçalho e pelo mesmo rodapé, e cada uma atende a uma necessidade do professor, como resume a Tabela~\ref{tab:funcionalidades}.
+
+A página inicial apresenta a proposta da ferramenta, com um globo de conexões que gira conforme a página é rolada, os números do repositório e depoimentos de professores, e leva o professor direto ao grafo da sua turma. A página de grafos mostra a BNCC como um grafo interativo: o professor escolhe o ano, a área do conhecimento, o componente curricular e uma pergunta e vê a resposta desenhada na tela. O fórum é o espaço de conversa entre os professores, em que cada um poderá ler as conversas em andamento sobre o currículo e as aulas e responder a elas. A página de ontologias reúne as ontologias criadas no projeto para descrever a BNCC e o pensamento computacional, que o professor poderá baixar e reutilizar nos seus próprios projetos. A página de arquiteturas pedagógicas ajuda a planejar uma aula em quatro eixos --- o método, a organização, o conteúdo e a tecnologia ---, e o professor poderá baixar um documento com as suas escolhas. Por fim, as telas de entrar e de criar conta darão a cada professor o seu próprio acesso ao EduGraph.
+
+Pensando nos professores, que não precisam conhecer a tecnologia por trás do site para usá-lo, a interface foi construída para ser acolhedora e legível, com uma identidade visual inspirada no material impresso (Seção~\ref{sec-edugraph-identidade}), e acessível: em todas as telas, o professor escolhe entre o tema claro e o escuro e ajusta o tamanho das letras, e a página de grafos oferece também paletas de cores para daltonismo, formas no lugar das cores e a opção de desligar as animações (Seção~\ref{sec-edugraph-acessibilidade}). Por ser uma aplicação web, o EduGraph é usado no próprio navegador, sem instalação, e será disponibilizado em um endereço público no servidor da UFES.
+
+A Figura~\ref{fig-mapa-telas} mostra como as telas se ligam. O cabeçalho e o rodapé aparecem em todas elas. O menu do cabeçalho leva às páginas principais e à página oficial da BNCC, no site do MEC, que abre em uma nova aba, e os botões à direita levam às telas de entrar e de criar conta; na página de grafos, esses botões dão lugar ao perfil do professor. O rodapé, no fim de cada página, repete os caminhos para a página de grafos, o fórum, as ontologias, as arquiteturas pedagógicas e a BNCC e leva também à criação de conta. Dentro das páginas, alguns botões fazem ligações diretas: na página inicial, o balão de cada turma abre a página de grafos com a busca já preenchida, e, nas telas de conta, o envio do formulário leva de volta à página inicial.
+
+\begin{table}[H]
+    \centering
+    \caption{Telas do EduGraph e o que o professor pode fazer em cada uma}
+    \label{tab:funcionalidades}
+    \renewcommand{\arraystretch}{1.3}
+    {\small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{11.4cm}|}
+        \hline
+        \textbf{Tela} & \textbf{O que o professor pode fazer} \\
+        \hline
+        Página inicial & Conhecer a proposta do EduGraph; girar, com a rolagem, o globo de conexões e realçar as ligações de um nó ao passar o \textit{mouse}; ver os números do repositório, contados até o valor final, e os depoimentos de professores; escolher uma turma e abrir o grafo dela, com a busca já preenchida \\
+        \hline
+        Grafos & Escolher o ano, a área, o componente curricular e uma pergunta e ver a resposta desenhada como grafo; aproximar, arrastar, selecionar e expandir os nós; ler os detalhes de cada nó no painel; ocultar tipos de nó pela legenda; trocar o layout, as cores, as formas e as animações do desenho \\
+        \hline
+        Fórum & Conversar com outros professores: ler as conversas em andamento sobre o currículo e as aulas, com as habilidades da BNCC em discussão, abrir uma conversa e responder a ela \\
+        \hline
+        Ontologias & Conhecer as ontologias que descrevem a BNCC e o pensamento computacional, com o formato e uma ficha de cada uma, e baixá-las para reutilizar nos seus projetos \\
+        \hline
+        Arquiteturas pedagógicas & Montar a arquitetura de uma aula em quatro eixos, escolhendo opções e escrevendo o que faltar, e baixar um documento com as escolhas, que ficam guardadas no navegador \\
+        \hline
+        Entrar e Criar conta & Criar a sua conta e entrar no EduGraph, em formulários que conferem cada campo, sobre um fundo de vértices animado \\
+        \hline
+        Todas as telas & Trocar entre o tema claro e o escuro e ajustar o tamanho das letras \\
+        \hline
+    \end{tabular}}
+    \notafigura{tabela feita a partir das telas do site, do jeito que estão hoje.}
+\end{table}
 
 \begin{figure}[H]
     \centering
     \caption{Mapa de navegação entre as telas do EduGraph}
     \label{fig-mapa-telas}
-    \marcadorbrasao
-    \notafigura{aqui vai um mapa das telas, tipo um fluxograma: a home e as setas pra grafos, fórum, ontologias, arquiteturas pedagógicas, entrar e criar conta, mostrando que o header e o rodapé levam pra todas. dá pra fazer com caixinhas no latex.}
+    {\footnotesize
+    \setlength{\unitlength}{1mm}
+    \begin{picture}(150,66)
+        \put(57,54){\framebox(36,10){\textbf{Página inicial}}}
+        \put(75,54){\line(0,-1){6}}
+        \put(12,48){\line(1,0){126}}
+        \put(12,48){\vector(0,-1){8}}
+        \put(0,29){\framebox(24,11){Grafos}}
+        \put(37.2,48){\vector(0,-1){8}}
+        \put(25.2,29){\framebox(24,11){Fórum}}
+        \put(62.4,48){\vector(0,-1){8}}
+        \put(50.4,29){\framebox(24,11){Ontologias}}
+        \put(87.6,48){\vector(0,-1){8}}
+        \put(75.6,29){\framebox(24,11){\shortstack{Arquiteturas\\pedagógicas}}}
+        \put(112.8,48){\vector(0,-1){8}}
+        \put(100.8,29){\framebox(24,11){Entrar}}
+        \put(138,48){\vector(0,-1){8}}
+        \put(126,29){\framebox(24,11){Criar conta}}
+        \put(0,4){\dashbox{1.5}(150,15){\parbox{140mm}{\centering Em todas as telas, o \textbf{cabeçalho} e o \textbf{rodapé} levam às páginas principais e à página\\ oficial da BNCC, no site do MEC, que abre em uma nova aba.}}}
+    \end{picture}}
+    \notafigura{esquema feito no próprio latex: a página inicial ligada às outras telas e, embaixo, o cabeçalho e o rodapé, que aparecem em todas.}
 \end{figure}
-
-\begin{table}[H]
-    \centering
-    \caption{Telas do EduGraph e o que o usuário faz em cada uma}
-    \label{tab:funcionalidades}
-    \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{|l|l|}
-        \hline
-        \textbf{Tela} & \textbf{O que o usuário faz} \\
-        \hline
-        Texto. & Texto. \\
-        \hline
-    \end{tabular}
-    \notafigura{aqui vai uma tabela com cada tela e o que dá pra fazer nela, tipo um resumo de tudo antes de entrar nos detalhes.}
-\end{table}
 
 
 %%% Início de seção. %%%
 \section{Prototipação}
 \label{sec-edugraph-prototipacao}
 
-Texto.
+A interface web destinada à exploração do repositório de conhecimento foi construída em duas frentes complementares: uma implementação inicial da aplicação em React, estruturada sobre o Vite, responsável pelo esqueleto de componentes e pela comunicação com os dados; e uma sequência de protótipos em HTML e CSS puros, desacoplados da arquitetura da aplicação, dedicados à investigação da identidade visual e da experiência de navegação. Esta seção descreve a segunda frente, detalhando o caminho de prototipação percorrido até a definição da interface (Seção~\ref{sec-edugraph-prototipacao-caminho}) e o protótipo final consolidado (Seção~\ref{sec-edugraph-prototipacao-final}); a primeira frente é o assunto das seções seguintes. A opção por prototipar em HTML puro justificou-se por reduzir o custo de cada iteração: o desacoplamento entre a exploração visual e a lógica da aplicação permitia descartar e refazer telas inteiras sem comprometer o estado e o fluxo de dados já implementados, além de favorecer a experimentação rápida com tipografia, paleta, espaçamento e animação --- dimensões cujo resultado pretendido só se revela pela comparação visual sucessiva.
+
+\subsection{Caminho de Prototipação}
+\label{sec-edugraph-prototipacao-caminho}
+
+A exploração visual produziu uma série de seis protótipos, designados de \texttt{html1} a \texttt{html6}, cada um representando um estágio de refinamento sobre o anterior. As decisões estéticas e de interação foram orientadas por uma curadoria de referências que não buscou reproduzir trabalhos existentes, mas extrair princípios aplicáveis ao contexto do repositório. Como referências de excelência em direção de arte e composição, foram observadas as premiações do portal \textit{The FWA}\footnote{Disponível em: \url{https://thefwa.com/awards}.} e o trabalho do estúdio \textit{Trionn}\footnote{Disponível em: \url{https://trionn.com/}.}, dos quais se depreenderam diretrizes relativas à hierarquia visual, ao uso de espaço em branco e à construção de uma narrativa de rolagem. Para componentes específicos, o desenho inspirou-se sobretudo em implementações de código aberto da plataforma CodePen, estudadas e adaptadas ao contexto do projeto: a seção de cartões apoiou-se em implementações de referência de efeitos de cartão\footnote{Disponíveis em: \url{https://codepen.io/vii120/pen/VYmmdMK}, \url{https://codepen.io/vii120/pen/wBooYGr} e \url{https://codepen.io/nassimberrada/pen/EayPjpM}.}, e o tratamento dos botões derivou de uma implementação dedicada a microinterações\footnote{Disponível em: \url{https://codepen.io/Umer_Farooq/pen/eYJgKGN}.}. Tais referências serviram de ponto de partida conceitual, tendo sido reescritas e adaptadas à paleta, à tipografia e à semântica do projeto.
+
+A passagem de um protótipo ao seguinte foi guiada por objetivos de design explícitos. As primeiras iterações concentraram-se em tornar a interface mais dinâmica, introduzindo elementos de movimento e resposta à interação do usuário. O destaque era a visualização central da página inicial, na qual as áreas do conhecimento da BNCC revelavam as suas conexões com os pilares do Pensamento Computacional à medida que o usuário interagia com elas. Incorporaram-se, ainda, microinterações de realce, transições suaves entre estados, uma legenda com os tipos de relação do grafo ilustrativo, como \textit{base para}, \textit{compõe}, \textit{fundamenta}, \textit{alimenta} e \textit{orienta}, e uma faixa em movimento contínuo com nomes de matérias e de temas da Computação (Figura~\ref{fig-prototipo-inicial}).
 
 \begin{figure}[H]
     \centering
     \caption{Protótipo inicial}
     \label{fig-prototipo-inicial}
-    \includegraphics[width=\textwidth]{figuras/fig-prototipo-inicial.png}
+    \captura{figuras/fig-prototipo-inicial.png}
 \end{figure}
+
+A etapa seguinte teve por objetivo conferir à interface um caráter mais profissional e, sobretudo, reposicionar a sua identidade: afastá-la da estética predominantemente tecnológica e aproximá-la do universo do ensino. Essa reorientação foi central, dado que o público-alvo do repositório são professores da educação básica, e não desenvolvedores. A interface inicial apoiava-se em uma paleta fria, ancorada em um verde de matiz tecnológico e em cinzas neutros característicos de produtos de \textit{software}. A busca por uma aparência mais acolhedora motivou o abandono progressivo desse repertório em favor de tons mais cálidos e de uma linguagem visual associada ao texto impresso. Nessa etapa, incorporou-se também um recurso de acessibilidade voltado ao ajuste do tamanho da fonte, coerente com a natureza educacional da ferramenta e com a acessibilidade do seu público.
+
+Essa reorientação consolidou-se na adoção de uma identidade visual de inspiração editorial. A paleta foi reconstruída em torno de um fundo de tom papel, complementado por um verde mais quente como cor de destaque e por um acento em ocre dourado. A tipografia foi inteiramente revista: uma fonte serifada passou a conduzir títulos e citações, conferindo um tom literário, enquanto uma fonte sem serifa de desenho humanista assumiu os textos correntes; a fonte monoespaçada foi reduzida a um papel acessório, limitado a rótulos. No plano estrutural, o protótipo deixou de ser uma página única de apresentação e passou a articular uma sequência de seções narrativas --- a visualização das conexões, a rede de relações de cada área, indicadores numéricos do repositório, os depoimentos de professores e um explorador de habilidades por série ---, convertendo a página em um percurso de leitura que conduzia o usuário do conceito geral até pontos de entrada concretos no repositório (Figura~\ref{fig-prototipo-intermediario}).
 
 \begin{figure}[H]
     \centering
     \caption{Protótipo intermediário}
     \label{fig-prototipo-intermediario}
-    \includegraphics[width=\textwidth]{figuras/fig-prototipo-intermediario.png}
+    \captura{figuras/fig-prototipo-intermediario.png}
 \end{figure}
+
+A seção de cartões foi o elemento que demandou o maior número de iterações. O objetivo perseguido foi alcançar uma apresentação que tratasse cada cartão como uma peça em exposição, à maneira de um museu, com ênfase no enquadramento, no espaçamento generoso e na valorização individual de cada item. As implementações de referência estudadas na plataforma CodePen forneceram o vocabulário de efeitos de cartão que serviu de base, sucessivamente adaptado. O resultado, mantido no site, materializa essa metáfora por meio de uma interação de rolagem em camadas sobrepostas: a camada de depoimentos, em primeiro plano, desliza progressivamente para revelar, ao fundo, o explorador de habilidades por série. Os cartões adotam o tom editorial do conjunto, com a citação composta em fonte serifada e em itálico, separada da identificação do autor por um filete fino, em uma composição que privilegia a legibilidade e a sobriedade.
+
+\subsection{Protótipo Final}
+\label{sec-edugraph-prototipacao-final}
+
+A última iteração consolidou as decisões acumuladas em uma versão final, que reuniu a identidade visual definitiva, o suporte a um modo de exibição escuro e a incorporação da identidade institucional do laboratório responsável pelo trabalho. Essa versão encerrou o ciclo de exploração em HTML e estabeleceu a referência visual que foi transposta para os componentes da aplicação em React.
+
+A paleta da versão final foi reconstruída a partir de uma referência cromática extraída do universo do tênis, articulando dois repertórios visuais complementares: o do torneio de Roland-Garros e o da marca Lacoste. Do primeiro deriva o tom de terracota associado ao saibro das quadras (\textit{terre battue}), empregado como cor quente de destaque; do segundo, o verde de matiz profundo característico da marca, somado ao marfim, que conferem sobriedade e elegância ao conjunto. A composição organizava-se, assim, em torno de um fundo em tom marfim, de verdes em duas intensidades --- um verde escuro para elementos estruturais e um verde mais vivo para realces --- e de um terracota terroso para acentos pontuais. A Figura~\ref{fig-prototipo-final} apresenta a interface resultante em seu modo de exibição claro. A tipografia consolidada nas etapas anteriores foi mantida, e, reforçando a metáfora central do projeto, a versão final das telas de entrar e de criar conta incorporou um plano de fundo animado composto por uma rede de partículas que se deslocam e se conectam dinamicamente, evocando visualmente a estrutura de um grafo vivo.
 
 \begin{figure}[H]
     \centering
     \caption{Protótipo final}
     \label{fig-prototipo-final}
-    \includegraphics[width=\textwidth]{figuras/fig-prototipo-final.png}
+    \captura{figuras/fig-prototipo-final.png}
 \end{figure}
+
+A passagem do protótipo para o React foi feita por partes e com fidelidade ao que tinha sido aprovado: cada trecho da interface foi transposto com as mesmas medidas, cores, fontes e tempos de animação do protótipo, e cada desvio consciente foi anotado no próprio código, com a sua justificativa. Os desvios foram poucos. A página de grafos, cujo protótipo só tinha o tema claro, ganhou o tema escuro, como o resto do site. As telas de entrar e de criar conta, que no protótipo eram uma camada sobre a página inicial, viraram páginas, com o mesmo cabeçalho das demais e um cartão translúcido, que deixa ver o fundo animado (Seção~\ref{sec-edugraph-contas}).
 
 
 %%% Início de seção. %%%
 \section{Arquitetura do Front-end}
 \label{sec-edugraph-arquitetura}
 
-Texto.
+A aplicação web do EduGraph roda inteira no navegador e é organizada em quatro partes, mostradas na Figura~\ref{fig-arquitetura-front}: as páginas, os componentes, os módulos de dados e o tema. Cada parte fica em uma pasta do código e tem um papel claro: as páginas são as telas, os componentes são as peças com que elas são montadas, os módulos de dados cuidam do que não é desenho, como a conversa com a API e os cálculos do grafo, e o tema vale para o site inteiro.
 
 \begin{figure}[H]
     \centering
     \caption{Organização da aplicação web do EduGraph}
     \label{fig-arquitetura-front}
-    \marcadorbrasao
-    \notafigura{aqui vai um diagrama da organização do site: o app.jsx trocando as telas, as páginas, os componentes de cada página, os arquivos de dados e o tema (claro/escuro e tamanho da letra) valendo pra todo o site. a api e o banco aparecem só numa caixa pequena embaixo, porque não são o foco.}
+    {\footnotesize
+    \newcommand{\caixaarq}[2]{\fbox{\parbox{#1}{\centering\strut #2\strut}}}%
+    \newcommand{\setaarq}[1]{\par\smallskip$\downarrow$\enspace{\scriptsize\itshape #1}\par\smallskip}%
+    \fbox{\parbox{0.96\textwidth}{\centering
+        \textbf{Navegador: a aplicação web}\par\medskip
+        \caixaarq{0.9\textwidth}{\textbf{Tema}\\ um contexto do React com o tema, claro ou escuro, e o tamanho das letras, para o site inteiro}
+        \setaarq{envolve o}
+        \caixaarq{0.9\textwidth}{\textbf{App}\\ guarda qual é a tela atual e mostra a página correspondente}
+        \setaarq{que mostra uma das}
+        \caixaarq{0.9\textwidth}{\textbf{Páginas}\\ Página inicial $\cdot$ Grafos $\cdot$ Fórum $\cdot$ Ontologias $\cdot$ Arquiteturas pedagógicas $\cdot$ Entrar $\cdot$ Criar conta}
+        \setaarq{montadas com os}
+        \caixaarq{0.43\textwidth}{\textbf{Componentes comuns}\\ cabeçalho, rodapé, logotipo, botões de tema e de tamanho das letras, faixa de título}\hfill
+        \caixaarq{0.43\textwidth}{\textbf{Componentes de cada área}\\ seções da página inicial, peças da página de grafos e das telas de conta}
+        \setaarq{que usam os}
+        \caixaarq{0.43\textwidth}{\textbf{Módulos de dados}\\ a conversa com a API, o motor do grafo e o conteúdo das telas}\hfill
+        \caixaarq{0.43\textwidth}{\textbf{Armazenamento do navegador}\\ tema, letras, preferências do grafo e arquiteturas pedagógicas}}}
+    \par\smallskip$\downarrow$\enspace{\scriptsize\itshape requisições HTTP, com respostas em JSON}\par\smallskip
+    {\color{gray}\fbox{\parbox{0.5\textwidth}{\centering\strut\textbf{API do sistema}, em Python\strut}}%
+    \par\smallskip$\downarrow$\par\smallskip
+    \fbox{\parbox{0.96\textwidth}{\centering\strut\textbf{Serviços de \textit{back-end}}\\ os serviços que guardam os dados do repositório e respondem aos pedidos de cada tela\strut}}\par}}
+    \notafigura{esquema feito no próprio latex, com as partes do site do jeito que estão no código (o app.jsx, as pastas pages, components e data e o contexto do tema). embaixo, em cinza, porque não são o foco, a api em python ligada a um cartão só, que representa todos os back-ends, sem o nome de cada um.}
 \end{figure}
+
+As páginas são as sete telas do site: a página inicial, a de grafos, o fórum, as ontologias, as arquiteturas pedagógicas e as telas de entrar e de criar conta. Como visto na Seção~\ref{sec-referencial-tecnologias}, a troca de página é feita com um estado, e quem o guarda é o componente principal, o \texttt{App}, que registra o nome da tela atual e mostra a página correspondente. Ao clicar em ``Fórum'' no cabeçalho, por exemplo, esse estado passa a indicar o fórum, o \texttt{App} mostra a página do fórum no lugar da anterior e leva a rolagem de volta ao topo, como aconteceria ao abrir uma página nova, mas sem recarregar o site. O \texttt{App} também entrega a cada página as funções de navegação usadas pelo cabeçalho e pelo rodapé, e é por ele que passa a escolha feita no balão da turma: ao clicar em ``Ver o grafo desta turma'', na página inicial, o ano e, se houver, o componente escolhido seguem junto com a troca de tela, e a página de grafos já abre com a busca preenchida.
+
+Os componentes são as peças das páginas. Na pasta deles, duas subpastas separam as peças de uma área só: uma reúne as da página de grafos, como a busca, o desenho, o painel e a legenda, e a outra, as das telas de conta, como a moldura comum às duas e o fundo de vértices. Os demais ficam na pasta principal: as seções da página inicial e as peças usadas em várias páginas, como o cabeçalho, o rodapé, o logotipo, o botão de tema, os botões de tamanho das letras e a faixa de título das páginas de conteúdo. A Figura~\ref{fig-arvore-grafos} mostra como a página de grafos é montada com essas peças, com o nome de cada componente no código.
 
 \begin{figure}[H]
     \centering
     \caption{Componentes da página de grafos}
     \label{fig-arvore-grafos}
-    \marcadorbrasao
-    \notafigura{aqui vai a árvore de componentes da página de grafos: a página em cima e embaixo a busca do professor, o canvas, o painel, a legenda, os controles e os estados (carregando e erro). pode ser uma árvore simples de caixinhas.}
+    {\footnotesize
+    \setlength{\unitlength}{1mm}
+    \begin{picture}(150,73.2)
+        \put(2.5,67.6){\line(0,-1){65.6}}
+        \put(9.5,61.4){\line(0,-1){3.6}}
+        \put(9.5,49){\line(0,-1){3.6}}
+        \put(9.5,36.6){\line(0,-1){28.4}}
+        \put(0,70.2){\makebox(0,0)[l]{\textbf{Grafos}: a página}}
+        \put(2.5,64){\line(1,0){3.5}}
+        \put(7,64){\makebox(0,0)[l]{\texttt{SiteHeader}: o cabeçalho, igual em todas as páginas}}
+        \put(9.5,57.8){\line(1,0){3.5}}
+        \put(14,57.8){\makebox(0,0)[l]{\texttt{GrafoPerfil}: o perfil, com as preferências de cor, de formas e de animação}}
+        \put(2.5,51.6){\line(1,0){3.5}}
+        \put(7,51.6){\makebox(0,0)[l]{\texttt{BuscaProfessor}: a busca guiada (ano, área, componente e pergunta)}}
+        \put(9.5,45.4){\line(1,0){3.5}}
+        \put(14,45.4){\makebox(0,0)[l]{\texttt{CampoBusca}: os campos da pergunta, com filtro por texto}}
+        \put(2.5,39.2){\line(1,0){3.5}}
+        \put(7,39.2){\makebox(0,0)[l]{\texttt{main}: o palco, a área de trabalho}}
+        \put(9.5,33){\line(1,0){3.5}}
+        \put(14,33){\makebox(0,0)[l]{\texttt{GrafoCanvas}: o desenho do grafo, no \textit{canvas}}}
+        \put(9.5,26.8){\line(1,0){3.5}}
+        \put(14,26.8){\makebox(0,0)[l]{\texttt{LegendaTipos}: a legenda dos tipos de nó}}
+        \put(9.5,20.6){\line(1,0){3.5}}
+        \put(14,20.6){\makebox(0,0)[l]{\texttt{GrafoEstados}: o convite, o carregamento e o erro}}
+        \put(9.5,14.4){\line(1,0){3.5}}
+        \put(14,14.4){\makebox(0,0)[l]{controles: zoom, layout, \texttt{PaletaPopover} e \texttt{FontSizeWidget}}}
+        \put(9.5,8.2){\line(1,0){3.5}}
+        \put(14,8.2){\makebox(0,0)[l]{\texttt{GrafoPainel}: o painel de detalhes do nó selecionado}}
+        \put(2.5,2){\line(1,0){3.5}}
+        \put(7,2){\makebox(0,0)[l]{\texttt{Footer}: o rodapé, igual em todas as páginas}}
+    \end{picture}}
+    \notafigura{esquema feito no próprio latex, com os componentes do jeito que estão no grafos.jsx (o nome de cada um é o do código).}
 \end{figure}
 
-\begin{lstlisting}[caption={Trecho de um componente React do EduGraph},label={lst-componente}]
-// trecho a definir
-\end{lstlisting}
-\notafigura{aqui vai um pedaço curto de código de verdade de um componente, tipo o item da navegação do header, pra mostrar como é um componente em react. curtinho, umas 15 linhas.}
+Um componente recebe de quem o usa as informações que mudam de um uso para outro, as chamadas propriedades, ou \textit{props}. A faixa de título das páginas de conteúdo é um exemplo: é um componente só, que recebe a migalha de navegação, o título, a palavra em destaque, uma frase e, quando há, um aviso. No fórum, ela recebe o título ``Conversas em'' e o destaque ``andamento.''; nas ontologias, ``Ontologias do'' e ``currículo.''; nas arquiteturas pedagógicas, ``Arquiteturas'' e ``pedagógicas.''. O desenho é o mesmo nas três páginas, e só o conteúdo muda; se a faixa precisar de um ajuste, ele é feito em um lugar só, e as três páginas acompanham.
+
+Os módulos de dados não desenham nada na tela: guardam a lógica e o conteúdo de que as páginas precisam. Eles formam três grupos. O primeiro conversa com a API: um módulo faz os pedidos e traduz as respostas, e os demais, apoiados nele, buscam os anos, as áreas, os componentes e as perguntas da busca guiada, os números da página inicial e as conexões de cada nó. O segundo reúne os cálculos do motor do grafo: a simulação de forças, o layout hierárquico, o estilo de cada tipo de nó e as paletas de cores. O terceiro guarda o conteúdo das demais telas, como os depoimentos da página inicial, as conversas do fórum, as ontologias e as opções das arquiteturas pedagógicas, separado da interface que o exibe.
+
+O tema e o tamanho das letras ficam em um contexto que envolve o \texttt{App}. Ao abrir o site, o provedor desse contexto lê as escolhas guardadas no navegador, aplica o tema à página e oferece a todos os componentes o tema atual, o tamanho das letras e as funções para trocá-los. O tamanho das letras vai de 60\% a 160\%, em seis passos, e é aplicado como um zoom sobre o site inteiro: textos, botões e espaçamentos crescem juntos, e as proporções da página se mantêm. Na página de grafos, os botões de tamanho das letras saem da lateral da tela e entram na coluna de controles do desenho, junto do zoom e do layout, para não ficarem por cima desses botões.
+
+As escolhas do professor ficam guardadas no armazenamento do navegador, como descrito na Seção~\ref{sec-referencial-tecnologias}: o tema, o tamanho das letras, as preferências da página de grafos --- a paleta, as formas, as animações, o layout e a posição e a largura do painel de detalhes --- e o que foi preenchido nas arquiteturas pedagógicas. Na prática, se o professor escolhe o tema escuro, aumenta as letras para 140\%, passa para o layout hierárquico e fecha o navegador, na visita seguinte o site já abre escuro, com as letras grandes, e o próximo grafo aparece no layout hierárquico. Antes de usar o que encontra guardado, o site confere cada valor e troca pelo padrão o que não reconhece, como uma paleta que deixou de existir em uma versão nova; assim, uma escolha antiga não atrapalha o funcionamento do site.
+
+Os dados do grafo chegam por um caminho só. Todo pedido passa por um mesmo módulo de dados, que faz a requisição à API do sistema, espera a resposta por até 15 segundos e transforma o JSON recebido em nós, relações e caminhos que o resto do site entende. Esse módulo também descarta o que ficou para trás: se o professor clica em ``Ver no grafo'' e, antes da resposta, muda a pergunta e clica de novo, o primeiro pedido é cancelado, e só o resultado da última busca chega ao desenho; da mesma forma, o painel de detalhes mostra sempre as conexões do último nó clicado. A API, por sua vez, guarda a credencial do banco de dados, que nunca chega ao navegador, executa as consultas no Neo4j apenas em modo de leitura e devolve, junto do resultado, a consulta executada e os seus parâmetros. A API também tem um módulo próprio para cada um dos demais serviços do repositório de conhecimento: o fórum, as ontologias, as arquiteturas pedagógicas e o assistente baseado em modelos de linguagem. O caminho do JSON até o desenho é detalhado na Seção~\ref{sec-edugraph-grafos-json}.
 
 
 %%% Início de seção. %%%
 \section{Identidade Visual}
 \label{sec-edugraph-identidade}
 
-Texto.
+A identidade visual do EduGraph segue o protótipo final (Seção~\ref{sec-edugraph-prototipacao-final}) e foi pensada para o professor: em vez da estética tecnológica do primeiro protótipo, o site lembra o material impresso, com fundo cor de papel, títulos em fonte serifada e uma paleta curta. Todas as cores são variáveis do CSS, definidas duas vezes, uma para o tema claro e outra para o escuro (Seção~\ref{sec-referencial-tecnologias}), e a Tabela~\ref{tab:paleta} mostra as principais. As cores dos tipos de nó do grafo formam uma paleta à parte, tratada na Seção~\ref{sec-edugraph-acessibilidade}.
 
 \begin{table}[H]
     \centering
     \caption{Paleta de cores do EduGraph nos temas claro e escuro}
     \label{tab:paleta}
     \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{|l|l|l|}
+    {\small
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{5.6cm}|l|l|l|}
         \hline
-        \textbf{Uso} & \textbf{Tema claro} & \textbf{Tema escuro} \\
+        \textbf{Uso} & \textbf{Variável} & \textbf{Tema claro} & \textbf{Tema escuro} \\
         \hline
-        Texto. & Texto. & Texto. \\
+        Fundo das páginas & \texttt{-{}-bg} & \amostracor{F7F2E8}~\texttt{\#F7F2E8} & \amostracor{000000}~\texttt{\#000000} \\
         \hline
-    \end{tabular}
-    \notafigura{aqui vai uma tabela com as cores do site: fundo, texto, verde, dourado e as outras, cada uma com um quadradinho da cor no tema claro e no escuro. as cores saem do index.css.}
+        Fundo das faixas: título das páginas de conteúdo, seções da página inicial e rodapé & \texttt{-{}-bg2} & \amostracor{EFE8DA}~\texttt{\#EFE8DA} & \amostracor{000000}~\texttt{\#000000} \\
+        \hline
+        Títulos e textos de maior peso & \texttt{-{}-text} & \amostracor{1C2620}~\texttt{\#1C2620} & \amostracor{EDE6D8}~\texttt{\#EDE6D8} \\
+        \hline
+        Textos de menus, links e painéis & \texttt{-{}-body} & \amostracor{3C4843}~\texttt{\#3C4843} & \amostracor{B7C0B8}~\texttt{\#B7C0B8} \\
+        \hline
+        Parágrafos e textos de apoio & \texttt{-{}-muted} & \amostracor{5C6660}~\texttt{\#5C6660} & \amostracor{9AA39C}~\texttt{\#9AA39C} \\
+        \hline
+        Dicas dos campos e notas discretas & \texttt{-{}-faint} & \amostracor{9A958A}~\texttt{\#9A958A} & \amostracor{6E7771}~\texttt{\#6E7771} \\
+        \hline
+        Ações: botões, links e item ativo do menu & \texttt{-{}-green} & \amostracor{06492D}~\texttt{\#06492D} & \amostracor{3AA76D}~\texttt{\#3AA76D} \\
+        \hline
+        Nós do logotipo e botões verdes sob o \textit{mouse} & \texttt{-{}-green-deep} & \amostracor{053C24}~\texttt{\#053C24} & \amostracor{2C7A4B}~\texttt{\#2C7A4B} \\
+        \hline
+        Destaques: palavras em itálico da página inicial, números e botão das telas de conta & \texttt{-{}-gold} & \amostracor{8C3E18}~\texttt{\#8C3E18} & \amostracor{8E4806}~\texttt{\#8E4806} \\
+        \hline
+        Bordas e divisões & \texttt{-{}-edge} & \amostracor{D8CEB8}~\texttt{\#D8CEB8} & \amostracor{262C28}~\texttt{\#262C28} \\
+        \hline
+        Fundo de pílulas, cartões e painéis & \texttt{-{}-pill-bg} & \amostracor{FBF8F1}~\texttt{\#FBF8F1} & \amostracor{121915}~\texttt{\#121915} \\
+        \hline
+        Borda de pílulas, cartões e campos & \texttt{-{}-pill-border} & \amostracor{E6DECB}~\texttt{\#E6DECB} & \amostracor{222C27}~\texttt{\#222C27} \\
+        \hline
+    \end{tabular}}
+    \notafigura{tabela feita no próprio latex, com as cores tiradas do index.css; cada quadradinho é a cor de verdade.}
 \end{table}
+
+No tema claro, o fundo das páginas é um creme de tom papel, e não o branco, e o texto é um verde quase preto, mais suave que o preto puro. O verde escuro é a cor das ações: os botões principais, como o ``Criar conta gratuita'' da página inicial e o ``Ver no grafo'' da busca, os links, o item do menu da página atual e a borda de um campo quando ele recebe o foco. O terracota é a cor de destaque, usada com moderação: na palavra ``conectado.'', no título da página inicial, nos números da faixa de estatísticas, nos pontos que abrem os rótulos e no botão das telas de conta. Um creme um pouco mais escuro que o fundo marca as faixas, como a do título das páginas de conteúdo e a do rodapé, e um creme mais claro, com borda fina, forma as pílulas, os cartões e os painéis.
+
+No tema escuro, o fundo passa a ser preto, o texto vira um creme claro, o verde fica mais vivo, para continuar visível sobre o preto, e o terracota dá lugar a um tom de âmbar. A Figura~\ref{fig-claro-escuro} mostra a página inicial nos dois temas: a tela é a mesma, com as mesmas posições e os mesmos tamanhos, e só as cores mudam, porque cada elemento usa as variáveis, e não cores fixas. A troca também não é brusca: as cores passam de um tema para o outro em menos de meio segundo, em uma transição suave.
+
+\begin{figure}[H]
+    \centering
+    \caption{A mesma tela nos temas claro e escuro}
+    \label{fig-claro-escuro}
+    \captura{figuras/fig-claro-escuro.jpg}
+    \notafigura{print já feito: a home no tema claro, na esquerda, e no escuro, na direita, com a janela de 1600 por 1000.}
+\end{figure}
+
+A tipografia combina três fontes, cada uma com um papel, como mostra a Figura~\ref{fig-tipografia}. A Spectral, uma fonte serifada, dá o tom editorial: está nos títulos, no nome do EduGraph, nos números grandes e nas citações dos depoimentos. A Figtree, uma fonte sem serifa de leitura confortável, cuida do texto corrido e da interface, como os botões, os menus e os campos. A JetBrains Mono, uma fonte monoespaçada, aparece em rótulos pequenos, quase sempre em letras maiúsculas e espaçadas, como o ``BNCC~$\cdot$~Pensamento Computacional'' acima do título da página inicial e a migalha de navegação das páginas de conteúdo, e em informações técnicas, como o resumo do grafo que aparece no alto do desenho. As três fontes são carregadas do serviço Google Fonts. Um detalhe se repete pelo site e virou marca da identidade: muitos títulos terminam em itálico, em uma cor de destaque, como ``Conhecimento \textit{conectado.}'', na página inicial, e ``Conversas em \textit{andamento.}'', no fórum.
 
 \begin{figure}[H]
     \centering
@@ -127,13 +280,9 @@ Texto.
     \notafigura{print já feito: o começo da home recortado, com as três fontes: a jetbrains mono no rótulo de cima, a spectral no título e a figtree no texto.}
 \end{figure}
 
-\begin{figure}[H]
-    \centering
-    \caption{A mesma tela nos temas claro e escuro}
-    \label{fig-claro-escuro}
-    \captura{figuras/fig-claro-escuro.jpg}
-    \notafigura{print já feito: a home no tema claro, na esquerda, e no escuro, na direita, com a janela de 1600 por 1000.}
-\end{figure}
+O logotipo é um pequeno grafo de nove nós ligados, ao lado do nome EduGraph, escrito em Spectral. Os nós usam as cores do tema --- o verde, o verde profundo e o terracota ---, e por isso o logotipo acompanha a troca para o tema escuro sem precisar de uma segunda versão. Ele fica no canto esquerdo do cabeçalho, onde serve também de atalho para a página inicial, e no rodapé. No cabeçalho e no rodapé ficam ainda os logotipos da UFES e do seu Laboratório de Otimização e Modelagem Computacional (LabOtim), responsável pelo trabalho, com links para as páginas de cada um.
+
+Sobre essa base, o site repete um pequeno conjunto de peças visuais, o que dá unidade às telas. As pílulas são botões e etiquetas com as pontas totalmente arredondadas, como os botões ``Criar conta gratuita'' e ``Ver no grafo'' e o resumo que aparece no alto do desenho do grafo. Os \textit{chips} são pílulas menores, que funcionam como opções, como os componentes curriculares no balão de cada turma, cuja borda acende em terracota quando o \textit{mouse} passa por cima. Os cartões são blocos de fundo claro, borda fina e cantos arredondados, como as conversas do fórum e as ontologias; ao passar o \textit{mouse}, a conversa do fórum sobe um pouco e ganha sombra e borda verde, como um convite ao clique. A faixa de título abre as páginas de conteúdo com a migalha de navegação, o título, uma frase e, quando preciso, um aviso em uma pílula. Por fim, os elementos que ficam sobre o desenho do grafo, como o painel de detalhes e as pílulas do palco, são translúcidos e desfocam o que está atrás deles, em um efeito de vidro fosco que mantém o grafo à vista.
 
 
 %%% Início de seção. %%%
