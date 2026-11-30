@@ -18,11 +18,16 @@
 	openright,			% Capítulos começam em página ímpar (insere página vazia caso preciso).
 	oneside,			% Para impressão em verso e anverso. Oposto a oneside.
 	a4paper,			% Tamanho do papel.
-	english,			% Idioma adicional para hifenização.
-	french,				% Idioma adicional para hifenização.
-	spanish,			% Idioma adicional para hifenização.
+	% english, french e spanish (idiomas extras para hifenização) saíram: o texto não tem trechos
+	% nessas línguas, e carregar cada uma pesa na compilação. Se o resumo em inglês entrar,
+	% voltar com "english," aqui.
 	brazil				% O último idioma é o principal do documento.
 	]{abntex2}
+
+% Sem a sincronização entre o PDF e o código no Overleaf (SyncTeX), para a compilação caber no
+% limite de tempo do plano gratuito; o PDF não muda. Para voltar o duplo clique que leva do PDF
+% ao código, troque o 0 por 1.
+\ifdefined\synctex \synctex=0 \fi
 
 
 
@@ -51,21 +56,22 @@
 % Indenta o primeiro parágrafo de cada seção.
 \usepackage{indentfirst}
 
-% Controle das cores.
-\usepackage[dvipsnames]{xcolor}
+% Controle das cores (só as cores básicas; a lista extra dvipsnames não é usada).
+\usepackage{xcolor}
 
 % Inclusão de gráficos.
 \usepackage{graphicx}
 
-% Tabularx package: melhor controle de leiaute de tabelas.
-\usepackage{tabularx}
+% Colunas com formatação própria nas tabelas (>{\raggedright\arraybackslash}p{...}). O tabularx,
+% que também carregava este pacote, saiu porque nenhuma tabela usa as colunas X dele.
+\usepackage{array}
 
 % Inclusão de páginas em PDF diretamente no documento (para uso nos apêndices).
 %(desativado) \usepackage{pdfpages}
 
-% Para melhorias de justificação. A expansão de fontes fica desligada: é a parte mais lenta do
-% pacote e pesa no limite de tempo de compilação do Overleaf gratuito; a margem óptica continua.
-\usepackage[expansion=false]{microtype}
+% Melhorias de justificação: desligado para a compilação caber no limite de tempo do Overleaf
+% gratuito (o ganho visual é pequeno).
+%(desativado) \usepackage[expansion=false]{microtype}
 
 % Citações padrão ABNT.
 \usepackage[brazilian,hyperpageref]{backref}
@@ -85,18 +91,18 @@
 % http://tex.stackexchange.com/questions/151897/always-textrm-never-rm-a-counterexample
 \renewcommand{\rm}{\textrm}
 
-% Inclusão de símbolos não padrão.
-\usepackage{amssymb}
+% Símbolos e ambientes matemáticos da AMS: o texto só usa símbolos do LaTeX básico.
+%(desativado) \usepackage{amssymb}
 %(desativado) \usepackage{eurosym}
 
-% Para utilizar \eqref para referenciar equações.
-\usepackage{amsmath}
+% Para utilizar \eqref para referenciar equações (o texto não tem equações numeradas).
+%(desativado) \usepackage{amsmath}
 
 % Permite mostrar figuras muito largas em modo paisagem com \begin{sidewaysfigure} ao invés de \begin{figure}.
 %(desativado) \usepackage{rotating}
 
-% Permite customizar listas enumeradas/com marcadores.
-\usepackage{enumitem}
+% Permite customizar listas enumeradas/com marcadores (nenhuma lista usa as opções dele).
+%(desativado) \usepackage{enumitem}
 
 % Notas de rodapé avançadas: sem uso no texto (as notas comuns não precisam dele).
 %(desativado) \usepackage{bigfoot}

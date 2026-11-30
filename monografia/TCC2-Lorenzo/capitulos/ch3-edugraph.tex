@@ -385,7 +385,9 @@ Revelada pela cortina, a seção ``Encontre as habilidades da sua turma.'' mostr
 \section{Página de Grafos}
 \label{sec-edugraph-grafos}
 
-A página de grafos é onde o professor explora a BNCC desenhada como um grafo. Ela ocupa exatamente a altura da janela e se divide em duas faixas: no alto, o cabeçalho e a busca guiada; embaixo, o palco, a área de trabalho em que o grafo é desenhado, com o painel de contexto à esquerda, a coluna de controles à direita e a legenda no canto inferior direito. O rodapé fica abaixo da dobra e aparece quando a página é rolada. As subseções a seguir percorrem a página na ordem em que o professor a usa: a busca (Seção~\ref{sec-edugraph-grafos-busca}), o desenho (Seção~\ref{sec-edugraph-grafos-canvas}), os dois layouts (Seção~\ref{sec-edugraph-grafos-layouts}), as interações com o desenho (Seção~\ref{sec-edugraph-grafos-interacoes}) e o caminho que leva a resposta da API até a tela (Seção~\ref{sec-edugraph-grafos-json}).
+A página de grafos é onde o professor explora a BNCC desenhada como um grafo. Um grafo é composto por nós, também chamados de vértices, que representam entidades, e por arestas, que representam relações entre elas \cite{healy2013hierarquico}. Quando as relações têm sentido, como a que vai de um componente curricular a cada uma das suas unidades temáticas, as arestas são orientadas, e o grafo é chamado de grafo orientado, ou dígrafo. No EduGraph, cada nó traz ainda o tipo do elemento da BNCC que representa --- ano, área do conhecimento, componente curricular, unidade temática, objeto de conhecimento ou habilidade ---, e cada aresta, o tipo da relação.
+
+A página ocupa exatamente a altura da janela e se divide em duas faixas: no alto, o cabeçalho e a busca guiada; embaixo, o palco, a área de trabalho em que o grafo é desenhado, com o painel de contexto à esquerda, a coluna de controles à direita e a legenda no canto inferior direito. O rodapé fica abaixo da dobra e aparece quando a página é rolada. As subseções a seguir percorrem a página na ordem em que o professor a usa: a busca (Seção~\ref{sec-edugraph-grafos-busca}), o desenho (Seção~\ref{sec-edugraph-grafos-canvas}), os dois layouts (Seção~\ref{sec-edugraph-grafos-layouts}), as interações com o desenho (Seção~\ref{sec-edugraph-grafos-interacoes}) e o caminho que leva a resposta da API até a tela (Seção~\ref{sec-edugraph-grafos-json}).
 
 
 \subsection{Busca Guiada}
@@ -443,18 +445,67 @@ Por fim, o motor só desenha quando algo muda na tela. O laço de animação, fe
 \subsection{Layout por Forças e Layout Hierárquico}
 \label{sec-edugraph-grafos-layouts}
 
-O professor escolhe como o grafo se arruma por dois botões da coluna de controles, um para cada layout, e a escolha fica guardada para as próximas visitas. O layout por forças, o padrão, segue a simulação descrita na Seção~\ref{sec-referencial-visualizacao-forcas}: os nós se repelem, as arestas os aproximam, e o desenho se acomoda sozinho (Figura~\ref{fig-grafos-forcas}). Para que o grafo não apareça embaralhado, o motor calcula os primeiros passos da simulação antes do primeiro desenho --- até 200 passos ou 300 milissegundos --- e anima só o que falta. Os nós de uma busca nova partem de um círculo em volta do centro, e, como os pequenos sorteios da simulação usam uma sequência pseudoaleatória que começa sempre do mesmo ponto, a mesma resposta produz sempre o mesmo desenho.
-
-O layout hierárquico, descrito na Seção~\ref{sec-referencial-visualizacao-hierarquico}, arruma o grafo em camadas, como um organograma: o ano no alto, depois a área, o componente, as unidades temáticas, os objetos de conhecimento e, embaixo, as habilidades (Figura~\ref{fig-grafos-hierarquico}). Ele é refeito a cada mudança no grafo, como depois de uma expansão, e as arestas que atravessam mais de uma camada são desenhadas dobradas, em vez de cortarem as camadas em linha reta.
+Desenhar um grafo consiste em atribuir uma posição a cada nó e traçar as arestas entre eles, em geral como segmentos de reta. Um mesmo grafo admite muitos desenhos diferentes, e a qualidade de cada um costuma ser avaliada por critérios estéticos associados à sua legibilidade. Para grafos em geral, buscam-se arestas de comprimentos semelhantes, simetria e uma distribuição uniforme dos nós \cite{kobourov2013forca}; para grafos orientados que representam hierarquias, acrescenta-se que as arestas apontem em uma mesma direção, sejam curtas e retas e se cruzem o mínimo possível, já que os cruzamentos dificultam a compreensão do desenho \cite{healy2013hierarquico}. Os algoritmos de desenho, ou de layout, calculam as posições dos nós buscando atender a esses critérios, e duas famílias se destacam: a dos algoritmos baseados em forças e a dos algoritmos hierárquicos, ou em camadas. O EduGraph oferece as duas ao professor, por dois botões da coluna de controles, e a escolha fica guardada para as próximas visitas. A Figura~\ref{fig-vis-layouts} mostra o mesmo grafo desenhado pelas duas abordagens.
 
 \begin{figure}[H]
     \centering
-    \captura{figuras/fig-grafos-hierarquico.jpg}
-    \caption{O mesmo grafo no layout hierárquico, com o ano no alto e as habilidades embaixo}
-    \label{fig-grafos-hierarquico}
+    \captura{figuras/fig-vis-layouts.jpg}
+    \caption{O mesmo grafo desenhado pelo layout por forças, à esquerda, e pelo layout hierárquico, à direita}
+    \label{fig-vis-layouts}
 \end{figure}
 
 A troca entre os layouts é animada: em 400 milissegundos, cada nó desliza da posição antiga para a nova, em um movimento que começa e termina devagar. Ao voltar para o layout por forças, os nós retomam as posições que tinham antes da troca. No modo sem animação (Seção~\ref{sec-edugraph-acessibilidade}), a troca acontece de uma vez, e o grafo de uma busca nova já aparece assentado, sem movimento.
+
+
+\subsubsection{Layout por Forças}
+\label{sec-edugraph-grafos-layouts-forcas}
+
+No layout por forças, o grafo é tratado como um sistema físico: os nós se repelem, como cargas elétricas, as arestas funcionam como molas que aproximam os nós ligados entre si, e uma simulação move os nós, passo a passo, até que o sistema se estabilize em um desenho equilibrado \cite{kobourov2013forca}. O EduGraph segue o modelo de simulação da biblioteca D3.js, que organiza o cálculo em forças independentes, aplicadas a cada passo \cite{bostock2026d3force}:
+
+\begin{itemize}
+    \item \textbf{Repulsão:} todos os nós se repelem uns aos outros, o que espalha o desenho e evita que os nós se amontoem;
+    \item \textbf{Molas:} cada aresta puxa ou empurra os dois nós que liga, conforme a distância entre eles esteja acima ou abaixo de uma distância desejada;
+    \item \textbf{Colisão:} impede que dois nós fiquem um sobre o outro;
+    \item \textbf{Centralização:} uma força fraca puxa os nós para o centro, mantendo o grafo à vista.
+\end{itemize}
+
+Calcular a repulsão entre todos os pares de nós seria caro, porque o número de pares cresce com o quadrado do número de nós. Para evitar esse custo, a simulação usa a aproximação de Barnes--Hut: as posições dos nós são guardadas em uma \textit{quadtree}, estrutura que divide o plano em quadrantes cada vez menores, e um grupo de nós distante é tratado como se fosse um único nó, situado no seu centro de massa \cite{bostock2026d3force}.
+
+A cada passo, as forças alteram a velocidade de cada nó, um atrito reduz essa velocidade, e a velocidade, por sua vez, desloca o nó. A intensidade das forças é multiplicada por um parâmetro chamado $\alpha$, uma espécie de temperatura da simulação, que começa alta e diminui um pouco a cada passo; quando fica abaixo de um valor mínimo, a simulação para, e o desenho fica parado \cite{bostock2026d3force}. No EduGraph, a temperatura volta a subir quando o professor arrasta um nó ou quando um novo trecho do grafo entra na tela, e o desenho se reacomoda.
+
+O layout por forças é o padrão do site (Figura~\ref{fig-grafos-forcas}). Para que o grafo não apareça embaralhado, o motor calcula os primeiros passos da simulação antes do primeiro desenho --- até 200 passos ou 300 milissegundos --- e anima só o que falta. Os nós de uma busca nova partem de um círculo em volta do centro, e, como os pequenos sorteios da simulação usam uma sequência pseudoaleatória que começa sempre do mesmo ponto, a mesma resposta produz sempre o mesmo desenho.
+
+
+\subsubsection{Layout Hierárquico}
+\label{sec-edugraph-grafos-layouts-hierarquico}
+
+O layout hierárquico organiza o grafo em camadas horizontais, como um organograma: cada nó fica em um nível, e as arestas descem de um nível para o seguinte, de cima para baixo. Esse arranjo combina com a estrutura da BNCC, em que o ano fica acima das áreas do conhecimento, as áreas acima dos componentes curriculares, e assim por diante, até as habilidades. O EduGraph monta esse desenho com base no esquema proposto por Sugiyama, Tagawa e Toda \apud{sugiyama1981methods}{healy2013hierarquico}, em cinco etapas, resumidas na Figura~\ref{fig-vis-etapas-hierarquico}:
+
+\begin{enumerate}
+    \item \textbf{Quebra de ciclos.} Para que todas as arestas possam apontar para baixo, o grafo não pode ter ciclos, isto é, caminhos que voltam ao ponto de partida. Uma busca em profundidade percorre o grafo e, quando encontra uma aresta que fecharia um ciclo, inverte o seu sentido, apenas para o cálculo do desenho \cite{healy2013hierarquico}.
+    \item \textbf{Escolha dos níveis.} Cada nó recebe um nível. Primeiro, pelo caminho mais longo: os nós dos quais não sai nenhuma aresta ficam no nível mais baixo, e cada nó fica acima de todos aqueles para os quais aponta. Depois, sempre que há folga, os nós são aproximados dos seus vizinhos, para encurtar as arestas; esse ajuste corresponde à construção da árvore inicial do método de \citeonline{gansner1993technique}.
+    \item \textbf{Nós fictícios.} Uma aresta que atravessa mais de um nível é dividida por nós invisíveis, um em cada nível intermediário, de modo que toda aresta passe a ligar níveis vizinhos. São esses nós que permitem desenhar as arestas longas com dobras \cite{healy2013hierarquico}.
+    \item \textbf{Ordem em cada nível.} Os nós de cada nível são reordenados para que as arestas se cruzem menos. Pela heurística do baricentro, cada nó é colocado na média das posições dos seus vizinhos no nível de cima ou no de baixo \cite{healy2013hierarquico}. O processo varre os níveis para baixo e para cima, conta os cruzamentos depois de cada varredura, guarda a melhor ordem encontrada e para depois de quatro varreduras seguidas sem melhora.
+    \item \textbf{Posições.} A altura de cada nó decorre do seu nível. A posição horizontal é calculada pelo método de Brandes e Köpf, que alinha cada nó com os vizinhos do nível de cima ou do de baixo, em quatro variações, e combina os resultados, deixando as arestas curtas e as arestas longas o mais retas possível \apud{brandes2002fast}{healy2013hierarquico}.
+\end{enumerate}
+
+Quando o grafo tem partes desconectadas, cada parte é arranjada separadamente, e as partes são depois acomodadas lado a lado. Todas essas etapas foram implementadas no próprio site, sem bibliotecas externas, e o desenho é refeito a cada mudança no grafo, como depois de uma expansão.
+
+\begin{figure}[H]
+    \centering
+    {\small
+    \fbox{\parbox[c][2.3cm][c]{2.3cm}{\centering\textbf{1. Ciclos}\\[4pt]\scriptsize inverter as arestas que fecham ciclos}}%
+    \hfill$\rightarrow$\hfill
+    \fbox{\parbox[c][2.3cm][c]{2.3cm}{\centering\textbf{2. Níveis}\\[4pt]\scriptsize um nível para cada nó, com as arestas curtas}}%
+    \hfill$\rightarrow$\hfill
+    \fbox{\parbox[c][2.3cm][c]{2.3cm}{\centering\textbf{3. Nós fictícios}\\[4pt]\scriptsize arestas longas divididas nível a nível}}%
+    \hfill$\rightarrow$\hfill
+    \fbox{\parbox[c][2.3cm][c]{2.3cm}{\centering\textbf{4. Ordem}\\[4pt]\scriptsize menos cruzamentos, pelo baricentro}}%
+    \hfill$\rightarrow$\hfill
+    \fbox{\parbox[c][2.3cm][c]{2.3cm}{\centering\textbf{5. Posições}\\[4pt]\scriptsize altura pelo nível; horizontal por Brandes e Köpf}}}
+    \caption{Etapas do layout hierárquico no EduGraph}
+    \label{fig-vis-etapas-hierarquico}
+\end{figure}
 
 
 \subsection{Interações, Painel e Legenda}
@@ -559,7 +610,7 @@ A conversa é desenhada como um caminho em um grafo (Figura~\ref{fig-forum-conve
 \subsection{Ontologias}
 \label{sec-edugraph-ontologias}
 
-Na página de ontologias, o professor poderá baixar as ontologias criadas no projeto para descrever a BNCC e o pensamento computacional e reutilizá-las nos seus próprios projetos (Figura~\ref{fig-ontologias}). Elas aparecem em cartões, dois por linha, que podem ser filtrados por componente curricular com os \textit{chips} do alto da lista, ao lado da contagem das ontologias exibidas. O detalhe que marca a página é a aba do formato: presa à borda de cima de cada cartão, como a etiqueta de uma pasta de arquivos, ela indica se o arquivo é OWL, em verde, ou TTL, em terracota. Abaixo da aba vêm o título, uma descrição, uma ficha com o componente, os anos, o número de classes e a versão e, no pé do cartão, o tamanho do arquivo, a data da última atualização e o botão de baixar. Uma nota no fim da página explica os dois formatos: o OWL (\textit{Web Ontology Language}) é o padrão do W3C para ontologias, e o TTL, do formato Turtle, descreve a mesma ontologia em um texto mais fácil de ler; os dois abrem em editores de ontologias.
+Na página de ontologias, o professor poderá baixar as ontologias criadas no projeto para descrever a BNCC e o pensamento computacional e reutilizá-las nos seus próprios projetos (Figura~\ref{fig-ontologias}). Elas aparecem em cartões, dois por linha, que podem ser filtrados por componente curricular com os \textit{chips} do alto da lista, ao lado da contagem das ontologias exibidas. O detalhe que marca a página é a aba do formato: presa à borda de cima de cada cartão, como a etiqueta de uma pasta de arquivos, ela indica se o arquivo é OWL, em verde, ou TTL, em terracota. Abaixo da aba vêm o título, uma descrição, uma ficha com o componente, os anos, o número de classes e a versão e, no pé do cartão, o tamanho do arquivo, a data da última atualização e o botão de baixar. Uma nota no fim da página explica os dois formatos: o OWL (\textit{Web Ontology Language}) é o padrão do World Wide Web Consortium (W3C) para ontologias, e o TTL, do formato Turtle, descreve a mesma ontologia em um texto mais fácil de ler; os dois abrem em editores de ontologias.
 
 \begin{figure}[H]
     \centering
@@ -644,14 +695,18 @@ Para quem prefere menos movimento, um botão de acessibilidade, acima dos botõe
 \section{Acessibilidade}
 \label{sec-edugraph-acessibilidade}
 
-Os recursos de acessibilidade do EduGraph, apresentados na Seção~\ref{sec-referencial-acessibilidade}, ficam perto de onde são usados, e as escolhas do professor valem também para as próximas visitas. A Tabela~\ref{tab:acessibilidade} relaciona cada recurso ao lugar em que ele fica e ao critério das WCAG com que ele se relaciona \cite{w3c2024wcag22}.
+A acessibilidade na web consiste em tornar páginas e aplicações web utilizáveis por todas as pessoas, inclusive as que têm alguma deficiência. A principal referência na área são as Diretrizes de Acessibilidade para Conteúdo Web (\textit{Web Content Accessibility Guidelines}, WCAG), do W3C, que reúnem recomendações voltadas a pessoas com cegueira e baixa visão, surdez, mobilidade reduzida, fotossensibilidade e limitações cognitivas, entre outras condições, organizadas em quatro princípios: o conteúdo deve ser perceptível, operável, compreensível e robusto \cite{w3c2024wcag22}.
+
+Os recursos de acessibilidade do EduGraph foram pensados a partir dessas diretrizes e ficam perto de onde são usados:
 
 \begin{itemize}
-    \item \textbf{Tamanho das letras:} os botões A, na lateral da tela, aumentam ou diminuem as letras do site inteiro, de 60\% a 160\%, sem depender do zoom do navegador (Seção~\ref{sec-edugraph-navegacao}). A Figura~\ref{fig-acess-fonte} mostra o início da página inicial em 100\% e em 160\%.
-    \item \textbf{Tema escuro:} o botão de tema troca o fundo cor de papel pelo preto e clareia o texto, para quem prefere menos brilho na tela (Seção~\ref{sec-edugraph-identidade}).
-    \item \textbf{Cores e formas no grafo:} as cores dos tipos de nó podem ser trocadas por paletas para protanopia, deuteranopia e tritanopia, e os tipos podem ganhar formas diferentes, que dispensam a cor: losango para o ano, estrela para a área, hexágono para o componente, quadrado para a unidade temática, triângulo para o objeto de conhecimento e círculo para a habilidade (Figura~\ref{fig-acess-paletas}). As opções ficam no botão de cores da coluna de controles e no perfil, cada paleta com uma amostra das suas seis cores e uma frase sobre o tipo de daltonismo, como ``dificuldade com vermelho'' (Figura~\ref{fig-grafos-perfil}). Escolher uma paleta troca as variáveis de cor da página; o \textit{canvas}, que lê essas variáveis, redesenha o grafo com as novas cores na hora, e a legenda e os pontos coloridos do resto do site acompanham a troca.
-    \item \textbf{Menos movimento:} a opção ``Desativar animações e física'' faz o grafo aparecer já assentado e trocar de layout sem transição, o que ajuda quem se incomoda com movimento na tela e alivia computadores com menos recursos. Nas telas de conta, a mesma opção deixa parado o fundo de vértices, que também para quando o sistema operacional do usuário pede menos movimento; esse mesmo pedido desliga os pequenos deslizes dos cartões do fórum e dos campos das arquiteturas pedagógicas.
-    \item \textbf{Teclado e foco:} os campos da busca funcionam pelas setas, pelo Enter e pelo Esc, e a tecla Esc também fecha os balões e desfaz a seleção do grafo. Os \textit{chips}, os cartões do fórum e os botões das páginas de conteúdo ganham um contorno verde quando recebem o foco pelo teclado, o que mostra onde o professor está na página (Figura~\ref{fig-acess-foco}).
+    \item \textbf{Tamanho das letras:} dois botões, com a letra ``A'' em tamanho grande e pequeno, ampliam ou reduzem o texto do site inteiro, de 60\% a 160\% do tamanho padrão (Seção~\ref{sec-edugraph-navegacao}). A Figura~\ref{fig-acess-fonte} mostra o início da página inicial em 100\% e em 160\%;
+    \item \textbf{Zoom no grafo:} o professor pode aproximar e afastar apenas o grafo, pela roda do \textit{mouse} ou pelos botões ao lado do desenho, sem alterar o resto da página, o que ajuda a ver os nós e os seus rótulos de perto;
+    \item \textbf{Formas em vez de cores:} os tipos de nó podem ser identificados também por formas --- losango para o ano, estrela para a área, hexágono para o componente, quadrado para a unidade temática, triângulo para o objeto de conhecimento e círculo para a habilidade ---, já que as WCAG recomendam que a cor não seja o único meio de transmitir uma informação \cite{w3c2024wcag22};
+    \item \textbf{Paletas para daltonismo:} além das cores padrão, o grafo pode ser exibido em paletas próprias para protanopia, deuteranopia e tritanopia;
+    \item \textbf{Desligar animações e física:} o movimento da simulação pode ser desligado, e o grafo aparece já assentado, o que alivia computadores com menos recursos e ajuda quem se incomoda com movimento na tela. Nas telas de conta, a mesma opção deixa parado o fundo de vértices, que também para quando o sistema operacional do usuário pede menos movimento; esse mesmo pedido desliga os pequenos deslizes dos cartões do fórum e dos campos das arquiteturas pedagógicas;
+    \item \textbf{Tema claro e escuro:} o site pode ser usado com fundo claro ou escuro (Seção~\ref{sec-edugraph-identidade});
+    \item \textbf{Teclado e foco:} os campos da busca funcionam pelas setas, pelo Enter e pelo Esc, e a tecla Esc também fecha os balões e desfaz a seleção do grafo. Os \textit{chips}, os cartões do fórum e os botões das páginas de conteúdo ganham um contorno verde quando recebem o foco pelo teclado, o que mostra onde o professor está na página (Figura~\ref{fig-acess-foco});
     \item \textbf{Leitores de tela:} os botões que só têm ícone recebem um nome, como ``Alternar modo claro e escuro'', que os leitores de tela anunciam; as opções que ligam e desligam informam se estão marcadas; os balões se apresentam como diálogos; os campos da busca seguem o padrão de caixa de combinação recomendado pelo W3C; e a linha de status da busca e os erros dos formulários são anunciados assim que aparecem.
 \end{itemize}
 
@@ -668,6 +723,8 @@ Os recursos de acessibilidade do EduGraph, apresentados na Seção~\ref{sec-refe
     \caption{Contorno de foco em um filtro da página de ontologias, durante a navegação pelo teclado}
     \label{fig-acess-foco}
 \end{figure}
+
+As escolhas do usuário ficam guardadas no navegador e valem nas visitas seguintes. A Tabela~\ref{tab:acessibilidade} relaciona cada recurso ao lugar em que ele fica e ao critério das WCAG com que ele se relaciona \cite{w3c2024wcag22}.
 
 \begin{table}[H]
     \centering
@@ -701,6 +758,24 @@ Os recursos de acessibilidade do EduGraph, apresentados na Seção~\ref{sec-refe
         \hline
     \end{tabular}}
 \end{table}
+
+As paletas para daltonismo existem porque parte das pessoas não distingue bem certas cores. No tipo mais comum, o daltonismo vermelho-verde, que atinge cerca de 8\% dos homens de origem caucasiana, cores vermelhas e verdes de brilho parecido se confundem; na tritanopia, bem mais rara, a dificuldade está nos tons de azul. Como o grafo usa uma cor para cada tipo de nó, duas cores que se confundem fazem dois tipos parecerem um só. Por isso, cada paleta do EduGraph foi montada com cores do Design Universal de Cores (\textit{Color Universal Design}, CUD), um conjunto de cores pensado para ser distinguível por pessoas com todos os tipos de visão de cores \cite{okabe2008cud}, escolhendo, para cada tipo de daltonismo, as cores que continuam mais diferentes entre si na visão dessas pessoas. A Figura~\ref{fig-acess-paletas} mostra o mesmo grafo em cada uma das opções. Elas ficam no botão de cores da coluna de controles e no perfil, cada paleta com uma amostra das suas seis cores e uma frase sobre o tipo de daltonismo, como ``dificuldade com vermelho'' (Figura~\ref{fig-grafos-perfil}). Escolher uma paleta troca as variáveis de cor da página; o \textit{canvas}, que lê essas variáveis, redesenha o grafo com as novas cores na hora, e a legenda e os pontos coloridos do resto do site acompanham a troca.
+
+\begin{figure}[H]
+    \centering
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{ccc}
+        \captura[0.31\textwidth]{figuras/fig-acess-paletas-padrao.jpg} &
+        \captura[0.31\textwidth]{figuras/fig-acess-paletas-protanopia.jpg} &
+        \captura[0.31\textwidth]{figuras/fig-acess-paletas-deuteranopia.jpg} \\
+        {\footnotesize Padrão} & {\footnotesize Protanopia} & {\footnotesize Deuteranopia} \\[8pt]
+        \captura[0.31\textwidth]{figuras/fig-acess-paletas-tritanopia.jpg} &
+        \captura[0.31\textwidth]{figuras/fig-acess-paletas-formas.jpg} & \\
+        {\footnotesize Tritanopia} & {\footnotesize Formas em vez de cores} & \\
+    \end{tabular}
+    \caption[O mesmo grafo nas opções de cor do EduGraph]{Detalhe do mesmo grafo nas cores padrão, nas paletas para protanopia, deuteranopia e tritanopia e com formas em vez de cores}
+    \label{fig-acess-paletas}
+\end{figure}
 
 Os pontos em que a acessibilidade do site ainda pode melhorar estão na Seção~\ref{sec-edugraph-limitacoes}.
 
