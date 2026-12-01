@@ -5,85 +5,73 @@
 \chapter{Introdução}
 \label{sec-intro}
 
-Com a incorporação da Computação à Base Nacional Comum Curricular (BNCC), o desenvolvimento do Pensamento Computacional (PC) passou a integrar formalmente o currículo da educação básica brasileira, previsto para ocorrer de forma transversal às demais áreas do conhecimento \cite{brasil2022computacao, brasil2022parecer}. Essa transversalidade atribui ao professor a tarefa de articular os conteúdos de seu próprio componente curricular aos conceitos computacionais; tais conexões, contudo, permanecem implícitas nos documentos normativos e dispersas na literatura científica, sem um meio didático que as torne acessíveis ao docente.
+Com a incorporação da Computação à Base Nacional Comum Curricular (BNCC), o desenvolvimento do Pensamento Computacional (PC) passou a integrar formalmente o currículo da educação básica brasileira, de forma transversal às demais áreas do conhecimento ou como componente específico, conforme a escolha da rede de ensino e da escola \cite{brasil2022computacao, brasil2025cne}. Em qualquer dos casos, o professor precisa se orientar na estrutura da BNCC, que, no Ensino Fundamental, organiza as aprendizagens em áreas do conhecimento, componentes curriculares, unidades temáticas, objetos de conhecimento e habilidades, ao longo de um documento de centenas de páginas \cite{brasil2018bncc}.
 
-% TODO(autor): parágrafo de apresentação do trabalho. O que o repositório relaciona
-% depende de como o trabalho enquadra o Pensamento Computacional: hoje a base de dados
-% traz a estrutura curricular da BNCC (ano, área, componente, unidade temática, objeto de
-% conhecimento e habilidade), sem conceitos do Pensamento Computacional. A aplicação
-% atual é uma interface em React com uma API própria em Python sobre o banco Neo4j.
-Texto.
+Este trabalho apresenta o EduGraph, uma aplicação web voltada aos professores da educação básica, que reúne, em um só lugar, recursos para estudar a BNCC, planejar as aulas e trocar experiências. No EduGraph, produto final do trabalho, a página inicial apresenta a proposta do site e leva o professor à página de grafos, em que ele explora a estrutura da BNCC em um grafo interativo, montado por uma busca guiada pelo ano, pela área e pelo componente curricular. Nas demais telas, o professor poderá conversar com outros professores em um fórum, baixar as ontologias criadas no projeto para descrever a BNCC e o PC, planejar as aulas em arquiteturas pedagógicas e ter o seu próprio acesso ao site. A interface oferece ainda recursos de acessibilidade, como o tema escuro, o ajuste do tamanho das letras e, no grafo, paletas para os tipos de daltonismo e formas no lugar das cores.
 
 
 %%% Início de seção. %%%
 \section{Motivação e Justificativa}
 \label{sec-intro-motjus}
 
-A crescente presença das tecnologias digitais na vida cotidiana consolidou o entendimento de que competências relacionadas à Computação tornaram-se tão fundamentais quanto as aprendizagens tradicionalmente associadas à escolarização, como ler, escrever e calcular. No Brasil, a formalização desse entendimento ocorreu com as Normas sobre Computação na Educação Básica, que constituem complemento à BNCC e foram instituídas pela Resolução CNE/CEB nº 1, de 4 de outubro de 2022, da Câmara de Educação Básica (CEB) do Conselho Nacional de Educação (CNE) \cite{brasil2022computacao}. Esse documento normativo estabelece diretrizes para a inserção da Computação nos currículos da Educação Básica, orientando o desenvolvimento de conhecimentos, habilidades e competências relacionados às tecnologias digitais e determinando sua implementação pelos sistemas e pelas instituições de ensino brasileiras. Sua organização curricular estrutura-se em três eixos articulados: o \textbf{Pensamento Computacional}, o \textbf{Mundo Digital} e a \textbf{Cultura Digital} \cite{brasil2022complemento}. Neste trabalho, esse conjunto normativo é referido, por concisão, como BNCC Computação.
+A crescente presença das tecnologias digitais na vida cotidiana consolidou o entendimento de que as competências ligadas à Computação são tão fundamentais quanto as aprendizagens tradicionalmente associadas à escolarização, como ler, escrever e calcular. No Brasil, esse entendimento se formalizou nas Normas sobre Computação na Educação Básica, complemento à BNCC instituído pela Resolução CNE/CEB nº 1, de 4 de outubro de 2022, da Câmara de Educação Básica (CEB) do Conselho Nacional de Educação (CNE) \cite{brasil2022computacao}, que orienta a inserção da Computação nos currículos e se organiza em três eixos: o \textbf{Pensamento Computacional}, o \textbf{Mundo Digital} e a \textbf{Cultura Digital} \cite{brasil2022complemento}. Neste trabalho, esse conjunto normativo é chamado, por concisão, de BNCC Computação.
 
-O modelo pedagógico adotado pela BNCC Computação não restringe a Computação a um componente curricular isolado. Ao contrário, prevê seu desenvolvimento de forma transversal e integrada às demais áreas do conhecimento. Essa articulação pressupõe que conteúdos já presentes em componentes como Matemática, Ciências e Língua Portuguesa possam servir de contexto para a introdução de conceitos computacionais.
+A Computação pode ser desenvolvida de forma transversal, integrada às demais áreas do conhecimento, ou como componente específico, de acordo com a escolha da rede de ensino e da escola \cite[art.~29, I]{brasil2025cne}. No modelo transversal, conteúdos já presentes em componentes como Matemática, Ciências e Língua Portuguesa servem de contexto para a introdução de conceitos computacionais.
 
-A implementação, prevista para começar em até um ano após a homologação de 2022 \cite{brasil2022computacao} e reforçada por normas posteriores de integração curricular da educação digital \cite{brasil2025cne}, conta ainda com um mecanismo de incentivo financeiro: o alinhamento dos referenciais curriculares à BNCC, que inclui a Computação, integra as condicionalidades da complementação-VAAR do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação (Fundeb), complementação de que decorre o valor anual por aluno (VAAR) \cite{brasil2020fundeb}. A Resolução CIF nº 15, de 12 de junho de 2025, da Comissão Intergovernamental de Financiamento para a Educação Básica de Qualidade (CIF), restringe a um único exercício a dispensa dessa exigência:
+A implementação, prevista para começar em até um ano após a homologação de 2022 \cite{brasil2022computacao} e reforçada por normas posteriores de integração curricular da educação digital \cite{brasil2025cne}, conta ainda com um incentivo financeiro: o alinhamento dos referenciais curriculares à BNCC, que inclui a Computação, integra as condicionalidades da complementação-VAAR do Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação (Fundeb), complementação de que decorre o valor anual por aluno (VAAR) \cite{brasil2020fundeb}. A Resolução CIF nº 15, de 12 de junho de 2025, da Comissão Intergovernamental de Financiamento para a Educação Básica de Qualidade (CIF), restringe a um único exercício a dispensa dessa exigência:
 
 \begin{citacao}
 Caso os referenciais curriculares não contemplem a Computação na Educação Básica --- Complemento à BNCC, a rede de ensino não será inabilitada em 2025 para fins de recebimento dos recursos da complementação do VAAR em 2026, devendo providenciar a adequação, de forma que tal situação não implique a inabilitação nos anos subsequentes \cite[art.~4º, §~3º]{brasil2025cif}.
 \end{citacao}
 
-\noindent Encerrada essa transição, as redes que não incorporarem a Computação a seus currículos ficam sujeitas à inabilitação e à perda na complementação-VAAR nos exercícios seguintes. Para além da dimensão financeira, a não implementação priva os estudantes de competências que a própria norma reconhece como essenciais ao exercício pleno da cidadania \cite{brasil2022parecer}.
+\noindent Encerrada essa transição, as redes que não incorporarem a Computação aos seus currículos ficam sujeitas à inabilitação nos exercícios seguintes. Além da dimensão financeira, a não implementação priva os estudantes de competências consideradas necessárias ao pleno exercício da cidadania digital \cite[art.~3º, II]{brasil2025cne}.
 
-Apesar da obrigatoriedade, a implementação esbarra em uma dificuldade concreta no âmbito da prática docente. Grande parte dos professores da educação básica não teve, em sua formação, contato com programação ou com o PC, o que faz da formação docente uma condição necessária --- e frequentemente ausente --- para a efetivação dessas competências \cite{boeres2024}. Mais especificamente, o modelo transversal exige que o professor reconheça de que maneira o seu próprio componente curricular pode servir de veículo para o ensino do PC; contudo, as conexões entre as habilidades previstas na BNCC e os conceitos computacionais permanecem implícitas e dispersas na documentação oficial, sem um meio didático e acessível que torne evidente o que, dentro de cada disciplina, pode ser aproveitado para ensinar PC de forma integrada --- o que transfere ao docente o ônus de estabelecer, por conta própria, articulações que demandam conhecimento especializado.
+Apesar da obrigatoriedade, a implementação esbarra em uma dificuldade concreta: grande parte dos professores da educação básica não teve formação em PC, o que faz da formação docente uma condição necessária, e frequentemente ausente, para a efetivação dessas competências \cite{boeres2024}. Para relacionar o próprio componente curricular à Computação, o professor precisa conhecer a estrutura da BNCC e as ligações entre os seus elementos, que o documento, lido página a página, não torna evidentes.
 
-A literatura nacional já documenta diversas iniciativas de ensino do PC na educação básica, que vão do emprego da Computação Desplugada \cite{silvamadeira2024}, isto é, de atividades que dispensam o uso de computadores \cite[p.~50]{brackmann2017}, ao uso de ferramentas e ambientes de programação alinhados à BNCC \cite{osorio2025}, além de mapeamentos sistemáticos que caracterizam o campo e seus instrumentos de avaliação \cite{rege2023, kohler2025}. Esses trabalhos, contudo, concentram-se majoritariamente em relatos de intervenções pontuais --- associadas a ferramentas, séries ou contextos específicos --- ou em sínteses do estado da arte, sem disponibilizar um artefato reutilizável que torne explícitas, de forma navegável, as conexões entre os componentes curriculares da BNCC e os conceitos do PC. Soma-se a isso a escassez e a dispersão de materiais de apoio ao professor voltados a essa articulação, o que evidencia a necessidade de dar continuidade à investigação do tema sob uma perspectiva que não apenas caracterize as práticas existentes, mas também organize e disponibilize esse conhecimento de maneira acessível ao docente.
+A literatura nacional já documenta diversas iniciativas de ensino do PC na educação básica, da Computação Desplugada \cite{silvamadeira2024}, isto é, de atividades que dispensam o uso de computadores \cite[p.~50]{brackmann2017}, ao uso de ferramentas e ambientes de programação alinhados à BNCC \cite{osorio2025}, além de mapeamentos sistemáticos que caracterizam o campo e os seus instrumentos de avaliação \cite{rege2023, kohler2025}. Esses trabalhos concentram-se, porém, em intervenções pontuais ou em sínteses do estado da arte. Já as ferramentas voltadas à BNCC apresentadas no Capítulo~\ref{sec-referencial} organizam o conteúdo em listas e menus, sem que o professor possa explorar visualmente as relações entre os elementos do currículo, e nenhuma delas oferece paletas para os tipos de daltonismo ou formas que substituam as cores.
 
-% TODO(autor): parágrafo que apresenta a contribuição diante da lacuna. No anteprojeto, ele
-% prometia tornar navegáveis as relações entre os componentes curriculares da BNCC e os
-% pilares do Pensamento Computacional; a redação depende do mesmo enquadramento do
-% parágrafo de apresentação, no início do capítulo.
-Texto.
+Diante disso, este trabalho desenvolveu o EduGraph, uma aplicação web que reúne, em um só lugar, a exploração visual da estrutura da BNCC, as ontologias do projeto, o planejamento das aulas e a troca de experiências entre professores, com recursos de acessibilidade em todas as telas. A aplicação web é a interface de um repositório de conhecimento sobre a BNCC (Seção~\ref{sec-referencial-delimitacao}), cujos dados ela consulta por meio de uma API.
 
 
 %%% Início de seção. %%%
 \section{Objetivos}
 \label{sec-intro-obj}
 
-% TODO(autor): o objetivo geral e os específicos do anteprojeto falavam em relacionar a
-% BNCC ao Pensamento Computacional, em integrar a interface a um endpoint SPARQL e em
-% especificar requisitos e avaliar a usabilidade. Reescrever conforme o enquadramento do
-% trabalho e o que de fato foi entregue.
 \subsection{Objetivo Geral}
 \label{sec-intro-obj-geral}
 
-Texto.
+Desenvolver o EduGraph, uma aplicação web acessível que reúna, em um só lugar, recursos para o professor da educação básica explorar a estrutura da BNCC, planejar as aulas e trocar experiências com outros professores.
 
 \subsection{Objetivos Específicos}
 \label{sec-intro-obj-especificos}
 
-Texto.
+\begin{itemize}
+    \item Estudar softwares existentes relacionados à BNCC e compará-los, para orientar o desenvolvimento;
+    \item Prototipar a interface e definir a identidade visual do site;
+    \item Implementar, em React, as telas do site: a página inicial, a página de grafos, o fórum, as ontologias, as arquiteturas pedagógicas e as telas de conta;
+    \item Desenvolver um motor próprio de visualização de grafos, com layout por forças e layout hierárquico, e uma busca guiada que dispense consultas escritas;
+    \item Integrar a aplicação web ao repositório de conhecimento por meio de uma API;
+    \item Incorporar recursos de acessibilidade com base nas diretrizes internacionais de acessibilidade para a web.
+\end{itemize}
 
 
 %%% Início de seção. %%%
 \section{Escopo e Divisão de Responsabilidades}
 \label{sec-intro-escopo}
 
-% TODO(autor): no anteprojeto, a modelagem do grafo e o servidor de consultas cabiam à
-% orientação, e o armazenamento e a consulta ficavam fora do escopo. Hoje a modelagem do
-% domínio segue com a orientação, mas este trabalho desenvolveu também a API e mantém a
-% base de dados, executando comandos Cypher validados. A redação desta divisão é do autor.
-Texto.
+% TODO(autor): conferir a redação da divisão de responsabilidades.
+O escopo deste trabalho é a aplicação web do EduGraph, isto é, a interface executada no navegador: o protótipo, a identidade visual, as telas, o motor de visualização de grafos e os recursos de acessibilidade. A aplicação faz parte de um repositório de conhecimento maior, cujo grafo da BNCC e cuja base de dados são desenvolvidos pelo grupo de pesquisa das orientadoras. A API que liga a aplicação à base também foi desenvolvida ao longo deste trabalho, mas como serviço de apoio, e por isso aparece no texto apenas no que interessa à aplicação (Seções~\ref{sec-referencial-tecnologias} e~\ref{sec-edugraph-arquitetura}).
 
 
 %%% Início de seção. %%%
 \section{Método de Desenvolvimento do Trabalho}
 \label{sec-intro-met}
 
-% TODO(autor): o método do anteprojeto (mapeamento, requisitos, prototipação,
-% implementação e integração, testes) é reescrito no passado quando o escopo e os
-% objetivos estiverem definidos.
-Texto.
+O trabalho foi desenvolvido em etapas. O estudo de softwares relacionados à BNCC, comparados entre si, situou o EduGraph entre as ferramentas existentes e orientou as suas escolhas (Seções~\ref{sec-referencial-softwares} e~\ref{sec-referencial-comparacao}). A interface foi definida por uma sequência de protótipos em HTML e CSS, em paralelo a uma implementação inicial em React, e a versão final do protótipo (Seção~\ref{sec-edugraph-prototipacao}) foi então transposta para a aplicação por etapas curtas, com fidelidade ao protótipo. No início, um simulador fazia o papel do servidor, o que permitiu avançar na interface antes de os dados estarem disponíveis; depois, a aplicação foi integrada à base de dados real por meio da API. Cada etapa foi verificada antes da seguinte, com a análise estática do código, a compilação da versão de produção, a conferência das consultas contra a base de dados real e o teste das telas no navegador.
 
 
 %%% Início de seção. %%%
 \section{Organização da Monografia}
 \label{sec-intro-organizacao}
 
-Texto.
+Além desta introdução, a monografia tem mais três capítulos. O Capítulo~\ref{sec-referencial} apresenta a BNCC e a BNCC Computação, o Pensamento Computacional, a delimitação do conceito de repositório de conhecimento, os softwares existentes relacionados ao tema, comparados ao EduGraph, e as tecnologias utilizadas. O Capítulo~\ref{sec-edugraph} apresenta o EduGraph: a visão geral, a prototipação, a arquitetura do \textit{front-end}, a identidade visual, cada uma das telas, a acessibilidade e as limitações. Por fim, o Capítulo~\ref{sec-conclusoes} traz as considerações finais e os trabalhos futuros.
