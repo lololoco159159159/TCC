@@ -2,9 +2,7 @@
 % PG - Lorenzo Rizzi Fiorot
 % Capítulo 3 - O EduGraph
 % ==============================================================================
-% TODO(autor): o modelo do curso sugere que o título deste capítulo nomeie a
-% contribuição do trabalho; "O EduGraph" é provisório.
-\chapter{O EduGraph}
+\chapter{EduGraph: Aplicação Web Acessível de Apoio ao Professor}
 \label{sec-edugraph}
 
 Este capítulo apresenta o EduGraph, a aplicação web desenvolvida neste trabalho. As primeiras seções mostram o site como um todo: a visão geral das telas e do que se faz em cada uma (Seção~\ref{sec-edugraph-visao}), o caminho de prototipação que definiu a interface (Seção~\ref{sec-edugraph-prototipacao}), a organização do código (Seção~\ref{sec-edugraph-arquitetura}) e a identidade visual (Seção~\ref{sec-edugraph-identidade}). Em seguida, o site é percorrido tela por tela: os elementos comuns a todas as páginas (Seção~\ref{sec-edugraph-navegacao}), a página inicial (Seção~\ref{sec-edugraph-inicial}), a página de grafos (Seção~\ref{sec-edugraph-grafos}), e as telas complementares (Seção~\ref{sec-edugraph-complementares}). Por fim, são reunidos os recursos de acessibilidade (Seção~\ref{sec-edugraph-acessibilidade}) e as limitações da versão atual (Seção~\ref{sec-edugraph-limitacoes}).
@@ -16,7 +14,7 @@ Este capítulo apresenta o EduGraph, a aplicação web desenvolvida neste trabal
 
 O EduGraph é uma aplicação web voltada aos professores da educação básica, que reúne, em um só lugar, recursos para estudar a BNCC, planejar as aulas e trocar experiências com outros professores. O site tem sete telas, ligadas pelo mesmo cabeçalho e pelo mesmo rodapé, e cada uma atende a uma necessidade do professor, como resume a Tabela~\ref{tab:funcionalidades}.
 
-A página inicial apresenta a proposta da ferramenta, com um globo de conexões que gira conforme a página é rolada, os números do repositório e depoimentos de professores, e leva o professor direto ao grafo da sua turma. A página de grafos mostra a BNCC como um grafo interativo: o professor escolhe o ano, a área do conhecimento, o componente curricular e uma pergunta e vê a resposta desenhada na tela. O fórum é o espaço de conversa entre os professores, em que cada um poderá ler as conversas em andamento sobre o currículo e as aulas e responder a elas. A página de ontologias reúne as ontologias criadas no projeto para descrever a BNCC e o pensamento computacional, que o professor poderá baixar e reutilizar nos seus próprios projetos. A página de arquiteturas pedagógicas ajuda a planejar uma aula em quatro eixos --- o método, a organização, o conteúdo e a tecnologia ---, e o professor poderá baixar um documento com as suas escolhas. Por fim, as telas de entrar e de criar conta darão a cada professor o seu próprio acesso ao EduGraph.
+A página inicial apresenta a proposta da ferramenta, com um globo de conexões que gira conforme a página é rolada, os números do repositório e depoimentos de professores, e leva o professor direto ao grafo da sua turma. A página de grafos mostra a BNCC como um grafo interativo: o professor escolhe o ano, a área do conhecimento, o componente curricular e uma pergunta e vê a resposta desenhada na tela. O fórum é o espaço de conversa entre os professores, em que cada um poderá ler as conversas em andamento sobre o currículo e as aulas e responder a elas. A página de ontologias reúne as ontologias criadas no projeto para descrever a BNCC e o Pensamento Computacional, que o professor poderá baixar e reutilizar nos seus próprios projetos. A página de arquiteturas pedagógicas ajuda a planejar uma aula em quatro eixos --- o método, a organização, o conteúdo e a tecnologia ---, e o professor poderá baixar um documento com as suas escolhas. Por fim, as telas de entrar e de criar conta darão a cada professor o seu próprio acesso ao EduGraph.
 
 Pensando nos professores, que não precisam conhecer a tecnologia por trás do site para usá-lo, a interface foi construída para ser acolhedora e legível, com uma identidade visual inspirada no material impresso (Seção~\ref{sec-edugraph-identidade}), e acessível: em todas as telas, o professor escolhe entre o tema claro e o escuro e ajusta o tamanho das letras, e a página de grafos oferece também paletas de cores para daltonismo, formas no lugar das cores e a opção de desligar as animações (Seção~\ref{sec-edugraph-acessibilidade}). Por ser uma aplicação web, o EduGraph é usado no próprio navegador, sem instalação, e será disponibilizado em um endereço público no servidor da UFES.
 
@@ -38,7 +36,7 @@ A Figura~\ref{fig-mapa-telas} mostra como as telas se ligam. O cabeçalho e o ro
         \hline
         Fórum & Conversar com outros professores: ler as conversas em andamento sobre o currículo e as aulas, com as habilidades da BNCC em discussão, abrir uma conversa e responder a ela \\
         \hline
-        Ontologias & Conhecer as ontologias que descrevem a BNCC e o pensamento computacional, com o formato e uma ficha de cada uma, e baixá-las para reutilizar nos seus projetos \\
+        Ontologias & Conhecer as ontologias que descrevem a BNCC e o Pensamento Computacional, com o formato e uma ficha de cada uma, e baixá-las para reutilizar nos seus projetos \\
         \hline
         Arquiteturas pedagógicas & Montar a arquitetura de uma aula em quatro eixos, escolhendo opções e escrevendo o que faltar, e baixar um documento com as escolhas, que ficam guardadas no navegador \\
         \hline
@@ -127,7 +125,7 @@ A passagem do protótipo para o React foi feita por partes, com fidelidade ao qu
 
 
 %%% Início de seção. %%%
-\section{Arquitetura do Front-end}
+\section{Arquitetura do \texorpdfstring{\textit{Front-end}}{Front-end}}
 \label{sec-edugraph-arquitetura}
 
 A aplicação web do EduGraph roda inteira no navegador e é organizada em quatro partes, mostradas na Figura~\ref{fig-arquitetura-front}: as páginas, os componentes, os módulos de dados e o tema. Cada parte fica em uma pasta do código e tem um papel claro: as páginas são as telas, os componentes são as peças com que elas são montadas, os módulos de dados cuidam do que não é desenho, como a conversa com a API e os cálculos do grafo, e o tema vale para o site inteiro.
@@ -203,7 +201,7 @@ Um componente recebe de quem o usa as informações que mudam de um uso para out
 
 Os módulos de dados não desenham nada na tela: guardam a lógica e o conteúdo de que as páginas precisam. Eles formam três grupos. O primeiro conversa com a API: um módulo faz os pedidos e traduz as respostas, e os demais, apoiados nele, buscam os anos, as áreas, os componentes e as perguntas da busca guiada, os números da página inicial e as conexões de cada nó. O segundo reúne os cálculos do motor do grafo: a simulação de forças, o layout hierárquico, o estilo de cada tipo de nó e as paletas de cores. O terceiro guarda o conteúdo das demais telas, como os depoimentos da página inicial, as conversas do fórum, as ontologias e as opções das arquiteturas pedagógicas, separado da interface que o exibe.
 
-O tema e o tamanho das letras ficam em um contexto que envolve o \texttt{App}. Ao abrir o site, o provedor desse contexto lê as escolhas guardadas no navegador, aplica o tema à página e oferece a todos os componentes o tema atual, o tamanho das letras e as funções para trocá-los. O tamanho das letras vai de 60\% a 160\%, em seis passos, e é aplicado como um zoom sobre o site inteiro: textos, botões e espaçamentos crescem juntos, e as proporções da página se mantêm. Na página de grafos, os botões de tamanho das letras saem da lateral da tela e entram na coluna de controles do desenho, junto do zoom e do layout, para não ficarem por cima desses botões.
+O tema e o tamanho das letras ficam em um contexto que envolve o \texttt{App}. Ao abrir o site, o provedor desse contexto lê as escolhas guardadas no navegador, aplica o tema à página e oferece a todos os componentes o tema atual, o tamanho das letras e as funções para trocá-los. O tamanho das letras vai de 60\% a 160\%, em seis tamanhos, e é aplicado como um zoom sobre o site inteiro: textos, botões e espaçamentos crescem juntos, e as proporções da página se mantêm. Na página de grafos, os botões de tamanho das letras saem da lateral da tela e entram na coluna de controles do desenho, junto do zoom e do layout, para não ficarem por cima desses botões.
 
 As escolhas do professor ficam guardadas no armazenamento do navegador, como descrito na Seção~\ref{sec-referencial-tecnologias}: o tema, o tamanho das letras, as preferências da página de grafos --- a paleta, as formas, as animações, o layout e a posição e a largura do painel de detalhes --- e o que foi preenchido nas arquiteturas pedagógicas. Na prática, se o professor escolhe o tema escuro, aumenta as letras para 140\%, passa para o layout hierárquico e fecha o navegador, na visita seguinte o site já abre escuro, com as letras grandes, e o próximo grafo aparece no layout hierárquico. Antes de usar o que encontra guardado, o site confere cada valor e troca pelo padrão o que não reconhece, como uma paleta que deixou de existir em uma versão nova; assim, uma escolha antiga não atrapalha o funcionamento do site.
 
@@ -477,7 +475,7 @@ O layout por forças é o padrão do site (Figura~\ref{fig-grafos-forcas}). Para
 \subsubsection{Layout Hierárquico}
 \label{sec-edugraph-grafos-layouts-hierarquico}
 
-O layout hierárquico organiza o grafo em camadas, como um organograma, o que combina com a estrutura da BNCC: o ano no alto, depois as áreas, os componentes e assim por diante, até as habilidades. O EduGraph monta esse desenho com base no esquema de Sugiyama, Tagawa e Toda \apud{sugiyama1981methods}{healy2013hierarquico}, em cinco etapas (Figura~\ref{fig-vis-etapas-hierarquico}):
+O layout hierárquico organiza o grafo em camadas, como um organograma, o que combina com a estrutura da BNCC: o ano no alto, depois as áreas, os componentes e assim por diante, até as habilidades. O EduGraph monta esse desenho com base no esquema de \apudonline{sugiyama1981methods}{healy2013hierarquico}, em cinco etapas (Figura~\ref{fig-vis-etapas-hierarquico}):
 
 \begin{enumerate}
     \item \textbf{Quebra de ciclos.} Para que todas as arestas apontem para baixo, o grafo não pode ter ciclos; uma busca em profundidade inverte, só para o cálculo, as arestas que os fecham \cite{healy2013hierarquico}.
@@ -525,7 +523,7 @@ Para o desenho crescer, o professor expande um nó, com um duplo clique ou pelo 
 \begin{figure}[H]
     \centering
     \captura{figuras/fig-grafos-expandir.jpg}
-    \caption{Um nó antes de ser expandido, à esquerda, e depois, à direita, com a pílula de desfazer a expansão no alto do palco}
+    \caption[Um nó antes e depois da expansão]{Um nó antes de ser expandido, à esquerda, e depois, à direita, com a pílula de desfazer a expansão no alto do palco}
     \label{fig-grafos-expandir}
 \end{figure}
 
@@ -608,7 +606,7 @@ A conversa é desenhada como um caminho em um grafo (Figura~\ref{fig-forum-conve
 \subsection{Ontologias}
 \label{sec-edugraph-ontologias}
 
-Na página de ontologias, o professor poderá baixar as ontologias criadas no projeto para descrever a BNCC e o pensamento computacional e reutilizá-las nos seus próprios projetos (Figura~\ref{fig-ontologias}). Elas aparecem em cartões, que podem ser filtrados por componente curricular, cada um com uma aba presa à borda de cima, como a etiqueta de uma pasta de arquivos, que indica o formato do arquivo: OWL (\textit{Web Ontology Language}), o padrão do World Wide Web Consortium (W3C) para ontologias, em verde, ou TTL, do formato Turtle, em terracota. O cartão traz ainda o título, uma descrição, uma ficha com o componente, os anos, o número de classes e a versão e o botão de baixar.
+Na página de ontologias, o professor poderá baixar as ontologias criadas no projeto para descrever a BNCC e o Pensamento Computacional e reutilizá-las nos seus próprios projetos (Figura~\ref{fig-ontologias}). Elas aparecem em cartões, que podem ser filtrados por componente curricular, cada um com uma aba presa à borda de cima, como a etiqueta de uma pasta de arquivos, que indica o formato do arquivo: OWL (\textit{Web Ontology Language}), o padrão do World Wide Web Consortium (W3C) para ontologias, em verde, ou TTL, do formato Turtle, em terracota. O cartão traz ainda o título, uma descrição, uma ficha com o componente, os anos, o número de classes e a versão e o botão de baixar.
 
 \begin{figure}[H]
     \centering
@@ -686,7 +684,7 @@ O fundo responde ainda ao \textit{mouse}: um vértice acompanha o ponteiro e se 
     \label{fig-contas-clique}
 \end{figure}
 
-Para quem prefere menos movimento, um botão de acessibilidade oferece a opção ``Desativar animações e física'', a mesma da página de grafos, que deixa o fundo parado; ele também fica parado quando o sistema operacional do usuário pede menos movimento na tela.
+Para quem prefere menos movimento, um botão de acessibilidade oferece a opção ``Desativar animações e física'', a mesma da página de grafos, que deixa o fundo parado; ele também fica parado quando a opção de reduzir movimento do sistema operacional está ligada.
 
 
 %%% Início de seção. %%%
@@ -702,7 +700,7 @@ Os recursos de acessibilidade do EduGraph foram pensados a partir dessas diretri
     \item \textbf{Zoom no grafo:} o professor pode aproximar e afastar apenas o grafo, pela roda do \textit{mouse} ou pelos botões ao lado do desenho, sem alterar o resto da página, o que ajuda a ver os nós e os seus rótulos de perto;
     \item \textbf{Formas em vez de cores:} os tipos de nó podem ser identificados também por formas --- losango, estrela, hexágono, quadrado, triângulo e círculo ---, já que as WCAG recomendam que a cor não seja o único meio de transmitir uma informação \cite{w3c2024wcag22};
     \item \textbf{Paletas para daltonismo:} além das cores padrão, o grafo pode ser exibido em paletas próprias para protanopia, deuteranopia e tritanopia;
-    \item \textbf{Desligar animações e física:} o movimento da simulação pode ser desligado, e o grafo aparece já assentado, o que alivia computadores com menos recursos e ajuda quem se incomoda com movimento na tela; a mesma opção deixa parado o fundo das telas de conta, que também para quando o sistema operacional pede menos movimento;
+    \item \textbf{Desligar animações e física:} o movimento da simulação pode ser desligado, e o grafo aparece já assentado, o que alivia computadores com menos recursos e ajuda quem se incomoda com movimento na tela; a mesma opção deixa parado o fundo das telas de conta, que também para quando a opção de reduzir movimento do sistema operacional está ligada;
     \item \textbf{Tema claro e escuro:} o site pode ser usado com fundo claro ou escuro (Seção~\ref{sec-edugraph-identidade});
     \item \textbf{Teclado e foco:} os campos da busca funcionam pelas setas, pelo Enter e pelo Esc, e os \textit{chips}, os cartões do fórum e os botões das páginas de conteúdo ganham um contorno verde quando recebem o foco pelo teclado (Figura~\ref{fig-acess-foco});
     \item \textbf{Leitores de tela:} os botões que só têm ícone recebem um nome, como ``Alternar modo claro e escuro'', anunciado pelos leitores de tela; as opções que ligam e desligam informam se estão marcadas; e a linha de status da busca e os erros dos formulários são anunciados assim que aparecem.
@@ -744,7 +742,7 @@ As escolhas do usuário ficam guardadas no navegador e valem nas visitas seguint
         \hline
         Desativar animações e física & Página de grafos e telas de conta & 2.2.2 \textit{Pause, Stop, Hide}; 2.3.3 \textit{Animation from Interactions} \\
         \hline
-        Menos movimento pedido pelo sistema & Fundo das telas de conta, cartões do fórum e campos das arquiteturas pedagógicas & 2.3.3 \textit{Animation from Interactions} \\
+        Opção de reduzir movimento do sistema operacional & Fundo das telas de conta, cartões do fórum e campos das arquiteturas pedagógicas & 2.3.3 \textit{Animation from Interactions} \\
         \hline
         Teclado & Campos da busca, balões e seleção do grafo & 2.1.1 \textit{Keyboard} \\
         \hline
@@ -757,7 +755,7 @@ As escolhas do usuário ficam guardadas no navegador e valem nas visitas seguint
     \end{tabular}}
 \end{table}
 
-As paletas para daltonismo existem porque parte das pessoas não distingue bem certas cores. No tipo mais comum, o daltonismo vermelho-verde, que atinge cerca de 8\% dos homens de origem caucasiana, cores vermelhas e verdes de brilho parecido se confundem; na tritanopia, bem mais rara, a dificuldade está nos tons de azul. Como o grafo usa uma cor para cada tipo de nó, duas cores que se confundem fazem dois tipos parecerem um só. Por isso, cada paleta do EduGraph foi montada com cores do Design Universal de Cores (\textit{Color Universal Design}, CUD), um conjunto de cores pensado para ser distinguível por pessoas com todos os tipos de visão de cores \cite{okabe2008cud}, escolhendo, para cada tipo de daltonismo, as cores que continuam mais diferentes entre si na visão dessas pessoas. A Figura~\ref{fig-acess-paletas} mostra o mesmo grafo em cada uma das opções, que ficam no botão de cores da coluna de controles e no perfil (Figura~\ref{fig-grafos-perfil}); ao escolher uma paleta, o \textit{canvas} redesenha o grafo com as novas cores na hora.
+As paletas para daltonismo existem porque parte das pessoas não distingue bem certas cores. No tipo mais comum, o daltonismo vermelho-verde, que atinge cerca de 8\% dos homens de origem caucasiana, cores vermelhas e verdes de brilho parecido se confundem; na tritanopia, bem mais rara, a dificuldade está nos tons de azul \cite{okabe2008cud}. Como o grafo usa uma cor para cada tipo de nó, duas cores que se confundem fazem dois tipos parecerem um só. Por isso, cada paleta do EduGraph foi montada com cores do Design Universal de Cores (\textit{Color Universal Design}, CUD), um conjunto de cores pensado para ser distinguível por pessoas com todos os tipos de visão de cores \cite{okabe2008cud}, escolhendo, para cada tipo de daltonismo, as cores que continuam mais diferentes entre si na visão dessas pessoas. A Figura~\ref{fig-acess-paletas} mostra o mesmo grafo em cada uma das opções, que ficam no botão de cores da coluna de controles e no perfil (Figura~\ref{fig-grafos-perfil}); ao escolher uma paleta, o \textit{canvas} redesenha o grafo com as novas cores na hora.
 
 \begin{figure}[H]
     \centering
@@ -789,7 +787,7 @@ Como todo software, a versão atual do EduGraph tem limitações, que apontam os
     \item \textbf{Teclado:} os itens do menu, o botão de tema e o ``Entrar'' do cabeçalho não são alcançados pela tecla Tab, e os nós do desenho só podem ser escolhidos com o \textit{mouse}.
     \item \textbf{Leitores de tela:} o grafo, desenhado no \textit{canvas}, é uma imagem sem descrição para os leitores de tela; o texto de cada nó só aparece no painel, depois que o nó é selecionado.
     \item \textbf{Contraste:} algumas cores ficam abaixo do contraste mínimo de 4,5 para 1 que as WCAG pedem para o texto \cite{w3c2024wcag22}: o cinza das dicas dos campos, no tema claro, e, no escuro, o âmbar dos rótulos pequenos e o branco dos botões verdes.
-    \item \textbf{Animações da página inicial:} o giro do globo, o desfile dos depoimentos e a contagem dos números não obedecem à opção de desativar animações nem ao pedido de menos movimento do sistema operacional.
+    \item \textbf{Animações da página inicial:} o giro do globo, o desfile dos depoimentos e a contagem dos números não obedecem à opção de desativar animações nem à opção de reduzir movimento do sistema operacional.
     \item \textbf{Desempenho:} cada quadro do motor ainda pode ficar mais barato: o fundo pontilhado do palco é desenhado ponto a ponto, e arrastar o painel faz a página inteira ser recalculada a cada movimento.
     \item \textbf{Tamanho do desenho:} cada resposta é desenhada com até 300 nós, e cada expansão traz até 100 vizinhos por vez.
 \end{itemize}

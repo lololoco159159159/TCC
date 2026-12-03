@@ -194,8 +194,7 @@
 
 %%% Dados do trabalho. %%%
 
-% TODO(autor): título proposto, que nomeia a aplicação; confirmar com as orientadoras.
-\titulo{EduGraph: Aplicação Web Acessível de Apoio ao Professor no Trabalho com a BNCC}
+\titulo{Aplicação Web Acessível de Apoio ao Professor da Educação Básica no Trabalho com a BNCC}
 \autor{Lorenzo Rizzi Fiorot}
 \local{Vitória, ES}
 \data{2026}
@@ -357,25 +356,15 @@
 \end{folhadeaprovacao}
 
 
-% Dedicatória (opcional).
-% TODO(autor): escrever a dedicatória ou retirar este elemento.
-\begin{dedicatoria}
-   \vspace*{\fill}
-   \centering
-   \noindent
-   \textit{Texto.} \vspace*{\fill}
-\end{dedicatoria}
-
-
 % Agradecimentos (opcional).
-% TODO(autor): escrever os agradecimentos ou retirar este elemento.
+% TODO(autor): texto dos agradecimentos, a ser enviado pelo autor.
 \begin{agradecimentos}
 Texto.
 \end{agradecimentos}
 
 
 % Epígrafe (opcional).
-% TODO(autor): escrever a epígrafe ou retirar este elemento.
+% TODO(autor): texto da epígrafe, a ser enviado pelo autor.
 \begin{epigrafe}
     \vspace*{\fill}
 	\begin{flushright}
@@ -387,7 +376,7 @@ Texto.
 % Resumo em português.
 \setlength{\absparsep}{18pt}
 \begin{resumo}
-Com a incorporação da Computação à Base Nacional Comum Curricular (BNCC), o Pensamento Computacional passou a integrar o currículo da educação básica, de forma transversal às demais áreas ou como componente específico, e o professor precisa conhecer a estrutura da BNCC para relacionar o próprio componente curricular à Computação. Este trabalho apresenta o EduGraph, uma aplicação web voltada aos professores da educação básica, que reúne, em um só lugar, recursos para estudar a BNCC, planejar as aulas e trocar experiências. O estudo de softwares existentes relacionados à BNCC, que organizam o conteúdo em listas e menus, sem que o professor possa explorar visualmente as relações entre os elementos do currículo, orientou o desenvolvimento. A interface foi definida por prototipação, implementada em React e integrada, por meio de uma API, ao repositório de conhecimento da BNCC. No EduGraph, o professor explora a estrutura da BNCC em um grafo interativo, montado por uma busca guiada e desenhado por um motor próprio sobre o \textit{canvas} do navegador, com layout por forças e layout hierárquico, e poderá conversar com outros professores em um fórum, baixar as ontologias do projeto e planejar as aulas em arquiteturas pedagógicas. Com base nas diretrizes de acessibilidade para a web, o site oferece tema escuro, ajuste do tamanho das letras, paletas de cores para os tipos de daltonismo, formas no lugar das cores e a opção de desligar as animações.
+Com a incorporação da Computação à Base Nacional Comum Curricular (BNCC), o Pensamento Computacional passou a integrar o currículo da educação básica, de forma transversal às demais áreas ou como componente específico, e o professor precisa conhecer a estrutura da BNCC para relacionar o próprio componente curricular à Computação. Este trabalho apresenta o EduGraph, uma aplicação web voltada aos professores da educação básica, que reúne, em um só lugar, recursos para estudar a BNCC, planejar as aulas e trocar experiências. Um mapeamento sistemático da literatura mostrou que os softwares voltados à BNCC organizam o conteúdo em listas, tabelas e menus, sem que o professor possa explorar visualmente as relações entre os elementos do currículo, e orientou o desenvolvimento. A interface foi definida por prototipação, implementada em React e integrada, por meio de uma interface de programação de aplicações (API), ao repositório de conhecimento da BNCC. No EduGraph, o professor explora a estrutura da BNCC em um grafo interativo, montado por uma busca guiada e desenhado por um motor próprio sobre o \textit{canvas} do navegador, com layout por forças e layout hierárquico, e poderá conversar com outros professores em um fórum, baixar as ontologias do projeto e planejar as aulas em arquiteturas pedagógicas. Com base nas diretrizes de acessibilidade para a web, o site oferece tema escuro, ajuste do tamanho das letras, paletas de cores para os tipos de daltonismo, formas no lugar das cores e a opção de desligar as animações.
 
 \textbf{Palavras-chave}: BNCC. Aplicação web. Visualização de grafos. Acessibilidade.
 \end{resumo}
@@ -405,10 +394,8 @@ Com a incorporação da Computação à Base Nacional Comum Curricular (BNCC), o
 % Lista de abreviaturas e siglas: só as que aparecem no texto, em ordem alfabética.
 \begin{siglas}
   \item[API] \textit{Application Programming Interface}
-  \item[AVA] Ambiente Virtual de Aprendizagem
   \item[BNCC] Base Nacional Comum Curricular
   \item[CEB] Câmara de Educação Básica
-  \item[CIEB] Centro de Inovação para a Educação Brasileira
   \item[CIF] Comissão Intergovernamental de Financiamento para a Educação Básica de Qualidade
   \item[CNE] Conselho Nacional de Educação
   \item[CSS] \textit{Cascading Style Sheets}
@@ -416,20 +403,23 @@ Com a incorporação da Computação à Base Nacional Comum Curricular (BNCC), o
   \item[Fundeb] Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação
   \item[HTML] \textit{HyperText Markup Language}
   \item[HTTP] \textit{Hypertext Transfer Protocol}
-  \item[JPEG] \textit{Joint Photographic Experts Group}
   \item[JSON] \textit{JavaScript Object Notation}
   \item[LabOtim] Laboratório de Otimização e Modelagem Computacional
   \item[Libras] Língua Brasileira de Sinais
   \item[MEC] Ministério da Educação
+  \item[MSL] Mapeamento Sistemático da Literatura
   \item[OWL] \textit{Web Ontology Language}
   \item[PC] Pensamento Computacional
-  \item[PNG] \textit{Portable Network Graphics}
-  \item[SQL] \textit{Structured Query Language}
+  \item[PDF] \textit{Portable Document Format}
+  \item[PICOC] \textit{Population, Intervention, Comparison, Outcome, Context}
+  \item[RENOTE] Revista Novas Tecnologias na Educação
+  \item[SBC] Sociedade Brasileira de Computação
+  \item[SOL] SBC OpenLib
   \item[SVG] \textit{Scalable Vector Graphics}
   \item[UFES] Universidade Federal do Espírito Santo
   \item[VAAR] Valor anual por aluno decorrente da complementação-VAAR do Fundeb
-  \item[WCAG] \textit{Web Content Accessibility Guidelines}
   \item[W3C] \textit{World Wide Web Consortium}
+  \item[WCAG] \textit{Web Content Accessibility Guidelines}
 \end{siglas}
 
 % Insere o sumário.

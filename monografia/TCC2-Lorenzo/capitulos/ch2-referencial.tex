@@ -5,7 +5,93 @@
 \chapter{Referencial Teórico e Tecnologias Utilizadas}
 \label{sec-referencial}
 
-Este capítulo reúne os fundamentos teóricos do trabalho e as tecnologias empregadas em seu desenvolvimento. A Seção~\ref{sec-referencial-bncc} apresenta a estrutura da BNCC e da BNCC Computação, e a Seção~\ref{sec-referencial-pc}, o Pensamento Computacional. A Seção~\ref{sec-referencial-delimitacao} delimita o conceito de repositório de conhecimento adotado. A Seção~\ref{sec-referencial-softwares} apresenta softwares já existentes relacionados ao tema, comparados na Seção~\ref{sec-referencial-comparacao}. Por fim, a Seção~\ref{sec-referencial-tecnologias} descreve as tecnologias utilizadas, com foco nas da aplicação web.
+
+Este capítulo reúne os fundamentos teóricos do trabalho e as tecnologias empregadas em seu desenvolvimento. A Seção~\ref{sec-referencial-mapeamento} apresenta o mapeamento sistemático da literatura que levantou os softwares relacionados ao tema. A Seção~\ref{sec-referencial-bncc} apresenta a estrutura da BNCC e da BNCC Computação, e a Seção~\ref{sec-referencial-pc}, o Pensamento Computacional. A Seção~\ref{sec-referencial-delimitacao} delimita o conceito de repositório de conhecimento adotado. A Seção~\ref{sec-referencial-softwares} apresenta os softwares selecionados pelo mapeamento, comparados na Seção~\ref{sec-referencial-comparacao}. Por fim, a Seção~\ref{sec-referencial-tecnologias} descreve as tecnologias utilizadas, com foco nas da aplicação web.
+
+
+%%% Início de seção. %%%
+\section{Mapeamento Sistemático da Literatura}
+\label{sec-referencial-mapeamento}
+
+O Mapeamento Sistemático da Literatura (MSL) é uma metodologia de pesquisa secundária que visa identificar, categorizar e sintetizar o conjunto de evidências disponíveis sobre um determinado tema, distinguindo-se da revisão sistemática convencional por priorizar uma visão panorâmica da área em vez de responder a uma questão clínica ou empírica específica \cite{petersen2008systematic}. Enquanto a revisão sistemática tende a focar em perguntas de pesquisa bem delimitadas e a realizar sínteses quantitativas dos resultados, o mapeamento sistemático permite classificar e estruturar o estado da arte de forma mais abrangente, evidenciando lacunas, tendências e distribuição de estudos ao longo do tempo \cite{kitchenham2007guidelines, petersen2008systematic}. Neste trabalho, o mapeamento levantou os softwares que apoiam o professor no trabalho com o currículo, em especial com a BNCC, e as tecnologias usadas no desenvolvimento deles. Os softwares selecionados são apresentados na Seção~\ref{sec-referencial-softwares} e comparados ao EduGraph na Seção~\ref{sec-referencial-comparacao}.
+
+
+\subsection{Protocolo e Objetivo do Mapeamento}
+\label{sec-referencial-mapeamento-protocolo}
+
+O objetivo do mapeamento foi identificar e caracterizar softwares --- sites, plataformas web, sistemas web e aplicativos --- que apoiam o professor no trabalho com o currículo, em especial com a BNCC, e as tecnologias usadas no desenvolvimento deles. Antes da busca final, foi definido um protocolo com as questões de pesquisa, as fontes, o período, as línguas e os critérios de inclusão e de exclusão dos estudos. As questões de pesquisa, derivadas do objetivo, estão na Tabela~\ref{tab:mapeamento-qp}.
+
+\begin{table}[H]
+    \centering
+    \caption{Questões de pesquisa do mapeamento}
+    \label{tab:mapeamento-qp}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{15cm}|}
+        \hline
+        \multicolumn{1}{|c|}{\textbf{Questões de Pesquisa}} \\
+        \hline
+        \textbf{QP1:} Que softwares apoiam o professor na consulta, na organização ou na visualização do currículo, ou no planejamento de aulas a partir dele? \\
+        \textbf{QP2:} Que funcionalidades esses softwares oferecem ao professor? \\
+        \textbf{QP3:} Como a BNCC ou o currículo é representado nesses softwares, em listas, filtros, menus ou grafos? \\
+        \textbf{QP4:} Que tecnologias são usadas no desenvolvimento desses softwares, em especial na interface? \\
+        \textbf{QP5:} Que recursos de acessibilidade esses softwares oferecem? \\
+        \hline
+    \end{tabular}
+\end{table}
+
+A partir dessas questões, foram definidos os critérios de seleção da Tabela~\ref{tab:mapeamento-criterios}. Foram considerados os trabalhos publicados de 2018, ano da versão final da BNCC, a 2026, em português ou em inglês.
+
+\begin{table}[H]
+    \centering
+    \caption{Critérios de seleção do mapeamento}
+    \label{tab:mapeamento-criterios}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{15cm}|}
+        \hline
+        \multicolumn{1}{|c|}{\textbf{Critérios de Inclusão}} \\
+        \hline
+        \textbf{CI1:} O estudo apresenta um software (site, plataforma web, sistema web ou aplicativo) desenvolvido ou analisado pelos autores. \\
+        \textbf{CI2:} O software apoia o professor na consulta, na organização ou na visualização de currículos ou de conteúdos educacionais, ou no planejamento de aulas a partir deles. \\
+        \textbf{CI3:} O estudo descreve as funcionalidades ou as tecnologias do software. \\
+        \hline
+        \multicolumn{1}{|c|}{\textbf{Critérios de Exclusão}} \\
+        \hline
+        \textbf{CE1:} Estudo duplicado ou sem texto completo disponível. \\
+        \textbf{CE2:} Publicação incompleta ou curta: resumo, pôster, tutorial, palestra ou artigo com menos de cinco páginas. \\
+        \textbf{CE3:} Publicação anterior a 2018. \\
+        \textbf{CE4:} Texto em língua que não é o português nem o inglês. \\
+        \textbf{CE5:} Software voltado apenas ao estudante, sem papel para o professor. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+\subsection{String de Busca}
+\label{sec-referencial-mapeamento-string}
+
+A string de busca foi construída com base no PICOC (\textit{Population, Intervention, Comparison, Outcome, Context}) \cite{kitchenham2007guidelines}. A população é a dos professores; a intervenção, os softwares --- sites, plataformas web, sistemas web e aplicativos; não há comparação; o resultado esperado é o apoio à consulta, à organização e à visualização do currículo e ao planejamento de aulas; e o contexto é a educação no Brasil. Desses elementos derivaram dois grupos de termos, em português e em inglês, ligados pelo operador OR dentro de cada grupo e pelo operador AND entre os grupos:
+
+{\small
+\begin{verbatim}
+("BNCC" OR "Base Nacional Comum Curricular" OR currículo
+ OR currículos OR curricular OR curriculum OR "plano de aula"
+ OR "planos de aula" OR "planejamento de aulas" OR "lesson plan"
+ OR "lesson plans" OR "conteúdo educacional"
+ OR "conteúdos educacionais" OR "educational content")
+                              AND
+(plataforma OR plataformas OR sistema OR sistemas OR ferramenta
+ OR ferramentas OR aplicativo OR aplicativos OR site OR sites
+ OR repositório OR repositórios OR "materiais de apoio" OR software
+ OR platform OR platforms OR system OR systems OR tool OR tools
+ OR application OR applications OR app OR apps)
+\end{verbatim}
+}
+
+Como recomendam \citeonline[p.~14]{kitchenham2007guidelines}, a string foi testada em buscas piloto contra uma lista de estudos já conhecidos, os estudos de controle: os trabalhos de \citeonline{monteiro2024}, \citeonline{silva2025autoria}, \citeonline{laranjeira2025gerador} e \citeonline{almeida2024trilhedu}. Uma primeira versão, que exigia termos ligados à web, recuperou apenas os dois últimos, porque os outros descrevem os seus softwares sem esses termos no título, no resumo e nas palavras-chave. A versão final, com termos mais gerais para o software e as formas no singular e no plural, recuperou os quatro.
+
+As fontes foram a SBC OpenLib (SOL), biblioteca digital da Sociedade Brasileira de Computação (SBC), e a Revista Novas Tecnologias na Educação (RENOTE). Na SOL, a busca considera o título, o resumo e as palavras-chave dos trabalhos; na RENOTE, também o texto completo. Como a busca geral da SOL exige identificação, a string foi executada na busca pública de cada um dos anais de eventos do portal, um a um, e na busca da RENOTE. Complementarmente, os termos da string foram usados em um buscador da web, para alcançar trabalhos fora das duas bases, como os trabalhos de conclusão de curso publicados em repositórios institucionais.
+
+@@RESULTADOS_DO_MAPEAMENTO@@
 
 
 %%% Início de seção. %%%
@@ -81,24 +167,23 @@ Assim, para desenvolver o PC de forma transversal, o professor precisa reconhece
 
 A literatura emprega diferentes designações para soluções baseadas na web, e as distinções entre elas ajudam a caracterizar o artefato deste trabalho. Por \textit{repositório} entende-se, na Ciência da Informação e na Arquivística, uma solução de armazenamento, gerenciamento e preservação de longo prazo de materiais digitais, formada por hardware, software, metadados e procedimentos normativos \cite{conarq2015}. Na Engenharia de Software, o termo designa ainda o local em que um sistema de controle de versão guarda o histórico do código-fonte, como nos repositórios Git \cite{chacon2014}. Nas duas acepções, a ênfase está na guarda e na organização de um acervo, e não na sua mera apresentação.
 
-Desse conceito distinguem-se outras designações. Um \textit{site} (ou \textit{website}) é um conjunto de páginas web interligadas, hospedadas em um mesmo endereço e acessadas a partir de uma página inicial \cite{w3c1999}, com foco na disponibilização de conteúdo. Um \textit{portal} é um ponto único de acesso que agrega informações, recursos e serviços de fontes diversas \cite{gouveia2007}; o que o define é a agregação, e não a estruturação de um acervo. Uma \textit{plataforma}, em sentido amplo, é uma infraestrutura digital que possibilita a interação entre dois ou mais grupos de usuários \cite{srnicek2017}, conceito de natureza sociotécnica cuja aplicação exige rigor de definição \cite{dereuver2018}. Já o termo \textit{ambiente} consolidou-se, na educação, na expressão \textit{ambiente virtual de aprendizagem} (AVA), que designa espaços digitais de mediação do ensino e da aprendizagem \cite{almeida2003}.
+Desse conceito distinguem-se outras designações. Um \textit{site} (ou \textit{website}) é um conjunto de páginas web interligadas, hospedadas em um mesmo endereço e acessadas a partir de uma página inicial \cite{w3c1999}, com foco na disponibilização de conteúdo. Um \textit{portal} é um ponto único de acesso que agrega informações, recursos e serviços de fontes diversas \cite{gouveia2007}; o que o define é a agregação, e não a estruturação de um acervo. Uma \textit{plataforma}, em sentido amplo, é uma infraestrutura digital que possibilita a interação entre dois ou mais grupos de usuários \cite{srnicek2017}, conceito de natureza sociotécnica cuja aplicação exige rigor de definição \cite{dereuver2018}. Já o termo \textit{ambiente} aparece, na educação, em expressões como \textit{ambientes digitais de aprendizagem}, que designam espaços digitais de mediação do ensino e da aprendizagem \cite{almeida2003}.
 
 Por fim, um \textit{sistema web} é um software hospedado em servidor e acessado pelo navegador, geralmente restrito a usuários cadastrados \cite{sommerville2011}, e uma \textit{aplicação web} (\textit{webapp}) integra interface de usuário (\textit{front-end}) e lógica de servidor (\textit{back-end}), abrangendo desde sites completos até aplicações especializadas \cite{pressman2011}.
 
-Diante dessas distinções, este trabalho adota o termo \textit{repositório de conhecimento} para o sistema como um todo --- a aplicação web, a API que a atende e o grafo da BNCC armazenado no banco de dados ---, pois nenhuma das demais designações captura a natureza de acervo organizado e semanticamente explícito da solução. O termo \textit{aplicação web} é usado aqui em sentido mais restrito: designa apenas a interface executada no navegador, o \textit{front-end}, que constitui a contribuição deste trabalho.
-
+Diante dessas distinções, este trabalho adota o termo \textit{repositório de conhecimento} para o sistema como um todo --- a aplicação web, a API que a atende e o grafo da BNCC armazenado no banco de dados ---, pois nenhuma das demais designações captura a natureza de acervo organizado e semanticamente explícito da solução. O termo \textit{aplicação web} é usado aqui em sentido mais restrito: designa apenas a interface executada no navegador, o \textit{front-end}, que constitui a contribuição deste trabalho. Por simplicidade, e por ser assim que o professor a vê no navegador, o texto também se refere a ela como o \textit{site} do EduGraph.
 
 %%% Início de seção. %%%
 \section{Softwares Existentes na Literatura}
 \label{sec-referencial-softwares}
 
-Foram estudados seis softwares relacionados à consulta da BNCC, ao ensino de Computação alinhado a ela e à representação de currículos na forma de grafos, entre portais e aplicações web e um aplicativo para dispositivos móveis. A busca considerou a biblioteca digital da Sociedade Brasileira de Computação, repositórios institucionais de trabalhos acadêmicos e as ferramentas disponíveis na web. A fim de facilitar a análise, os softwares foram divididos em três grupos: Consulta à BNCC, Ensino de Computação Alinhado à BNCC e Currículos Representados como Grafos. As informações e observações feitas sobre os softwares analisados encontram-se a seguir; as figuras das ferramentas sem acesso público foram reproduzidas das publicações que as descrevem.
+@@ABERTURA_SOFTWARES@@
 
 
 \subsection{Consulta à BNCC}
 \label{sec-referencial-softwares-consulta}
 
-O Ministério da Educação mantém um portal dedicado à BNCC (\url{https://basenacionalcomum.mec.gov.br}), que oferece, essencialmente, a versão integral do documento em formato PDF \cite{brasil2018bncc}. A consulta às habilidades se faz, assim, pela leitura do próprio documento, sem recursos de consulta no portal, como filtros ou busca pelo código da habilidade. Como outros portais do governo federal, o site oferece a tradução para a Língua Brasileira de Sinais (Libras) pelo VLibras. A Figura~\ref{fig-sw-bncc} mostra a página inicial do portal.
+O Ministério da Educação mantém um portal dedicado à BNCC (\url{https://basenacionalcomum.mec.gov.br}), que oferece, essencialmente, a versão integral do documento em formato PDF (\textit{Portable Document Format}) \cite{brasil2018bncc}. A consulta às habilidades se faz, assim, pela leitura do próprio documento, sem recursos de consulta no portal, como filtros ou busca pelo código da habilidade. Como outros portais do governo federal, o site oferece a tradução para a Língua Brasileira de Sinais (Libras) pelo VLibras. A Figura~\ref{fig-sw-bncc} mostra a página inicial do portal.
 
 \begin{figure}[H]
     \centering
@@ -107,38 +192,9 @@ O Ministério da Educação mantém um portal dedicado à BNCC (\url{https://bas
     \label{fig-sw-bncc}
 \end{figure}
 
-Os planos de aula da Nova Escola reúnem, segundo o próprio portal, mais de seis mil planos gratuitos e alinhados à BNCC \cite{novaescola2026planos}. Os planos podem ser filtrados por ano, da creche ao 9º ano, e por disciplina, e cada habilidade da BNCC tem uma página própria, que apresenta o seu texto e os planos que a desenvolvem, como ilustra a Figura~\ref{fig-sw-novaescola}. Os cartões dos planos indicam o ano, o componente e os códigos das habilidades trabalhadas, e cada código leva à página da respectiva habilidade. A relação entre as habilidades, contudo, limita-se a essas listas de códigos, sem representação visual da estrutura do currículo.
-
-Em acessibilidade, o portal da Nova Escola oferece atalhos para saltar ao cabeçalho, ao menu, ao conteúdo principal e ao rodapé, além de um menu de acessibilidade, fornecido pela plataforma Audima, mostrado na Figura~\ref{fig-sw-novaescola-acess}. O menu reúne a leitura do texto em voz alta, a descrição de imagens e a tradução para Libras, pelo VLibras; o aumento e a redução da fonte, o ajuste do espaçamento das letras e das linhas e uma fonte para dislexia; a alteração das cores de fundo e do texto e os modos monocromático, de baixa e de alta saturação e de cores invertidas; e o destaque do foco e dos \textit{links}, a ampliação do cursor, a pausa das animações e a barra, a máscara e o modo de leitura.
-
-\begin{figure}[H]
-    \centering
-    \captura{figuras/fig-sw-novaescola.jpg}
-    \caption{Página da habilidade EF01CI05 nos planos de aula da Nova Escola}
-    \label{fig-sw-novaescola}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \captura[0.36\textwidth]{figuras/fig-sw-novaescola-acess-1.jpg}\hspace{0.8cm}%
-    \captura[0.36\textwidth]{figuras/fig-sw-novaescola-acess-2.jpg}
-    \caption[Menu de acessibilidade da Nova Escola]{Menu de acessibilidade da Nova Escola: o começo da lista de recursos, à esquerda, e o fim, à direita}
-    \label{fig-sw-novaescola-acess}
-\end{figure}
-
 
 \subsection{Ensino de Computação Alinhado à BNCC}
 \label{sec-referencial-softwares-computacao}
-
-O Currículo de Referência em Tecnologia e Computação, do Centro de Inovação para a Educação Brasileira (CIEB), organiza habilidades de Computação, da Educação Infantil ao Ensino Médio, em três eixos --- Cultura Digital, Tecnologia Digital e Pensamento Computacional --- e em conceitos como letramento digital, abstração e algoritmos, com códigos próprios que indicam o eixo, a etapa ou o ano e o conceito de cada habilidade \cite{cieb2026curriculo}. O portal do currículo permite selecionar a etapa, o ano, o eixo e o conceito, buscar por texto e fazer buscas avançadas pelas habilidades da BNCC, pelos materiais de referência e por palavras-chave. Para cada habilidade, apresentam-se a prática sugerida para desenvolvê-la, o que observar na avaliação, os níveis de adoção de tecnologia esperados da escola e do docente, palavras-chave, materiais de referência e as habilidades e competências gerais da BNCC a que ela se relaciona, como mostra a Figura~\ref{fig-sw-cieb}. O acesso ao currículo é livre, sem cadastro.
-
-\begin{figure}[H]
-    \centering
-    \captura[0.49\textwidth]{figuras/fig-sw-cieb-1.jpg}\hfill
-    \captura[0.49\textwidth]{figuras/fig-sw-cieb-2.jpg}
-    \caption[Currículo de Referência em Tecnologia e Computação]{Currículo de Referência em Tecnologia e Computação: a seleção da etapa, do eixo e do conceito, à esquerda, e uma habilidade com as habilidades e competências da BNCC relacionadas, à direita}
-    \label{fig-sw-cieb}
-\end{figure}
 
 \citeonline{monteiro2024} relatam a HackEduComp, maratona em que professores e licenciandos, reunidos em equipes, planejam aulas interdisciplinares com o Pensamento Computacional. Cada plano produzido registra, entre outros elementos, a habilidade de Computação, conforme a BNCC Computação, e a habilidade do componente curricular, conforme a BNCC \cite[p.~171]{monteiro2024}. Os planos foram publicados em um repositório web, cuja interface permite filtrá-los por nível de ensino --- Fundamental I, Fundamental II e Ensino Médio --- e apresenta, na listagem, o eixo da Computação, o título, o resumo e as disciplinas relacionadas de cada plano, além de um botão para baixá-lo \cite[p.~173]{monteiro2024}, como mostra a Figura~\ref{fig-sw-hackeducomp}. O endereço do repositório indicado no artigo, no entanto, não estava acessível na data desta consulta.
 
@@ -161,17 +217,39 @@ O BNCC+ é um aplicativo para dispositivos Android, desenvolvido com o \textit{f
     \label{fig-sw-bnccmais}
 \end{figure}
 
+O gerador de planos de aula de \citeonline{laranjeira2025gerador} é um sistema web que auxilia professores da rede pública a elaborar planos de aula sobre Pensamento Computacional e tecnologia, alinhados à BNCC Computação, com o apoio de um modelo de linguagem. O professor escolhe o ano escolar, que carrega as habilidades da BNCC correspondentes, um dos três eixos --- Pensamento Computacional, Cultura Digital ou Mundo Digital ---, a duração e o número de aulas e as disciplinas para a interdisciplinaridade, e um clique gera o plano, como mostra a Figura~\ref{fig-sw-gerador}. A interface foi desenvolvida em React com TypeScript, com o Tailwind CSS na estilização e de forma responsiva, e a geração do conteúdo usa a API do Gemini \cite[p.~519]{laranjeira2025gerador}. Na avaliação, oito educadores deram ao site notas de 9 e 10 para a facilidade de uso \cite[p.~523]{laranjeira2025gerador}.
 
-\subsection{Currículos Representados como Grafos}
+\begin{figure}[H]
+    \centering
+    \captura[0.62\textwidth]{figuras/fig-sw-gerador.png}
+    \caption{Tela do gerador de planos de aula, com a interdisciplinaridade, o ano, o eixo, a duração e o número de aulas}
+    \label{fig-sw-gerador}
+\end{figure}
+
+O REFCOM, de \citeonline{silva2023refcom}, é uma plataforma web que funciona como um referatório: indica ao professor recursos para o ensino de Computação na educação básica, sem armazená-los. Os materiais, organizados em uma planilha do Google e apresentados em tabelas do Google Data Studio, trazem o nome, o link de acesso, o tipo --- plugado ou desplugado ---, o subtipo, como roteiro, atividade ou jogo, o conteúdo e os autores de cada recurso.
+
+A plataforma E3C, de \citeonline{pimenta2024praticas}, divulga os resultados de um mapeamento sobre o ensino de Computação no Ensino Fundamental: 13 práticas de ensino-aprendizagem e 82 ferramentas e recursos, que o professor percorre em uma lista paginada e refina com filtros, como a etapa de ensino, a prática e a ferramenta \cite[p.~2215]{pimenta2024praticas}. Na avaliação com 50 professores da educação básica, pouco mais de 90\% a consideraram útil e cerca de 80\%, fácil de usar \cite[p.~2207]{pimenta2024praticas}.
+
+
+\subsection{Currículos e Conteúdos Representados como Grafos}
 \label{sec-referencial-softwares-grafos}
 
-A ferramenta de autoria de currículo de \citeonline{silva2025autoria} permite ao professor modelar o currículo de uma disciplina como um grafo de conhecimento. Desenvolvida para a web, com HTML, CSS e JavaScript e com a biblioteca Cytoscape.js, ela representa os conceitos por quadrados e as relações de pré-requisito por setas: os conceitos são adicionados pelo menu lateral, e cada relação é criada ao selecionar o conceito de origem e o de destino, com operações de arrastar e soltar. A ferramenta oferece a organização automática do grafo, a busca por um conceito, que reposiciona a visualização para centralizá-lo, e a exportação do currículo como imagem, nos formatos PNG e JPEG, ou como dados, nos formatos JSON e SQL. A cor de cada conceito varia do amarelo ao vermelho-escuro conforme o número de pré-requisitos que recebe, como se observa na Figura~\ref{fig-sw-autoria}. A ferramenta é independente de domínio, sem vínculo com a BNCC, e foi avaliada de forma preliminar por um professor, que a classificou como muito fácil de usar.
+A ferramenta de autoria de currículo de \citeonline{silva2025autoria} permite ao professor modelar o currículo de uma disciplina como um grafo de conhecimento. Desenvolvida para a web, com HTML, CSS e JavaScript e com a biblioteca Cytoscape.js, ela representa os conceitos por quadrados e as relações de pré-requisito por setas: os conceitos são adicionados pelo menu lateral, e cada relação é criada ao selecionar o conceito de origem e o de destino, com operações de arrastar e soltar. A ferramenta oferece a organização automática do grafo, a busca por um conceito, que reposiciona a visualização para centralizá-lo, e a exportação do currículo como imagem ou como arquivo de dados. A cor de cada conceito varia do amarelo ao vermelho-escuro conforme o número de pré-requisitos que recebe, como se observa na Figura~\ref{fig-sw-autoria}. A ferramenta é independente de domínio, sem vínculo com a BNCC, e foi avaliada de forma preliminar por um professor, que a classificou como muito fácil de usar.
 
 \begin{figure}[H]
     \centering
     \captura[0.85\textwidth]{figuras/fig-sw-autoria.jpg}
     \caption[Currículo modelado na ferramenta de autoria baseada em grafos de conhecimento]{Currículo modelado na ferramenta de autoria baseada em grafos de conhecimento \protect\cite{silva2025autoria}}
     \label{fig-sw-autoria}
+\end{figure}
+
+O TrilhEdu, de \citeonline{almeida2024trilhedu}, é um sistema web gamificado que organiza os conteúdos de um curso de graduação em trilhas de aprendizagem, desenhadas como grafos: cada conteúdo é um vértice, as arestas são os pré-requisitos entre os conteúdos e a cor de cada vértice mostra se o conteúdo foi concluído, em amarelo, se está disponível, em verde, ou se ainda não está, em cinza \cite[p.~2810]{almeida2024trilhedu}. O estudante acompanha o próprio progresso e os caminhos possíveis até um conteúdo, destacados no grafo, e o administrador da trilha simula o percurso de um estudante, como na Figura~\ref{fig-sw-trilhedu}. O \textit{front-end} foi desenvolvido com o React.js e a biblioteca Cytoscape.js, e o \textit{back-end}, com Node.js e MySQL \cite[p.~2809]{almeida2024trilhedu}.
+
+\begin{figure}[H]
+    \centering
+    \captura{figuras/fig-sw-trilhedu.png}
+    \caption[Trilha de aprendizagem desenhada como grafo no TrilhEdu]{Trilha de aprendizagem desenhada como grafo no TrilhEdu, com o caminho até um conteúdo destacado em vermelho \protect\cite{almeida2024trilhedu}}
+    \label{fig-sw-trilhedu}
 \end{figure}
 
 
@@ -199,24 +277,28 @@ A Tabela~\ref{tab:comparacao-ferramentas} reúne essas características. O porta
         \hline
         \textbf{Software} & \textbf{Conteúdo} & \textbf{Vínculo com a BNCC} & \textbf{Plataforma e acesso} \\
         \hline
-        Planos de aula da Nova Escola & Planos de aula & Códigos das habilidades em cada plano; uma página por habilidade & Web, gratuito \\
-        \hline
-        Currículo de Referência do CIEB & Habilidades de Computação, com práticas, avaliação e materiais & Habilidades e competências gerais da BNCC relacionadas a cada habilidade & Web, sem cadastro \\
-        \hline
         Repositório da HackEduComp & Planos de aula interdisciplinares & Habilidades da BNCC e da BNCC Computação em cada plano & Web, endereço fora do ar na data da consulta \\
         \hline
         BNCC+ & Materiais de apoio ao ensino de Computação & Eixos e habilidades da BNCC Computação & Android, por arquivo de instalação \\
         \hline
+        Gerador de planos de aula & Planos de aula gerados por um modelo de linguagem & Habilidades e eixos da BNCC Computação escolhidos pelo professor & Web, sem cadastro \\
+        \hline
+        REFCOM & Indicações de recursos para o ensino de Computação & Nenhum & Web \\
+        \hline
+        E3C & Práticas e ferramentas para o ensino de Computação no Ensino Fundamental & Nenhum; filtro pela etapa de ensino & Web \\
+        \hline
         Ferramenta de autoria de currículo & Currículo criado pelo professor, representado como grafo & Nenhum & Web, sem endereço público \\
         \hline
-        \textbf{EduGraph} & A estrutura da BNCC como grafo interativo, fórum de professores, ontologias para baixar e planejamento de aulas em arquiteturas pedagógicas & Anos, áreas, componentes, unidades temáticas, objetos de conhecimento e habilidades, como nós ligados entre si & Web, em endereço público no servidor da UFES (em implantação) \\
+        TrilhEdu & Trilhas de aprendizagem de um curso de graduação, desenhadas como grafos & Nenhum & Web, sem endereço público no artigo \\
+        \hline
+        \textbf{EduGraph} & A estrutura da BNCC como grafo interativo, fórum de professores, ontologias para baixar e planejamento de aulas em arquiteturas pedagógicas & Anos, áreas, componentes, unidades temáticas, objetos de conhecimento e habilidades, como nós ligados entre si & Web, em endereço público no servidor da Universidade Federal do Espírito Santo (UFES), em implantação \\
         \hline
     \end{tabular}
 \end{table}
 
-Pela Seção~\ref{sec-referencial-softwares} e pela Tabela~\ref{tab:comparacao-ferramentas}, observa-se que as ferramentas voltadas à BNCC se limitam ao documento em PDF, como o portal oficial, ou organizam o conteúdo em listas, filtros e menus, e que a BNCC aparece nelas sobretudo como atributo dos materiais, na forma de códigos de habilidades, ou como critério de organização, como os eixos da BNCC Computação; em nenhuma delas o professor explora visualmente as relações entre os elementos do currículo. A representação do currículo como grafo aparece apenas na ferramenta de autoria, voltada a currículos criados pelo professor e sem vínculo com a BNCC. Quanto à acessibilidade, a Nova Escola oferece um menu com recursos variados, entre eles ajustes gerais de cor, e o portal da BNCC, a tradução para Libras; nenhuma das ferramentas, porém, oferece paletas para os tipos de daltonismo ou formas que substituam as cores.
+Pela Seção~\ref{sec-referencial-softwares} e pela Tabela~\ref{tab:comparacao-ferramentas}, observa-se que as ferramentas voltadas à BNCC se limitam ao documento em PDF, como o portal oficial, ou organizam o conteúdo em listas, tabelas, filtros, menus e formulários, e que a BNCC aparece nelas sobretudo como atributo dos materiais, na forma de códigos de habilidades, ou como critério de organização, como os eixos da BNCC Computação; em nenhuma delas o professor explora visualmente as relações entre os elementos do currículo. A representação como grafo aparece na ferramenta de autoria e no TrilhEdu, voltados a currículos e conteúdos criados pelo professor ou pela instituição e sem vínculo com a BNCC. Quanto à acessibilidade, o portal da BNCC oferece a tradução para Libras, mas nenhum dos estudos descreve paletas para os tipos de daltonismo ou formas que substituam as cores. Quanto às tecnologias, dois dos sistemas web, o gerador de planos de aula e o TrilhEdu, usam o React na interface.
 
-Logo, torna-se interessante desenvolver uma aplicação web que reúna, em um só lugar, diferentes formas de o professor trabalhar com a BNCC: a própria estrutura da BNCC como um grafo interativo, como na ferramenta de autoria, com uma busca guiada pelo ano, pela área e pelo componente curricular; um fórum de conversa entre professores; as ontologias que descrevem a BNCC, para baixar e reutilizar; e o planejamento das aulas em arquiteturas pedagógicas --- tudo com recursos de acessibilidade voltados também à visualização, como paletas para os tipos de daltonismo, e em endereço público na web. Esse é o propósito do EduGraph, apresentado no Capítulo~\ref{sec-edugraph}. Em vez de materiais prontos para a sala de aula, como os planos de aula de parte das ferramentas estudadas, o EduGraph oferece ao professor os meios para planejar as próprias aulas a partir da BNCC e trocar experiências com outros professores.
+Logo, torna-se interessante desenvolver uma aplicação web que reúna, em um só lugar, diferentes formas de o professor trabalhar com a BNCC: a própria estrutura da BNCC como um grafo interativo, como na ferramenta de autoria e no TrilhEdu, com uma busca guiada pelo ano, pela área e pelo componente curricular; um fórum de conversa entre professores; as ontologias que descrevem a BNCC, para baixar e reutilizar; e o planejamento das aulas em arquiteturas pedagógicas --- tudo com recursos de acessibilidade voltados também à visualização, como paletas para os tipos de daltonismo, e em endereço público na web. Esse é o propósito do EduGraph, apresentado no Capítulo~\ref{sec-edugraph}. Em vez de materiais prontos para a sala de aula, como os planos de aula de parte das ferramentas estudadas, o EduGraph oferece ao professor os meios para planejar as próprias aulas a partir da BNCC e trocar experiências com outros professores.
 
 
 %%% Início de seção. %%%
@@ -225,7 +307,7 @@ Logo, torna-se interessante desenvolver uma aplicação web que reúna, em um s�
 
 Esta seção apresenta as tecnologias usadas para construir a aplicação web do EduGraph, foco deste trabalho, sempre com um exemplo do próprio site, e, ao final, os serviços de apoio que lhe fornecem os dados. A Tabela~\ref{tab:tecnologias} resume as tecnologias e as versões utilizadas, e a forma como elas se articulam é descrita na Seção~\ref{sec-edugraph-arquitetura}.
 
-A interface do EduGraph foi construída com o React, uma biblioteca JavaScript de código aberto para criar interfaces de usuário. A ideia central do React é dividir a tela em componentes: peças reutilizáveis que reúnem a marcação, a aparência e o comportamento de uma parte da interface e que se encaixam umas nas outras até formar páginas inteiras. A página de grafos, por exemplo, é a soma de componentes como a barra de busca, o palco em que o grafo é desenhado, o painel com os detalhes do nó selecionado e a legenda dos tipos de nó, e o mesmo cabeçalho, com o menu e o botão de tema, é reaproveitado em todas as páginas do site. Cada componente é uma função JavaScript que devolve a sua parte da tela escrita em JSX, uma extensão do JavaScript que permite escrever, dentro do próprio código, uma marcação parecida com a do HTML (\textit{HyperText Markup Language}): o botão ``Ver no grafo'', por exemplo, aparece no código do componente da busca como um elemento \texttt{<button>}, como se faria em uma página HTML, e troca o seu texto para ``Buscando\ldots'' enquanto a consulta está em andamento.
+A interface do EduGraph foi construída com o React, uma biblioteca JavaScript de código aberto para criar interfaces de usuário. A mesma escolha aparece em dois dos softwares selecionados pelo mapeamento, o gerador de planos de aula de \citeonline{laranjeira2025gerador} e o TrilhEdu de \citeonline{almeida2024trilhedu}, cujas interfaces também foram construídas com o React. A ideia central do React é dividir a tela em componentes: peças reutilizáveis que reúnem a marcação, a aparência e o comportamento de uma parte da interface e que se encaixam umas nas outras até formar páginas inteiras. A página de grafos, por exemplo, é a soma de componentes como a barra de busca, o palco em que o grafo é desenhado, o painel com os detalhes do nó selecionado e a legenda dos tipos de nó, e o mesmo cabeçalho, com o menu e o botão de tema, é reaproveitado em todas as páginas do site. Cada componente é uma função JavaScript que devolve a sua parte da tela escrita em JSX, uma extensão do JavaScript que permite escrever, dentro do próprio código, uma marcação parecida com a do HTML (\textit{HyperText Markup Language}): o botão ``Ver no grafo'', por exemplo, aparece no código do componente da busca como um elemento \texttt{<button>}, como se faria em uma página HTML, e troca o seu texto para ``Buscando\ldots'' enquanto a consulta está em andamento.
 
 Com o React, o programador não altera a página passo a passo: ele descreve como a tela deve ficar em cada situação, e a biblioteca se encarrega de atualizá-la quando a situação muda. Essa situação fica guardada no estado do componente, criado com o \textit{hook} \texttt{useState}, que mantém um valor entre um desenho e outro da tela e oferece uma função para alterá-lo; quando o valor muda, o React desenha o componente de novo. Na página de grafos, por exemplo, a paleta de cores é um estado: quando o professor escolhe a opção Protanopia, o valor passa de ``padrão'' para ``protanopia'', e a página reage sozinha, marcando a nova opção no menu e passando a desenhar o grafo com as novas cores. Do mesmo modo, um estado guarda a etapa da consulta, e a tela passa por conta própria de ``consultando'' para o grafo ou para a mensagem de erro.
 
