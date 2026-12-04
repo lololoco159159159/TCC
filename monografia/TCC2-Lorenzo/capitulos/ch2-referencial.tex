@@ -6,14 +6,14 @@
 \label{sec-referencial}
 
 
-Este capítulo reúne os fundamentos teóricos do trabalho e as tecnologias empregadas em seu desenvolvimento. A Seção~\ref{sec-referencial-mapeamento} apresenta o mapeamento sistemático da literatura que levantou os softwares relacionados ao tema. A Seção~\ref{sec-referencial-bncc} apresenta a estrutura da BNCC e da BNCC Computação, e a Seção~\ref{sec-referencial-pc}, o Pensamento Computacional. A Seção~\ref{sec-referencial-delimitacao} delimita o conceito de repositório de conhecimento adotado. A Seção~\ref{sec-referencial-softwares} apresenta os softwares selecionados pelo mapeamento, comparados na Seção~\ref{sec-referencial-comparacao}. Por fim, a Seção~\ref{sec-referencial-tecnologias} descreve as tecnologias utilizadas, com foco nas da aplicação web.
+Este capítulo reúne os fundamentos teóricos do trabalho e as tecnologias empregadas em seu desenvolvimento. A Seção~\ref{sec-referencial-mapeamento} apresenta o mapeamento sistemático da literatura, e a Seção~\ref{sec-referencial-softwares}, os softwares encontrados nele e o portal oficial da BNCC, comparados ao EduGraph na Seção~\ref{sec-referencial-comparacao}. A Seção~\ref{sec-referencial-bncc} apresenta a estrutura da BNCC e da BNCC Computação, e a Seção~\ref{sec-referencial-pc}, o Pensamento Computacional. A Seção~\ref{sec-referencial-delimitacao} delimita o conceito de repositório de conhecimento adotado. Por fim, a Seção~\ref{sec-referencial-tecnologias} descreve as tecnologias utilizadas, com foco nas da aplicação web.
 
 
 %%% Início de seção. %%%
 \section{Mapeamento Sistemático da Literatura}
 \label{sec-referencial-mapeamento}
 
-O Mapeamento Sistemático da Literatura (MSL) é uma metodologia de pesquisa secundária que visa identificar, categorizar e sintetizar o conjunto de evidências disponíveis sobre um determinado tema, distinguindo-se da revisão sistemática convencional por priorizar uma visão panorâmica da área em vez de responder a uma questão clínica ou empírica específica \cite{petersen2008systematic}. Enquanto a revisão sistemática tende a focar em perguntas de pesquisa bem delimitadas e a realizar sínteses quantitativas dos resultados, o mapeamento sistemático permite classificar e estruturar o estado da arte de forma mais abrangente, evidenciando lacunas, tendências e distribuição de estudos ao longo do tempo \cite{kitchenham2007guidelines, petersen2008systematic}. Neste trabalho, o mapeamento levantou os softwares que apoiam o professor no trabalho com o currículo, em especial com a BNCC, e as tecnologias usadas no desenvolvimento deles. Os softwares selecionados são apresentados na Seção~\ref{sec-referencial-softwares} e comparados ao EduGraph na Seção~\ref{sec-referencial-comparacao}.
+O Mapeamento Sistemático da Literatura (MSL) é uma metodologia de pesquisa secundária que visa identificar, categorizar e sintetizar o conjunto de evidências disponíveis sobre um determinado tema, distinguindo-se da revisão sistemática convencional por priorizar uma visão panorâmica da área em vez de responder a uma questão clínica ou empírica específica \cite{petersen2008systematic}. Enquanto a revisão sistemática tende a focar em perguntas de pesquisa bem delimitadas e a realizar sínteses quantitativas dos resultados, o mapeamento sistemático permite classificar e estruturar o estado da arte de forma mais abrangente, evidenciando lacunas, tendências e distribuição de estudos ao longo do tempo \cite{kitchenham2007guidelines, petersen2008systematic}. Neste trabalho, o mapeamento levantou os softwares que apoiam o professor no trabalho com o currículo, em especial com a BNCC, e as tecnologias usadas no desenvolvimento deles. Parte dos softwares encontrados é apresentada na Seção~\ref{sec-referencial-softwares} e comparada ao EduGraph na Seção~\ref{sec-referencial-comparacao}.
 
 
 \subsection{Protocolo e Objetivo do Mapeamento}
@@ -39,7 +39,7 @@ O objetivo do mapeamento foi identificar e caracterizar softwares --- sites, pla
     \end{tabular}
 \end{table}
 
-A partir dessas questões, foram definidos os critérios de seleção da Tabela~\ref{tab:mapeamento-criterios}. Foram considerados os trabalhos publicados de 2018, ano da versão final da BNCC, a 2026, em português ou em inglês.
+A partir dessas questões, foram definidos os critérios de seleção da Tabela~\ref{tab:mapeamento-criterios}. Como fontes, foram escolhidas a SBC OpenLib (SOL), biblioteca digital da Sociedade Brasileira de Computação (SBC), e a Revista Novas Tecnologias na Educação (RENOTE), e foram considerados os trabalhos publicados de 2018, ano da versão final da BNCC, a 2026, em português ou em inglês.
 
 \begin{table}[H]
     \centering
@@ -87,80 +87,129 @@ A string de busca foi construída com base no PICOC (\textit{Population, Interve
 \end{verbatim}
 }
 
-Como recomendam \citeonline[p.~14]{kitchenham2007guidelines}, a string foi testada em buscas piloto contra uma lista de estudos já conhecidos, os estudos de controle: os trabalhos de \citeonline{monteiro2024}, \citeonline{silva2025autoria}, \citeonline{laranjeira2025gerador} e \citeonline{almeida2024trilhedu}. Uma primeira versão, que exigia termos ligados à web, recuperou apenas os dois últimos, porque os outros descrevem os seus softwares sem esses termos no título, no resumo e nas palavras-chave. A versão final, com termos mais gerais para o software e as formas no singular e no plural, recuperou os quatro.
+A escolha priorizou as fontes nacionais SOL e RENOTE, dado que o foco do mapeamento é o contexto educacional brasileiro. A string foi adaptada à sintaxe específica de cada base mantendo a equivalência semântica entre as versões.
 
-As fontes foram a SBC OpenLib (SOL), biblioteca digital da Sociedade Brasileira de Computação (SBC), e a Revista Novas Tecnologias na Educação (RENOTE). Na SOL, a busca considera o título, o resumo e as palavras-chave dos trabalhos; na RENOTE, também o texto completo. Como a busca geral da SOL exige identificação, a string foi executada na busca pública de cada um dos anais de eventos do portal, um a um, e na busca da RENOTE. Complementarmente, os termos da string foram usados em um buscador da web, para alcançar trabalhos fora das duas bases, como os trabalhos de conclusão de curso publicados em repositórios institucionais.
 
-A busca foi executada em 3 de dezembro de 2026 e devolveu 487 trabalhos: 452 da SOL, de 64 dos 188 anais consultados, e 35 da RENOTE. A seleção seguiu quatro etapas. Primeiro, foram excluídos os 57 trabalhos com menos de cinco páginas (CE2), pelo número de páginas informado nas próprias bases. Em seguida, a leitura dos títulos excluiu 352 trabalhos, em sua maioria relatos de experiência, propostas pedagógicas, estudos secundários e jogos voltados ao estudante, e a leitura dos resumos excluiu outros 45. Por fim, dos 33 trabalhos lidos na íntegra, nove foram excluídos: três não apresentam um software, um não apoia o trabalho com o currículo e cinco não têm o texto completo disponível, porque estão publicados apenas em bibliotecas digitais de acesso restrito. Restaram 24 estudos, entre eles os quatro de controle. A busca complementar na web devolveu 16 resultados, e dois deles, ambos trabalhos de conclusão de curso, foram selecionados: o BNCC+ \cite{costa2026bnccmais} e o REFCOM \cite{silva2023refcom}. Os demais eram cópias de outros resultados, trabalhos sem texto completo disponível, uma publicação curta ou softwares que não atendem ao CI2.
+%%% Início de seção. %%%
+\section{Softwares Existentes na Literatura}
+\label{sec-referencial-softwares}
 
-Ao todo, o mapeamento selecionou 26 estudos, listados na Tabela~\ref{tab:mapeamento-selecionados}. Dezesseis desses estudos foram publicados de 2024 a 2026, depois da homologação da BNCC Computação, em 2022. As respostas às questões de pesquisa aparecem na descrição dos softwares, na Seção~\ref{sec-referencial-softwares}, e na comparação entre eles, na Seção~\ref{sec-referencial-comparacao}. A Seção~\ref{sec-referencial-softwares} apresenta também o portal da BNCC, mantido pelo Ministério da Educação: ele não é tema de um estudo publicado, mas foi incluído por ser a referência oficial do documento que o EduGraph representa.
+Esta seção apresenta softwares encontrados no mapeamento, em dois grupos. O primeiro reúne softwares de apoio ao trabalho com a BNCC e com o currículo, além do portal oficial da BNCC, que não é tema de um estudo publicado, mas foi incluído por ser a referência oficial do documento que o EduGraph representa. O segundo reúne softwares cujos estudos detalham a construção da interface, a parte do EduGraph que constitui a contribuição deste trabalho. Quando o software não estava acessível, a figura foi reproduzida da publicação, com a fonte indicada na legenda.
 
-{\setlength{\LTcapwidth}{\textwidth}
-\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{5.6cm}|>{\footnotesize\raggedright\arraybackslash}p{2.6cm}|>{\footnotesize\raggedright\arraybackslash}p{6.4cm}|}
-    \caption{Estudos selecionados pelo mapeamento, em ordem cronológica}
-    \label{tab:mapeamento-selecionados} \\
-    \hline
-    \textbf{Estudo} & \textbf{Fonte} & \textbf{Software} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Estudo} & \textbf{Fonte} & \textbf{Software} \\
-    \hline
-    \endhead
-    \citeonline{martins2019seli} & SOL & SELI \\
-    \hline
-    \citeonline{oliveira2019obama} & SOL & Plataforma OBAMA (validação de planos de aula) \\
-    \hline
-    \citeonline{alves2020bemaker} & SOL & Be a Maker \\
-    \hline
-    \citeonline{behr2021remar} & SOL & Re-Mar \\
-    \hline
-    \citeonline{carvalho2021android} & SOL & Quatro aplicativos de planos de aula para Android \\
-    \hline
-    \citeonline{carrato2022historia} & SOL & Sistema especialista de jogos para o ensino de História \\
-    \hline
-    \citeonline{perin2022adablocks} & SOL & ADA Blocks \\
-    \hline
-    \citeonline{santos2022coledu} & SOL & ColEdu \\
-    \hline
-    \citeonline{fernandes2023science} & RENOTE & SCIENCE \\
-    \hline
-    \citeonline{silva2023refcom} & Busca na web & REFCOM \\
-    \hline
-    \citeonline{almeida2024trilhedu} & SOL & TrilhEdu \\
-    \hline
-    \citeonline{calderon2024collabprog} & SOL & CollabProg \\
-    \hline
-    \citeonline{garcia2024pc} & SOL & Sistema de consulta a métodos de ensino do Pensamento Computacional \\
-    \hline
-    \citeonline{monteiro2024} & SOL & Repositório de planos de aula da HackEduComp \\
-    \hline
-    \citeonline{pimenta2024praticas} & SOL & E3C \\
-    \hline
-    \citeonline{grebogy2025mecred} & SOL & Plataforma MECRED \\
-    \hline
-    \citeonline{laranjeira2025gerador} & SOL & Gerador de planos de aula \\
-    \hline
-    \citeonline{pantoja2025planeduc} & SOL & Planeduc \\
-    \hline
-    \citeonline{silva2025autoria} & SOL & Ferramenta de autoria de currículo \\
-    \hline
-    \citeonline{barbosa2026logicland} & SOL & LogicLand CMS \\
-    \hline
-    \citeonline{bonetti2026exemplify} & SOL & EXEMPLIFY-SEE \\
-    \hline
-    \citeonline{bonetti2026support} & SOL & EXEMPLIFY-SEE \\
-    \hline
-    \citeonline{brito2026vitralis} & SOL & VITRALIS \\
-    \hline
-    \citeonline{costa2026bnccmais} & Busca na web & BNCC+ \\
-    \hline
-    \citeonline{sampaio2026learnse} & SOL & LearnSE AI \\
-    \hline
-    \citeonline{sousa2026iupi} & SOL & IUPI! \\
-    \hline
-\end{longtable}}
+
+\subsection{Ensino de Computação Alinhado à BNCC}
+\label{sec-referencial-softwares-computacao}
+
+O Ministério da Educação mantém um portal dedicado à BNCC (\url{https://basenacionalcomum.mec.gov.br}), que oferece, essencialmente, a versão integral do documento em formato PDF (\textit{Portable Document Format}) \cite{brasil2018bncc}. A consulta às habilidades se faz, assim, pela leitura do próprio documento, sem recursos de consulta no portal, como filtros ou busca pelo código da habilidade. Como outros portais do governo federal, o site oferece a tradução para a Língua Brasileira de Sinais (Libras) pelo VLibras. A Figura~\ref{fig-sw-bncc} mostra a página inicial do portal.
+
+\begin{figure}[H]
+    \centering
+    \captura{figuras/fig-sw-bncc.jpg}
+    \caption{Página inicial do portal da BNCC, com o botão do VLibras à direita}
+    \label{fig-sw-bncc}
+\end{figure}
+
+\citeonline{monteiro2024} relatam a HackEduComp, maratona em que professores e licenciandos, reunidos em equipes, planejam aulas interdisciplinares com o Pensamento Computacional. Cada plano produzido registra, entre outros elementos, a habilidade de Computação, conforme a BNCC Computação, e a habilidade do componente curricular, conforme a BNCC \cite[p.~171]{monteiro2024}. Os planos foram publicados em um repositório web, cuja interface permite filtrá-los por nível de ensino --- Fundamental I, Fundamental II e Ensino Médio --- e apresenta, na listagem, o eixo da Computação, o título, o resumo e as disciplinas relacionadas de cada plano, além de um botão para baixá-lo \cite[p.~173]{monteiro2024}, como mostra a Figura~\ref{fig-sw-hackeducomp}. O endereço do repositório indicado no artigo, no entanto, não estava acessível na data desta consulta.
+
+\begin{figure}[H]
+    \centering
+    \captura[0.75\textwidth]{figuras/fig-sw-hackeducomp.jpg}
+    \caption[Repositório de planos de aula da HackEduComp]{Repositório de planos de aula da HackEduComp \protect\cite{monteiro2024}}
+    \label{fig-sw-hackeducomp}
+\end{figure}
+
+O BNCC+ é um aplicativo para dispositivos Android, desenvolvido com o \textit{framework} Flutter e a linguagem Dart, que reúne recursos de apoio ao ensino dos eixos da BNCC Computação --- Pensamento Computacional, Mundo Digital e Cultura Digital \cite{costa2026bnccmais}. Ao abrir o aplicativo, o usuário escolhe o perfil de estudante ou de professor: o primeiro apresenta conteúdos organizados pelos eixos e pelas habilidades da BNCC Computação, e o segundo reúne o documento oficial da BNCC Computação, a consulta aos eixos, exemplos práticos de aplicação em sala de aula e materiais didáticos, como ilustra a Figura~\ref{fig-sw-bnccmais}. A versão avaliada foi disponibilizada como arquivo de instalação, e a avaliação relatada envolveu um professor de Matemática, que respondeu a um questionário de usabilidade adaptado da \textit{System Usability Scale} e indicou percepção positiva quanto à facilidade de uso e à organização visual.
+
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[height=7.5cm]{figuras/fig-sw-bnccmais-1.jpg}}\hspace{0.6cm}%
+    \fbox{\includegraphics[height=7.5cm]{figuras/fig-sw-bnccmais-2.jpg}}\hspace{0.6cm}%
+    \fbox{\includegraphics[height=7.5cm]{figuras/fig-sw-bnccmais-3.jpg}}}
+    \caption[Telas do BNCC+]{Telas do BNCC+, da esquerda para a direita: a escolha do perfil e os perfis do estudante e do professor \protect\cite{costa2026bnccmais}}
+    \label{fig-sw-bnccmais}
+\end{figure}
+
+A ferramenta de autoria de currículo de \citeonline{silva2025autoria} permite ao professor modelar o currículo de uma disciplina como um grafo de conhecimento. Desenvolvida para a web, com HTML, CSS e JavaScript e com a biblioteca Cytoscape.js, ela representa os conceitos por quadrados e as relações de pré-requisito por setas: os conceitos são adicionados pelo menu lateral, e cada relação é criada ao selecionar o conceito de origem e o de destino, com operações de arrastar e soltar. A ferramenta oferece a organização automática do grafo, a busca por um conceito, que reposiciona a visualização para centralizá-lo, e a exportação do currículo como imagem ou como arquivo de dados. A cor de cada conceito varia do amarelo ao vermelho-escuro conforme o número de pré-requisitos que recebe, como se observa na Figura~\ref{fig-sw-autoria}. A ferramenta é independente de domínio, sem vínculo com a BNCC, e foi avaliada de forma preliminar por um professor, que a classificou como muito fácil de usar.
+
+\begin{figure}[H]
+    \centering
+    \captura[0.85\textwidth]{figuras/fig-sw-autoria.jpg}
+    \caption[Currículo modelado na ferramenta de autoria baseada em grafos de conhecimento]{Currículo modelado na ferramenta de autoria baseada em grafos de conhecimento \protect\cite{silva2025autoria}}
+    \label{fig-sw-autoria}
+\end{figure}
+
+
+\subsection{Desenvolvimento de Interfaces Web e Móveis}
+\label{sec-referencial-softwares-interfaces}
+
+Como a contribuição deste trabalho é a interface do EduGraph, interessa também a forma como os softwares encontrados no mapeamento construíram as suas interfaces. Nos estudos que informam as tecnologias usadas, o React foi a mais frequente na construção da interface. Os três softwares desta subseção, dois sistemas web e um aplicativo para celular, descrevem em detalhe essa construção.
+
+O gerador de planos de aula de \citeonline{laranjeira2025gerador} é um sistema web que auxilia professores da rede pública a elaborar planos de aula sobre Pensamento Computacional e tecnologia, alinhados à BNCC Computação, com o apoio de um modelo de linguagem. O professor escolhe o ano escolar, que carrega as habilidades da BNCC correspondentes, um dos três eixos --- Pensamento Computacional, Cultura Digital ou Mundo Digital ---, a duração e o número de aulas e as disciplinas para a interdisciplinaridade, e um clique gera o plano, como mostra a Figura~\ref{fig-sw-gerador}. A interface foi desenvolvida em React com TypeScript, com o Tailwind CSS na estilização e de forma responsiva, e a geração do conteúdo usa a API do Gemini \cite[p.~519]{laranjeira2025gerador}. Na avaliação, oito educadores deram ao site notas de 9 e 10 para a facilidade de uso \cite[p.~523]{laranjeira2025gerador}.
+
+\begin{figure}[H]
+    \centering
+    \captura[0.62\textwidth]{figuras/fig-sw-gerador.png}
+    \caption{Tela do gerador de planos de aula, com a interdisciplinaridade, o ano, o eixo, a duração e o número de aulas}
+    \label{fig-sw-gerador}
+\end{figure}
+
+O TrilhEdu, de \citeonline{almeida2024trilhedu}, é um sistema web gamificado que organiza os conteúdos de um curso de graduação em trilhas de aprendizagem, desenhadas como grafos: cada conteúdo é um vértice, as arestas são os pré-requisitos entre os conteúdos e a cor de cada vértice mostra se o conteúdo foi concluído, em amarelo, se está disponível, em verde, ou se ainda não está, em cinza \cite[p.~2810]{almeida2024trilhedu}. O estudante acompanha o próprio progresso e os caminhos possíveis até um conteúdo, destacados no grafo, e o administrador da trilha simula o percurso de um estudante, como na Figura~\ref{fig-sw-trilhedu}. O \textit{front-end} foi desenvolvido com o React.js e a biblioteca Cytoscape.js, e o \textit{back-end}, com Node.js e MySQL \cite[p.~2809]{almeida2024trilhedu}.
+
+\begin{figure}[H]
+    \centering
+    \captura{figuras/fig-sw-trilhedu.png}
+    \caption[Trilha de aprendizagem desenhada como grafo no TrilhEdu]{Trilha de aprendizagem desenhada como grafo no TrilhEdu, com o caminho até um conteúdo destacado em vermelho \protect\cite{almeida2024trilhedu}}
+    \label{fig-sw-trilhedu}
+\end{figure}
+
+O Be a Maker, de \citeonline{alves2020bemaker}, é um aplicativo em que professores e alunos compartilham projetos de robótica educacional, com tutoriais, vídeos, atividades e desafios ligados a conteúdos das disciplinas do Ensino Fundamental e do Ensino Médio \cite[p.~132]{alves2020bemaker}. As telas foram primeiro desenhadas como protótipo no Adobe XD e depois implementadas com o React Native, com o qual o mesmo código JavaScript gera a interface nativa do aplicativo para Android e para iOS; o servidor foi feito com o Node.js \cite[p.~133--134]{alves2020bemaker}. Na versão descrita, o usuário já cadastra e compartilha projetos e pode realizá-los, comentá-los, avaliá-los e salvá-los \cite[p.~135]{alves2020bemaker}.
+
+
+%%% Início de seção. %%%
+\section{Comparação entre as Ferramentas}
+\label{sec-referencial-comparacao}
+
+O estudo dos softwares existentes buscou identificar como as soluções disponíveis apresentam a BNCC e os currículos ao professor, que funcionalidades oferecem e que lacunas deixam, para orientar o desenvolvimento do EduGraph. As características observadas foram agrupadas em três categorias:
+
+\begin{itemize}
+    \item \textbf{Conteúdo:} o que a ferramenta reúne ou apresenta;
+    \item \textbf{Vínculo com a BNCC:} se a ferramenta apresenta a própria estrutura da BNCC (anos, áreas, componentes, unidades temáticas, objetos de conhecimento e habilidades), se apenas associa habilidades ou eixos da BNCC a materiais e planos de aula ou se não se vincula a ela;
+    \item \textbf{Plataforma e acesso:} onde a ferramenta é executada e em que condições está disponível.
+\end{itemize}
+
+A Tabela~\ref{tab:comparacao-ferramentas} reúne essas características, tal como descritas nos estudos, na ordem da Seção~\ref{sec-referencial-softwares}. O portal da BNCC, que publica o próprio documento de referência, fica fora da comparação.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparação entre os softwares estudados e o EduGraph}
+    \label{tab:comparacao-ferramentas}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
+        \hline
+        \textbf{Software} & \textbf{Conteúdo} & \textbf{Vínculo com a BNCC} & \textbf{Plataforma e acesso} \\
+        \hline
+        Repositório da HackEduComp & Planos de aula interdisciplinares & Habilidades da BNCC e da BNCC Computação em cada plano & Web, endereço fora do ar na data da consulta \\
+        \hline
+        BNCC+ & Materiais de apoio ao ensino de Computação & Eixos e habilidades da BNCC Computação & Android, por arquivo de instalação \\
+        \hline
+        Ferramenta de autoria de currículo & Currículo criado pelo professor, representado como grafo & Nenhum & Web, sem endereço público \\
+        \hline
+        Gerador de planos de aula & Planos de aula gerados por um modelo de linguagem & Habilidades e eixos da BNCC Computação escolhidos pelo professor & Web, sem cadastro \\
+        \hline
+        TrilhEdu & Trilhas de aprendizagem de um curso de graduação, desenhadas como grafos & Nenhum & Web, sem endereço público no artigo \\
+        \hline
+        Be a Maker & Projetos de robótica educacional compartilhados por professores e alunos & Nenhum & Celular, em protótipo \\
+        \hline
+        \textbf{EduGraph} & A estrutura da BNCC como grafo interativo, fórum de professores, ontologias para baixar e planejamento de aulas em arquiteturas pedagógicas & Anos, áreas, componentes, unidades temáticas, objetos de conhecimento e habilidades, como nós ligados entre si & Web, em endereço público no servidor da Universidade Federal do Espírito Santo (UFES), em implantação \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Pela Seção~\ref{sec-referencial-softwares} e pela Tabela~\ref{tab:comparacao-ferramentas}, observa-se que as ferramentas voltadas à BNCC se limitam ao documento em PDF, como o portal oficial, ou organizam o conteúdo em listas, tabelas, filtros, menus e formulários, e que a BNCC aparece nelas como atributo dos materiais, na forma de códigos de habilidades, ou como critério de organização e de geração dos planos, como os eixos da BNCC Computação; em nenhuma delas o professor explora visualmente as relações entre os elementos do currículo. A representação como grafo aparece na ferramenta de autoria e no TrilhEdu, voltados a currículos e conteúdos criados pelo professor ou pela instituição e sem vínculo com a BNCC. Quanto à acessibilidade, o portal da BNCC oferece a tradução para Libras, mas nenhum dos estudos descreve paletas para os tipos de daltonismo ou formas que substituam as cores. Quanto às tecnologias, os três softwares da Seção~\ref{sec-referencial-softwares-interfaces} construíram a interface com o React ou com o React Native.
+
+Logo, torna-se interessante desenvolver uma aplicação web que reúna, em um só lugar, diferentes formas de o professor trabalhar com a BNCC: a própria estrutura da BNCC como um grafo interativo, como na ferramenta de autoria e no TrilhEdu, com uma busca guiada pelo ano, pela área e pelo componente curricular; um fórum de conversa entre professores; as ontologias que descrevem a BNCC, para baixar e reutilizar; e o planejamento das aulas em arquiteturas pedagógicas --- tudo com recursos de acessibilidade voltados também à visualização, como paletas para os tipos de daltonismo, e em endereço público na web. Esse é o propósito do EduGraph, apresentado no Capítulo~\ref{sec-edugraph}. Em vez de materiais prontos para a sala de aula, como os planos de aula de parte das ferramentas estudadas, o EduGraph oferece ao professor os meios para planejar as próprias aulas a partir da BNCC e trocar experiências com outros professores.
 
 
 %%% Início de seção. %%%
@@ -243,204 +292,12 @@ Por fim, um \textit{sistema web} é um software hospedado em servidor e acessado
 Diante dessas distinções, este trabalho adota o termo \textit{repositório de conhecimento} para o sistema como um todo --- a aplicação web, a API que a atende e o grafo da BNCC armazenado no banco de dados ---, pois nenhuma das demais designações captura a natureza de acervo organizado e semanticamente explícito da solução. O termo \textit{aplicação web} é usado aqui em sentido mais restrito: designa apenas a interface executada no navegador, o \textit{front-end}, que constitui a contribuição deste trabalho. Por simplicidade, e por ser assim que o professor a vê no navegador, o texto também se refere a ela como o \textit{site} do EduGraph.
 
 %%% Início de seção. %%%
-\section{Softwares Existentes na Literatura}
-\label{sec-referencial-softwares}
-
-Esta seção apresenta os softwares dos 26 estudos selecionados pelo mapeamento (Seção~\ref{sec-referencial-mapeamento}) e, como exceção, o portal oficial da BNCC. Eles estão organizados em cinco grupos, conforme o que oferecem ao professor: a consulta à BNCC, o ensino de Computação alinhado à BNCC, o planejamento de aulas em outras áreas, os repositórios e a autoria de conteúdos e os currículos e conteúdos representados como grafos. De cada software, o texto descreve as funcionalidades e a relação com a BNCC e, quando os estudos as informam, as tecnologias e os recursos de acessibilidade, o que responde às questões de pesquisa da Tabela~\ref{tab:mapeamento-qp}. Os softwares mais próximos do EduGraph são ilustrados por figuras; quando o software não estava acessível, a figura foi reproduzida da publicação, com a fonte indicada na legenda.
-
-
-\subsection{Consulta à BNCC}
-\label{sec-referencial-softwares-consulta}
-
-O Ministério da Educação mantém um portal dedicado à BNCC (\url{https://basenacionalcomum.mec.gov.br}), que oferece, essencialmente, a versão integral do documento em formato PDF (\textit{Portable Document Format}) \cite{brasil2018bncc}. A consulta às habilidades se faz, assim, pela leitura do próprio documento, sem recursos de consulta no portal, como filtros ou busca pelo código da habilidade. Como outros portais do governo federal, o site oferece a tradução para a Língua Brasileira de Sinais (Libras) pelo VLibras. A Figura~\ref{fig-sw-bncc} mostra a página inicial do portal.
-
-\begin{figure}[H]
-    \centering
-    \captura{figuras/fig-sw-bncc.jpg}
-    \caption{Página inicial do portal da BNCC, com o botão do VLibras à direita}
-    \label{fig-sw-bncc}
-\end{figure}
-
-
-\subsection{Ensino de Computação Alinhado à BNCC}
-\label{sec-referencial-softwares-computacao}
-
-\citeonline{monteiro2024} relatam a HackEduComp, maratona em que professores e licenciandos, reunidos em equipes, planejam aulas interdisciplinares com o Pensamento Computacional. Cada plano produzido registra, entre outros elementos, a habilidade de Computação, conforme a BNCC Computação, e a habilidade do componente curricular, conforme a BNCC \cite[p.~171]{monteiro2024}. Os planos foram publicados em um repositório web, cuja interface permite filtrá-los por nível de ensino --- Fundamental I, Fundamental II e Ensino Médio --- e apresenta, na listagem, o eixo da Computação, o título, o resumo e as disciplinas relacionadas de cada plano, além de um botão para baixá-lo \cite[p.~173]{monteiro2024}, como mostra a Figura~\ref{fig-sw-hackeducomp}. O endereço do repositório indicado no artigo, no entanto, não estava acessível na data desta consulta.
-
-\begin{figure}[H]
-    \centering
-    \captura[0.75\textwidth]{figuras/fig-sw-hackeducomp.jpg}
-    \caption[Repositório de planos de aula da HackEduComp]{Repositório de planos de aula da HackEduComp \protect\cite{monteiro2024}}
-    \label{fig-sw-hackeducomp}
-\end{figure}
-
-O BNCC+ é um aplicativo para dispositivos Android, desenvolvido com o \textit{framework} Flutter e a linguagem Dart, que reúne recursos de apoio ao ensino dos eixos da BNCC Computação --- Pensamento Computacional, Mundo Digital e Cultura Digital \cite{costa2026bnccmais}. Ao abrir o aplicativo, o usuário escolhe o perfil de estudante ou de professor: o primeiro apresenta conteúdos organizados pelos eixos e pelas habilidades da BNCC Computação, e o segundo reúne o documento oficial da BNCC Computação, a consulta aos eixos, exemplos práticos de aplicação em sala de aula e materiais didáticos, como ilustra a Figura~\ref{fig-sw-bnccmais}. A versão avaliada foi disponibilizada como arquivo de instalação, e a avaliação relatada envolveu um professor de Matemática, que respondeu a um questionário de usabilidade adaptado da \textit{System Usability Scale} e indicou percepção positiva quanto à facilidade de uso e à organização visual.
-
-\begin{figure}[H]
-    \centering
-    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
-    \fbox{\includegraphics[height=7.5cm]{figuras/fig-sw-bnccmais-1.jpg}}\hspace{0.6cm}%
-    \fbox{\includegraphics[height=7.5cm]{figuras/fig-sw-bnccmais-2.jpg}}\hspace{0.6cm}%
-    \fbox{\includegraphics[height=7.5cm]{figuras/fig-sw-bnccmais-3.jpg}}}
-    \caption[Telas do BNCC+]{Telas do BNCC+, da esquerda para a direita: a escolha do perfil e os perfis do estudante e do professor \protect\cite{costa2026bnccmais}}
-    \label{fig-sw-bnccmais}
-\end{figure}
-
-O gerador de planos de aula de \citeonline{laranjeira2025gerador} é um sistema web que auxilia professores da rede pública a elaborar planos de aula sobre Pensamento Computacional e tecnologia, alinhados à BNCC Computação, com o apoio de um modelo de linguagem. O professor escolhe o ano escolar, que carrega as habilidades da BNCC correspondentes, um dos três eixos --- Pensamento Computacional, Cultura Digital ou Mundo Digital ---, a duração e o número de aulas e as disciplinas para a interdisciplinaridade, e um clique gera o plano, como mostra a Figura~\ref{fig-sw-gerador}. A interface foi desenvolvida em React com TypeScript, com o Tailwind CSS na estilização e de forma responsiva, e a geração do conteúdo usa a API do Gemini \cite[p.~519]{laranjeira2025gerador}. Na avaliação, oito educadores deram ao site notas de 9 e 10 para a facilidade de uso \cite[p.~523]{laranjeira2025gerador}.
-
-\begin{figure}[H]
-    \centering
-    \captura[0.62\textwidth]{figuras/fig-sw-gerador.png}
-    \caption{Tela do gerador de planos de aula, com a interdisciplinaridade, o ano, o eixo, a duração e o número de aulas}
-    \label{fig-sw-gerador}
-\end{figure}
-
-O REFCOM, de \citeonline{silva2023refcom}, é uma plataforma web que funciona como um referatório: indica ao professor recursos para o ensino de Computação na educação básica, sem armazená-los. Os materiais, organizados em uma planilha do Google e apresentados em tabelas do Google Data Studio, trazem o nome, o link de acesso, o tipo --- plugado ou desplugado ---, o subtipo, como roteiro, atividade ou jogo, o conteúdo e os autores de cada recurso.
-
-A plataforma E3C, de \citeonline{pimenta2024praticas}, divulga os resultados de um mapeamento sobre o ensino de Computação no Ensino Fundamental: 13 práticas de ensino-aprendizagem e 82 ferramentas e recursos, que o professor percorre em uma lista paginada e refina com filtros, como a etapa de ensino, a prática e a ferramenta \cite[p.~2215]{pimenta2024praticas}. Na avaliação com 50 professores da educação básica, pouco mais de 90\% a consideraram útil e cerca de 80\%, fácil de usar \cite[p.~2207]{pimenta2024praticas}.
-
-Outros três softwares também ajudam o professor a encontrar materiais para ensinar Computação. No ColEdu, de \citeonline{santos2022coledu}, aplicativo que funciona no celular e no navegador, professores da educação básica cadastram, procuram, avaliam e publicam atividades didáticas de Computação \cite[p.~52, 55]{santos2022coledu}; a versão funcional foi construída sobre a plataforma Google AppSheet, e a acessibilidade ficou fora do escopo do trabalho \cite[p.~57--58]{santos2022coledu}. O sistema de \citeonline{garcia2024pc}, implantado no site do Projeto Aprendizado, Criatividade e Tecnologia, classifica métodos de ensino do Pensamento Computacional pela ferramenta utilizada, pelo conteúdo, pelo ambiente de aplicação e pelo público-alvo e permite consultá-los por filtros \cite[p.~11--12]{garcia2024pc}. Já a assistente virtual ADA Blocks, de \citeonline{perin2022adablocks}, recomenda ao professor ferramentas de programação em blocos a partir de um questionário de dez perguntas, sobre a disciplina, o material de apoio e a plataforma, entre outros pontos \cite[p.~1245]{perin2022adablocks}; na avaliação com 13 professores do Ensino Médio, a falta de acessibilidade para cegos e pessoas com baixa visão foi apontada como limitação \cite[p.~1243]{perin2022adablocks}.
-
-Para os anos iniciais, \citeonline{grebogy2025mecred} analisaram a Plataforma MEC de Recursos Educacionais Digitais (MECRED), que reúne mais de 300 mil recursos, e montaram nela uma coleção de recursos de Computação. A busca usou os filtros da própria plataforma, como ``Ensino Fundamental'', ``Educação Infantil'' e ``Informática'', e os autores recomendam reorganizar os filtros de busca e refinar a indexação dos recursos pelos eixos e pelos objetos de conhecimento da BNCC Computação \cite[p.~1523, 1527]{grebogy2025mecred}. Na mesma etapa, o LogicLand CMS, de \citeonline{barbosa2026logicland}, é um ambiente de autoria em que o professor cria trilhas de aprendizagem gamificadas, reorganiza conteúdos e define objetivos pedagógicos sem precisar programar \cite[p.~1236, 1238]{barbosa2026logicland}. Desenvolvido com o React e o Firebase, ele oferece a tradução para Libras pelo VLibras e o ajuste automático do contraste; os cenários de uso, preparados para o 4º ano, foram alinhados à BNCC Computação \cite[p.~1238]{barbosa2026logicland}, e nove professores o avaliaram \cite[p.~1240]{barbosa2026logicland}.
-
-
-\subsection{Planejamento de Aulas em Outras Áreas}
-\label{sec-referencial-softwares-planejamento}
-
-Os softwares deste grupo apoiam o planejamento de aulas de outros componentes curriculares e etapas, parte deles também a partir da BNCC. O Planeduc, de \citeonline{pantoja2025planeduc}, é um aplicativo criado na plataforma Kodular, com o Firebase \cite[p.~32]{pantoja2025planeduc}, que ajuda o professor da Educação Infantil a localizar atividades pedagógicas, organizadas pelos campos de experiência e pelos objetivos de aprendizagem da BNCC \cite[p.~31]{pantoja2025planeduc}; oito professoras o avaliaram \cite[p.~33]{pantoja2025planeduc}. O sistema especialista de \citeonline{carrato2022historia}, uma aplicação web feita com o Flask \cite[p.~1487]{carrato2022historia}, indica jogos digitais ao professor de História do 6º ano: ele escolhe o período histórico, a localidade, o objeto de estudo e a habilidade da BNCC, e o sistema gera um relatório com a descrição do jogo e as indicações didáticas para a aula \cite[p.~1489]{carrato2022historia}.
-
-Na Matemática, a Plataforma OBAMA apoia a elaboração colaborativa e o compartilhamento de planos de aula \cite[p.~242]{oliveira2019obama}. O formulário de criação apresenta os campos como perguntas, em um diálogo com o professor, e \citeonline{oliveira2019obama} descrevem a implementação de um recurso de validação dos planos, feito em Java, HTML, CSS e JavaScript \cite[p.~243--245]{oliveira2019obama}. O SCIENCE, de \citeonline{fernandes2023science}, é um software web que gera automaticamente planos de aula de Matemática, do 6º ao 9º ano, com atividades de robótica educacional, a partir de uma ontologia construída com entrevistas com professores, com os manuais dos kits de robótica e com os conteúdos da BNCC \cite[p.~445, 453]{fernandes2023science}. A interface foi desenvolvida com a biblioteca ReactJS, e o servidor, em Java com o Spring Boot \cite[p.~449]{fernandes2023science}; 31 professores de ciências exatas o avaliaram \cite[p.~445]{fernandes2023science}. Já \citeonline{carvalho2021android} analisaram quatro aplicativos para Android voltados à elaboração de planos de aula, quanto à orientação para o preenchimento do plano, à colaboração, à integração com outras ferramentas e à usabilidade, e nenhum deles reuniu as quatro características \cite[p.~190--192]{carvalho2021android}.
-
-A ferramenta VITRALIS, de \citeonline{brito2026vitralis}, usa um modelo de linguagem para gerar rascunhos de Planos Educacionais Individualizados, com diretrizes alinhadas à BNCC: o professor escolhe o aluno, envia relatórios médicos e pedagógicos e revisa o rascunho em uma interface web construída com o Streamlit \cite[p.~209, 212]{brito2026vitralis}. Na plataforma IUPI!, de \citeonline{sousa2026iupi}, o professor dos anos iniciais cria e programa aulas com jogos digitais, filtrados por critérios curriculares, vincula-as a turmas e datas e acompanha o desempenho dos alunos \cite[p.~1994]{sousa2026iupi}; a curadoria dos jogos considera o alinhamento aos componentes curriculares da BNCC \cite[p.~1996]{sousa2026iupi}. A interface foi desenvolvida em React, e o servidor, em NestJS, com o banco de dados MySQL \cite[p.~1995]{sousa2026iupi}.
-
-No ensino superior, o portal EXEMPLIFY-SEE \cite{bonetti2026exemplify, bonetti2026support} apoia o professor de Engenharia de Software no planejamento de aulas com aprendizagem baseada em exemplos, por meio de um tutorial de perguntas e respostas que associa as decisões do professor a passos pedagógicos sugeridos \cite[p.~1267]{bonetti2026exemplify}. A interface foi construída com o React, o Next.js e o TypeScript \cite[p.~1269]{bonetti2026exemplify}, e oito educadores de sete universidades públicas avaliaram o portal \cite[p.~869]{bonetti2026support}.
-
-
-\subsection{Repositórios e Autoria de Conteúdos}
-\label{sec-referencial-softwares-repositorios}
-
-Os softwares deste grupo são repositórios de recursos e de práticas e ferramentas de autoria de conteúdos, sem vínculo com a BNCC. O Be a Maker, de \citeonline{alves2020bemaker}, é um aplicativo em que professores e alunos compartilham projetos de robótica educacional, com tutoriais, vídeos, atividades e desafios ligados a conteúdos das disciplinas do Ensino Fundamental e do Ensino Médio \cite[p.~132]{alves2020bemaker}; foi desenvolvido com o React Native, e o servidor, com o Node.js \cite[p.~133]{alves2020bemaker}. O Re-Mar, de \citeonline{behr2021remar}, é um repositório de objetos de aprendizagem sobre o mar, para estudantes e professores, que cataloga e organiza os objetos para que sejam encontrados e reutilizados \cite[p.~137]{behr2021remar}, com a interface em Angular e o servidor em Spring \cite[p.~141]{behr2021remar}.
-
-Também no ensino superior, o CollabProg, de \citeonline{calderon2024collabprog}, é uma plataforma web que reúne metodologias ativas para o ensino de programação: de cada metodologia, o professor encontra a descrição, os papéis, os passos de adoção e as condições de uso, o que o ajuda a decidir qual adotar \cite[p.~299--300]{calderon2024collabprog}. O LearnSE AI, de \citeonline{sampaio2026learnse}, é um repositório web que organiza 60 estudos sobre o uso da inteligência artificial generativa no ensino de Engenharia de Software pelas 18 áreas de conhecimento do guia SWEBOK (\textit{Software Engineering Body of Knowledge}), com filtros por área e subárea e informações úteis ao planejamento das aulas; a interface foi desenvolvida com o Next.js e o Tailwind CSS \cite[p.~938--941]{sampaio2026learnse}.
-
-Por fim, o ecossistema SELI, de \citeonline{martins2019seli}, oferece ao professor uma ferramenta de autoria de cursos acessíveis. Ao preparar um curso para pessoas com baixa visão, por exemplo, a ferramenta ajusta o contraste do texto e pede a audiodescrição de cada imagem, e o conteúdo que não tem os recursos de acessibilidade recebe um alerta \cite[p.~235--236]{martins2019seli}.
-
-
-\subsection{Currículos e Conteúdos Representados como Grafos}
-\label{sec-referencial-softwares-grafos}
-
-A ferramenta de autoria de currículo de \citeonline{silva2025autoria} permite ao professor modelar o currículo de uma disciplina como um grafo de conhecimento. Desenvolvida para a web, com HTML, CSS e JavaScript e com a biblioteca Cytoscape.js, ela representa os conceitos por quadrados e as relações de pré-requisito por setas: os conceitos são adicionados pelo menu lateral, e cada relação é criada ao selecionar o conceito de origem e o de destino, com operações de arrastar e soltar. A ferramenta oferece a organização automática do grafo, a busca por um conceito, que reposiciona a visualização para centralizá-lo, e a exportação do currículo como imagem ou como arquivo de dados. A cor de cada conceito varia do amarelo ao vermelho-escuro conforme o número de pré-requisitos que recebe, como se observa na Figura~\ref{fig-sw-autoria}. A ferramenta é independente de domínio, sem vínculo com a BNCC, e foi avaliada de forma preliminar por um professor, que a classificou como muito fácil de usar.
-
-\begin{figure}[H]
-    \centering
-    \captura[0.85\textwidth]{figuras/fig-sw-autoria.jpg}
-    \caption[Currículo modelado na ferramenta de autoria baseada em grafos de conhecimento]{Currículo modelado na ferramenta de autoria baseada em grafos de conhecimento \protect\cite{silva2025autoria}}
-    \label{fig-sw-autoria}
-\end{figure}
-
-O TrilhEdu, de \citeonline{almeida2024trilhedu}, é um sistema web gamificado que organiza os conteúdos de um curso de graduação em trilhas de aprendizagem, desenhadas como grafos: cada conteúdo é um vértice, as arestas são os pré-requisitos entre os conteúdos e a cor de cada vértice mostra se o conteúdo foi concluído, em amarelo, se está disponível, em verde, ou se ainda não está, em cinza \cite[p.~2810]{almeida2024trilhedu}. O estudante acompanha o próprio progresso e os caminhos possíveis até um conteúdo, destacados no grafo, e o administrador da trilha simula o percurso de um estudante, como na Figura~\ref{fig-sw-trilhedu}. O \textit{front-end} foi desenvolvido com o React.js e a biblioteca Cytoscape.js, e o \textit{back-end}, com Node.js e MySQL \cite[p.~2809]{almeida2024trilhedu}.
-
-\begin{figure}[H]
-    \centering
-    \captura{figuras/fig-sw-trilhedu.png}
-    \caption[Trilha de aprendizagem desenhada como grafo no TrilhEdu]{Trilha de aprendizagem desenhada como grafo no TrilhEdu, com o caminho até um conteúdo destacado em vermelho \protect\cite{almeida2024trilhedu}}
-    \label{fig-sw-trilhedu}
-\end{figure}
-
-
-%%% Início de seção. %%%
-\section{Comparação entre as Ferramentas}
-\label{sec-referencial-comparacao}
-
-O estudo dos softwares existentes buscou identificar como as soluções disponíveis apresentam a BNCC e os currículos ao professor, que funcionalidades oferecem e que lacunas deixam, para orientar o desenvolvimento do EduGraph. As características observadas foram agrupadas em três categorias:
-
-\begin{itemize}
-    \item \textbf{Conteúdo:} o que a ferramenta reúne ou apresenta;
-    \item \textbf{Vínculo com a BNCC:} se a ferramenta apresenta a própria estrutura da BNCC (anos, áreas, componentes, unidades temáticas, objetos de conhecimento e habilidades), se apenas associa elementos da BNCC, como habilidades, eixos ou campos de experiência, a materiais e planos de aula ou se não se vincula a ela;
-    \item \textbf{Plataforma e acesso:} onde a ferramenta é executada e em que condições está disponível.
-\end{itemize}
-
-A Tabela~\ref{tab:comparacao-ferramentas} reúne essas características, tal como descritas nos estudos, na ordem da Seção~\ref{sec-referencial-softwares}. O portal da BNCC, que publica o próprio documento de referência, fica fora da comparação.
-
-{\setlength{\LTcapwidth}{\textwidth}
-\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{3.0cm}|>{\footnotesize\raggedright\arraybackslash}p{3.7cm}|>{\footnotesize\raggedright\arraybackslash}p{4.1cm}|>{\footnotesize\raggedright\arraybackslash}p{3.5cm}|}
-    \caption{Comparação entre os softwares estudados e o EduGraph}
-    \label{tab:comparacao-ferramentas} \\
-    \hline
-    \textbf{Software} & \textbf{Conteúdo} & \textbf{Vínculo com a BNCC} & \textbf{Plataforma e acesso} \\
-    \hline
-    \endfirsthead
-    \hline
-    \textbf{Software} & \textbf{Conteúdo} & \textbf{Vínculo com a BNCC} & \textbf{Plataforma e acesso} \\
-    \hline
-    \endhead
-    Repositório da HackEduComp & Planos de aula interdisciplinares & Habilidades da BNCC e da BNCC Computação em cada plano & Web, endereço fora do ar na data da consulta \\
-    \hline
-    BNCC+ & Materiais de apoio ao ensino de Computação & Eixos e habilidades da BNCC Computação & Android, por arquivo de instalação \\
-    \hline
-    Gerador de planos de aula & Planos de aula gerados por um modelo de linguagem & Habilidades e eixos da BNCC Computação escolhidos pelo professor & Web, sem cadastro \\
-    \hline
-    REFCOM & Indicações de recursos para o ensino de Computação & Nenhum & Web \\
-    \hline
-    E3C & Práticas e ferramentas para o ensino de Computação no Ensino Fundamental & Nenhum; filtro pela etapa de ensino & Web \\
-    \hline
-    ColEdu & Atividades didáticas de Computação publicadas e avaliadas por professores & Nenhum & Celular e navegador, sobre o Google AppSheet \\
-    \hline
-    Sistema de consulta a métodos de ensino do Pensamento Computacional & Métodos de ensino classificados pela ferramenta, pelo conteúdo, pelo ambiente e pelo público & Nenhum & Web, no site do projeto \\
-    \hline
-    ADA Blocks & Recomendação de ferramentas de programação em blocos & Nenhum & Web, com endereço público no artigo \\
-    \hline
-    Plataforma MECRED & Recursos educacionais digitais & Filtros por etapa de ensino e componente & Web, mantida pelo MEC \\
-    \hline
-    LogicLand CMS & Trilhas de aprendizagem gamificadas criadas pelo professor & Nenhum na ferramenta; cenários de uso alinhados à BNCC Computação & Web \\
-    \hline
-    Planeduc & Atividades da Educação Infantil & Campos de experiência e objetivos de aprendizagem & Aplicativo, em protótipo \\
-    \hline
-    Sistema especialista de jogos para História & Jogos digitais e estratégias para as aulas de História & Habilidades de História do 6º ano escolhidas pelo professor & Web \\
-    \hline
-    Plataforma OBAMA & Planos de aula de Matemática, com validação & Nenhum & Web \\
-    \hline
-    SCIENCE & Planos de aula de Matemática com robótica, gerados automaticamente & Conteúdos da BNCC na ontologia que gera os planos & Web \\
-    \hline
-    Aplicativos de planos de aula para Android & Elaboração de planos de aula & Nenhum & Android, na loja Google Play \\
-    \hline
-    VITRALIS & Planos Educacionais Individualizados gerados por um modelo de linguagem & Diretrizes do plano alinhadas à BNCC & Web \\
-    \hline
-    IUPI! & Aulas com jogos digitais e acompanhamento do desempenho dos alunos & Componentes curriculares da BNCC na curadoria dos jogos & Computador com Windows, por executável \\
-    \hline
-    EXEMPLIFY-SEE & Planos de aula de Engenharia de Software com aprendizagem baseada em exemplos & Nenhum & Web, com endereço público no artigo \\
-    \hline
-    Be a Maker & Projetos de robótica educacional & Nenhum & Celular, em protótipo \\
-    \hline
-    Re-Mar & Objetos de aprendizagem sobre o mar & Nenhum & Web, com endereço público no artigo \\
-    \hline
-    CollabProg & Metodologias ativas para o ensino de programação & Nenhum & Web, com endereço público no artigo \\
-    \hline
-    LearnSE AI & Estudos sobre inteligência artificial generativa no ensino de Engenharia de Software & Nenhum; áreas do SWEBOK & Web, com endereço público no artigo \\
-    \hline
-    SELI & Cursos acessíveis criados pelo professor & Nenhum & Web \\
-    \hline
-    Ferramenta de autoria de currículo & Currículo criado pelo professor, representado como grafo & Nenhum & Web, sem endereço público \\
-    \hline
-    TrilhEdu & Trilhas de aprendizagem de um curso de graduação, desenhadas como grafos & Nenhum & Web, sem endereço público no artigo \\
-    \hline
-    \textbf{EduGraph} & A estrutura da BNCC como grafo interativo, fórum de professores, ontologias para baixar e planejamento de aulas em arquiteturas pedagógicas & Anos, áreas, componentes, unidades temáticas, objetos de conhecimento e habilidades, como nós ligados entre si & Web, em endereço público no servidor da Universidade Federal do Espírito Santo (UFES), em implantação \\
-    \hline
-\end{longtable}}
-
-Pela Seção~\ref{sec-referencial-softwares} e pela Tabela~\ref{tab:comparacao-ferramentas}, observa-se que as ferramentas voltadas à BNCC se limitam ao documento em PDF, como o portal oficial, ou organizam o conteúdo em listas, tabelas, filtros, menus e formulários. Nelas, a BNCC aparece como atributo dos materiais, na forma de códigos de habilidades, como critério de organização, como os eixos da BNCC Computação e os campos de experiência da Educação Infantil, ou como base para gerar planos de aula, como no gerador de planos de aula e no SCIENCE; em nenhuma delas o professor explora visualmente as relações entre os elementos do currículo. A representação como grafo aparece apenas na ferramenta de autoria e no TrilhEdu, voltados a currículos e conteúdos criados pelo professor ou pela instituição e sem vínculo com a BNCC. Quanto à acessibilidade, o portal da BNCC e o LogicLand CMS oferecem a tradução para Libras pelo VLibras, o LogicLand CMS também ajusta o contraste automaticamente e o ecossistema SELI ajuda o professor a produzir cursos acessíveis; no ColEdu e na ADA Blocks, a acessibilidade ficou fora do escopo ou foi apontada como limitação, e nenhum dos estudos descreve paletas para os tipos de daltonismo ou formas que substituam as cores. Quanto às tecnologias, dos 17 softwares cujos estudos informam as tecnologias usadas, seis --- o gerador de planos de aula, o TrilhEdu, o EXEMPLIFY-SEE, o IUPI!, o LogicLand CMS e o SCIENCE --- construíram a interface com o React, a tecnologia mais frequente entre eles, e um sétimo, o Be a Maker, usa o React Native, com o qual o mesmo código gera aplicativos para Android e iOS \cite[p.~133]{alves2020bemaker}.
-
-Logo, torna-se interessante desenvolver uma aplicação web que reúna, em um só lugar, diferentes formas de o professor trabalhar com a BNCC: a própria estrutura da BNCC como um grafo interativo, como na ferramenta de autoria e no TrilhEdu, com uma busca guiada pelo ano, pela área e pelo componente curricular; um fórum de conversa entre professores; as ontologias que descrevem a BNCC, para baixar e reutilizar; e o planejamento das aulas em arquiteturas pedagógicas --- tudo com recursos de acessibilidade voltados também à visualização, como paletas para os tipos de daltonismo, e em endereço público na web. Esse é o propósito do EduGraph, apresentado no Capítulo~\ref{sec-edugraph}. Em vez de materiais prontos para a sala de aula, como os planos de aula de parte das ferramentas estudadas, o EduGraph oferece ao professor os meios para planejar as próprias aulas a partir da BNCC e trocar experiências com outros professores.
-
-
-%%% Início de seção. %%%
 \section{Tecnologias Utilizadas}
 \label{sec-referencial-tecnologias}
 
 Esta seção apresenta as tecnologias usadas para construir a aplicação web do EduGraph, foco deste trabalho, sempre com um exemplo do próprio site, e, ao final, os serviços de apoio que lhe fornecem os dados. A Tabela~\ref{tab:tecnologias} resume as tecnologias e as versões utilizadas, e a forma como elas se articulam é descrita na Seção~\ref{sec-edugraph-arquitetura}.
 
-A interface do EduGraph foi construída com o React, uma biblioteca JavaScript de código aberto para criar interfaces de usuário. O React é também a tecnologia de interface mais frequente entre os softwares selecionados pelo mapeamento (Seção~\ref{sec-referencial-comparacao}): foi usado em seis deles, como o gerador de planos de aula de \citeonline{laranjeira2025gerador}, o TrilhEdu de \citeonline{almeida2024trilhedu} e o SCIENCE de \citeonline{fernandes2023science}. A ideia central do React é dividir a tela em componentes: peças reutilizáveis que reúnem a marcação, a aparência e o comportamento de uma parte da interface e que se encaixam umas nas outras até formar páginas inteiras. A página de grafos, por exemplo, é a soma de componentes como a barra de busca, o palco em que o grafo é desenhado, o painel com os detalhes do nó selecionado e a legenda dos tipos de nó, e o mesmo cabeçalho, com o menu e o botão de tema, é reaproveitado em todas as páginas do site. Cada componente é uma função JavaScript que devolve a sua parte da tela escrita em JSX, uma extensão do JavaScript que permite escrever, dentro do próprio código, uma marcação parecida com a do HTML (\textit{HyperText Markup Language}): o botão ``Ver no grafo'', por exemplo, aparece no código do componente da busca como um elemento \texttt{<button>}, como se faria em uma página HTML, e troca o seu texto para ``Buscando\ldots'' enquanto a consulta está em andamento.
+A interface do EduGraph foi construída com o React, uma biblioteca JavaScript de código aberto para criar interfaces de usuário. A mesma escolha aparece nos softwares da Seção~\ref{sec-referencial-softwares-interfaces}: o gerador de planos de aula de \citeonline{laranjeira2025gerador} e o TrilhEdu de \citeonline{almeida2024trilhedu} usam o React na interface, e o Be a Maker de \citeonline{alves2020bemaker}, o React Native. A ideia central do React é dividir a tela em componentes: peças reutilizáveis que reúnem a marcação, a aparência e o comportamento de uma parte da interface e que se encaixam umas nas outras até formar páginas inteiras. A página de grafos, por exemplo, é a soma de componentes como a barra de busca, o palco em que o grafo é desenhado, o painel com os detalhes do nó selecionado e a legenda dos tipos de nó, e o mesmo cabeçalho, com o menu e o botão de tema, é reaproveitado em todas as páginas do site. Cada componente é uma função JavaScript que devolve a sua parte da tela escrita em JSX, uma extensão do JavaScript que permite escrever, dentro do próprio código, uma marcação parecida com a do HTML (\textit{HyperText Markup Language}): o botão ``Ver no grafo'', por exemplo, aparece no código do componente da busca como um elemento \texttt{<button>}, como se faria em uma página HTML, e troca o seu texto para ``Buscando\ldots'' enquanto a consulta está em andamento.
 
 Com o React, o programador não altera a página passo a passo: ele descreve como a tela deve ficar em cada situação, e a biblioteca se encarrega de atualizá-la quando a situação muda. Essa situação fica guardada no estado do componente, criado com o \textit{hook} \texttt{useState}, que mantém um valor entre um desenho e outro da tela e oferece uma função para alterá-lo; quando o valor muda, o React desenha o componente de novo. Na página de grafos, por exemplo, a paleta de cores é um estado: quando o professor escolhe a opção Protanopia, o valor passa de ``padrão'' para ``protanopia'', e a página reage sozinha, marcando a nova opção no menu e passando a desenhar o grafo com as novas cores. Do mesmo modo, um estado guarda a etapa da consulta, e a tela passa por conta própria de ``consultando'' para o grafo ou para a mensagem de erro.
 
