@@ -115,9 +115,21 @@ AND
 **Ajuste do protocolo antes da execução final:** o CE2 passou a ter um limite objetivo (menos de cinco páginas),
 lido no campo de páginas de cada resultado.
 
-## 3. Execução final
+## 3. Execução final (03/12/2026)
 
-(preenchido na etapa seguinte)
+- **Quando e como:** em 03/12/2026, das 16:40:52 às 17:09:30, com o `busca.py` e a string final da Seção 2,
+  no período de 2018 a 2026.
+- **SOL:** a string foi executada nos 188 anais do sitemap do portal (os 190 caminhos, menos `anais` e
+  `indice`, que são páginas do portal). Devolveu **452 resultados**, em 64 anais. Os que mais devolveram foram
+  o SBIE (72), o WIE (37), o WEI (30), o SBCEB (27), os trabalhos estendidos do CBIE (25), o EduComp (21), o
+  SBRLARS (19) e os trabalhos estendidos do SBGames (19).
+- **RENOTE:** **35 resultados**. A leitura das páginas de resultado da RENOTE foi refeita às 17:10, porque a
+  revista marca o título com outra etiqueta e a primeira leitura não guardou o título nem o endereço. O total
+  foi o mesmo.
+- **Total:** **487 resultados**, com 487 endereços distintos, sem duplicados entre as duas fontes.
+- **Estudos de controle:** os quatro voltaram.
+- **Arquivo:** `resultados.csv`, com uma linha por resultado. A data de publicação dos resultados do SOL foi
+  lida depois, na página de cada artigo, junto com o resumo e as palavras-chave (`resultados_com_resumo.csv`).
 
 ## 4. Busca complementar na web (03/12/2026)
 
@@ -148,3 +160,51 @@ BNCC aplicativo OR plataforma OR site OR ferramenta professores Computação tra
 14. https://sol.sbc.org.br/index.php/sbie/article/download/31389/31192
 15. https://www.inf.ufpr.br/bcc/tcc/2021/2021%20Desenvolvimento%20e%20Avaliação%20da%20Plataforma%20TAEP4.0.pdf
 16. https://repository.ufrpe.br/bitstream/123456789/5502/1/tcc_alanjosepavaomarinho.pdf
+
+**Decisões** (detalhadas em `triagem.csv`, linhas W01 a W16, na ordem da lista acima):
+- **Incluídos (2):** W01, o BNCC+ (UFPA), e W09, o REFCOM (UFPB).
+- **Duplicados (6):** W03, W04 e W07 são cópias de outros resultados da própria busca; W10, W12 e W14 são os
+  resultados 110, 309 e 227 da busca no SOL.
+- **Sem texto completo (2):** W11 (o endereço devolve "Page not found") e W16 (o repositório da UFRPE não
+  respondeu nas tentativas das 16h50 às 23h04 de 03/12/2026).
+- **Publicação curta (1):** W06, de uma página.
+- **Fora do CI2 (5):** W02, W05, W08, W13 e W15.
+
+## 5. Triagem e seleção (03/12/2026)
+
+**Etapas e números:**
+
+| Etapa | Excluídos | Restam |
+|---|---|---|
+| Resultados das bases (SOL 452, RENOTE 35) | — | 487 |
+| Número de páginas (CE2: menos de cinco) | 57 | 430 |
+| Título | 352 | 78 |
+| Resumo | 45 | 33 |
+| Texto completo | 9 | 24 |
+| Busca complementar (16 resultados) | 14 | 2 |
+| **Selecionados** | | **26** |
+
+**Como os critérios foram aplicados:**
+- **Número de páginas:** lido no campo de páginas de cada resultado. Em 19 resultados ele não pôde ser lido
+  automaticamente: 12 não têm o campo, e todos saíram na leitura do título; 7 usam outro traço entre as
+  páginas e têm de 8 a 15 páginas.
+- **CI1:** o estudo precisa apresentar um site, uma plataforma, um sistema ou um aplicativo, desenvolvido ou
+  analisado pelos autores. Saíram as propostas de software ainda não desenvolvido, os estudos que usam
+  assistentes de inteligência artificial de uso geral sem desenvolver um software e os materiais que não são
+  software.
+- **CI2:** entraram os softwares que apoiam o professor a consultar recursos, práticas e atividades, a
+  organizar conteúdos (inclusive as ferramentas de autoria em que o professor monta um curso ou uma trilha de
+  aprendizagem) e a planejar aulas. Saíram os de avaliação (geração de questões e diagnóstico), os de gestão de
+  cursos, os que ensinam um conteúdo específico e os que recomendam materiais ao estudante automaticamente.
+- **CE5:** saíram os jogos, os tutores e os ambientes de prática voltados só ao estudante.
+- **CE1 no texto completo:** cinco estudos têm o texto completo apenas em bibliotecas de acesso restrito e não
+  foram obtidos em 03/12/2026: os resultados 287, 288, 289 e 291 (SBR/LARS, no IEEE Xplore) e 368 (WebMedia,
+  na ACM Digital Library).
+
+**Selecionados (26):** os 24 estudos das bases (entre eles os quatro de controle) e os dois da busca
+complementar, com o software, a decisão e o motivo em `triagem.csv`. Os dois estudos sobre o EXEMPLIFY-SEE
+(resultados 162 e 167) tratam do mesmo software.
+
+**Arquivo `triagem.csv`:** uma linha por resultado das bases (id, fonte, evento, ano, título, autores, páginas e
+endereço) e por resultado da busca complementar (W01 a W16), com a etapa em que foi decidido, a decisão, o
+critério e o motivo.
