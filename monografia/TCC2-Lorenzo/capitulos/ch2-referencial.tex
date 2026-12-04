@@ -6,7 +6,74 @@
 \label{sec-referencial}
 
 
-Este capítulo reúne os fundamentos teóricos do trabalho e as tecnologias empregadas em seu desenvolvimento. A Seção~\ref{sec-referencial-mapeamento} apresenta o mapeamento sistemático da literatura, e a Seção~\ref{sec-referencial-softwares}, os softwares encontrados nele e o portal oficial da BNCC, comparados ao EduGraph na Seção~\ref{sec-referencial-comparacao}. A Seção~\ref{sec-referencial-bncc} apresenta a estrutura da BNCC e da BNCC Computação, e a Seção~\ref{sec-referencial-pc}, o Pensamento Computacional. A Seção~\ref{sec-referencial-delimitacao} delimita o conceito de repositório de conhecimento adotado. Por fim, a Seção~\ref{sec-referencial-tecnologias} descreve as tecnologias utilizadas, com foco nas da aplicação web.
+Este capítulo reúne os fundamentos teóricos do trabalho e as tecnologias empregadas em seu desenvolvimento. A Seção~\ref{sec-referencial-bncc} apresenta a estrutura da BNCC e da BNCC Computação, e a Seção~\ref{sec-referencial-pc}, o Pensamento Computacional. A Seção~\ref{sec-referencial-mapeamento} apresenta o mapeamento sistemático da literatura, e a Seção~\ref{sec-referencial-softwares}, os softwares encontrados nele e o portal oficial da BNCC, comparados ao EduGraph na Seção~\ref{sec-referencial-comparacao}. A Seção~\ref{sec-referencial-delimitacao} delimita o conceito de repositório de conhecimento adotado. Por fim, a Seção~\ref{sec-referencial-tecnologias} descreve as tecnologias utilizadas, com foco nas da aplicação web.
+
+
+%%% Início de seção. %%%
+\section{A BNCC e a BNCC Computação}
+\label{sec-referencial-bncc}
+
+A BNCC é um ``documento de caráter normativo que define o conjunto orgânico e progressivo de aprendizagens essenciais que todos os alunos devem desenvolver ao longo das etapas e modalidades da Educação Básica'' \cite[p.~7]{brasil2018bncc}. O documento abrange a Educação Infantil, o Ensino Fundamental e o Ensino Médio e constitui referência nacional para a formulação dos currículos dos sistemas e das redes de ensino e das propostas pedagógicas das escolas \cite[p.~8--9]{brasil2018bncc}. As aprendizagens essenciais devem concorrer para o desenvolvimento de dez competências gerais, entendida a competência como ``a mobilização de conhecimentos (conceitos e procedimentos), habilidades (práticas, cognitivas e socioemocionais), atitudes e valores para resolver demandas complexas da vida cotidiana, do pleno exercício da cidadania e do mundo do trabalho'' \cite[p.~8]{brasil2018bncc}.
+
+No Ensino Fundamental, a BNCC organiza-se em cinco áreas do conhecimento --- Linguagens, Matemática, Ciências da Natureza, Ciências Humanas e Ensino Religioso ---, que reúnem os componentes curriculares \cite[p.~27]{brasil2018bncc}. Cada componente apresenta um conjunto de habilidades, que expressam as aprendizagens essenciais a serem asseguradas aos alunos. As habilidades relacionam-se a objetos de conhecimento, isto é, a conteúdos, conceitos e processos, e estes, por sua vez, organizam-se em unidades temáticas \cite[p.~28--29]{brasil2018bncc}. Uma unidade temática contempla uma gama maior ou menor de objetos de conhecimento, e cada objeto relaciona-se a um número variável de habilidades \cite[p.~29]{brasil2018bncc}. Esse encadeamento --- área do conhecimento, componente curricular, unidade temática, objeto de conhecimento e habilidade --- é a estrutura reproduzida no modelo do grafo.
+
+Cada habilidade é identificada por um código alfanumérico \cite[p.~30]{brasil2018bncc}, cuja composição é apresentada na Tabela~\ref{tab:codigo-habilidade}, tomando-se como exemplo o código \texttt{EF01CI05}. Duas ressalvas do documento são relevantes para este trabalho: a numeração sequencial não representa uma ordem ou hierarquia esperada das aprendizagens, e a organização das habilidades em objetos de conhecimento e unidades temáticas expressa ``um arranjo possível (dentre outros)'', que não deve ser tomado como modelo obrigatório para o desenho dos currículos \cite[p.~31]{brasil2018bncc}. Ambas se estendem ao grafo, que reproduz esse arranjo.
+
+\begin{table}[h]
+    \centering
+    \caption{Composição do código das habilidades do Ensino Fundamental}
+    \label{tab:codigo-habilidade}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{4.2cm}|p{6cm}|p{4.2cm}|}
+        \hline
+        \textbf{Parte do código} & \textbf{O que indica} & \textbf{No código \texttt{EF01CI05}} \\
+        \hline
+        Primeiro par de letras & Etapa de ensino & \texttt{EF}: Ensino Fundamental \\
+        \hline
+        Primeiro par de números & Ano ou bloco de anos & \texttt{01}: 1º ano \\
+        \hline
+        Segundo par de letras & Componente curricular & \texttt{CI}: Ciências \\
+        \hline
+        Último par de números & Posição na numeração sequencial do ano ou do bloco de anos & \texttt{05}: quinta habilidade \\
+        \hline
+    \end{tabular}
+\end{table}
+
+A Computação já era tratada na BNCC de 2018, que tematiza três dimensões da computação e das tecnologias digitais \cite[p.~473--474]{brasil2018bncc}: o pensamento computacional, discutido na Seção~\ref{sec-referencial-pc}; o mundo digital, que envolve as formas de processar, transmitir e distribuir a informação de maneira segura e confiável; e a cultura digital, voltada a uma participação mais consciente e democrática por meio das tecnologias digitais. No Ensino Fundamental, contudo, essas dimensões foram contempladas nas competências e habilidades dos diferentes componentes \cite[p.~474]{brasil2018bncc}, sem habilidades próprias, uma vez que a Computação não figura entre os componentes curriculares da etapa \cite[p.~27]{brasil2018bncc}.
+
+O conjunto próprio de habilidades veio com a Resolução CNE/CEB nº 1, de 4 de outubro de 2022, que define normas sobre Computação na Educação Básica, em complemento à BNCC (art.~1º). A Resolução determina que o desenvolvimento e a formulação dos currículos considerem as tabelas de competências e habilidades anexas (art.~1º, §~2º), atribui aos Estados, aos Municípios e ao Distrito Federal a definição dos parâmetros e das abordagens pedagógicas de implementação (art.~2º) e prevê que o Ministério da Educação (MEC), em conjunto com esses entes, defina política para a formação docente, o apoio ao desenvolvimento de currículos e o apoio ao desenvolvimento de recursos didáticos compatíveis com as tabelas (art.~4º) \cite{brasil2022computacao}.
+
+As tabelas constam do documento anexo ao Parecer CNE/CEB nº 2/2022 \cite{brasil2022complemento} e cobrem as três etapas da Educação Básica. No Ensino Fundamental, há sete competências e um conjunto de habilidades para cada ano, além de habilidades por etapa (do 1º ao 5º e do 6º ao 9º ano). Cada habilidade vincula-se a um objeto de conhecimento e a um dos três eixos --- Pensamento Computacional, Mundo Digital e Cultura Digital --- e vem acompanhada de explicação e de exemplos. Os códigos seguem a composição da Tabela~\ref{tab:codigo-habilidade}, com o par \texttt{CO} na posição do componente curricular: \texttt{EF01CO01}, por exemplo, identifica a primeira habilidade de Computação do 1º ano, ``Organizar objetos físicos ou digitais considerando diferentes características para esta organização, explicitando semelhanças (padrões) e diferenças'' \cite[p.~12]{brasil2022complemento}. A organização das tabelas é, portanto, análoga à dos demais componentes, com o eixo no lugar da unidade temática.
+
+
+%%% Início de seção. %%%
+\section{Pensamento Computacional}
+\label{sec-referencial-pc}
+
+A popularização do termo Pensamento Computacional é atribuída ao artigo de \citeonline{wing2006}, como registram \citeonline[p.~562]{boeres2024}. Para a autora, trata-se de uma habilidade fundamental para todos, e não apenas para cientistas da computação, a ser acrescentada à leitura, à escrita e à aritmética na formação de toda criança; envolve a resolução de problemas, o projeto de sistemas e a compreensão do comportamento humano com base nos conceitos fundamentais da ciência da computação \cite[p.~33]{wing2006}. Nessa acepção, pensar computacionalmente significa conceituar, e não programar, e constitui um modo pelo qual as pessoas, e não os computadores, resolvem problemas \cite[p.~35]{wing2006}.
+
+No contexto brasileiro, \citeonline{brackmann2017} propõe, a partir da fusão de diversas fontes, a seguinte definição:
+
+\begin{citacao}
+O Pensamento Computacional é uma distinta capacidade criativa, crítica e estratégica humana de saber utilizar os fundamentos da Computação, nas mais diversas áreas do conhecimento, com a finalidade de identificar e resolver problemas, de maneira individual ou colaborativa, através de passos claros, de tal forma que uma pessoa ou uma máquina possam executá-los eficazmente \cite[p.~29]{brackmann2017}.
+\end{citacao}
+
+\noindent A BNCC, por sua vez, afirma que o pensamento computacional ``envolve as capacidades de compreender, analisar, definir, modelar, resolver, comparar e automatizar problemas e suas soluções, de forma metódica e sistemática, por meio do desenvolvimento de algoritmos'' \cite[p.~474]{brasil2018bncc}. As três formulações tratam o PC como um modo de resolver problemas fundamentado na Computação, e as de \citeonline{wing2006} e \citeonline{brackmann2017} ressaltam que os processos envolvidos podem ser executados por uma pessoa ou por uma máquina. Por essa razão, o PC pode ser desenvolvido também por meio da Computação Desplugada, que dispensa o uso de computadores e recorre, por exemplo, a movimentos, cartões, desenhos e enigmas \cite[p.~50]{brackmann2017}.
+
+Segundo \citeonline[p.~33]{brackmann2017}, o PC apoia-se em quatro pilares, interdependentes e voltados à resolução de problemas:
+
+\begin{itemize}
+    \item \textbf{decomposição}: identificar um problema complexo e dividi-lo em partes menores e mais fáceis de gerenciar;
+    \item \textbf{reconhecimento de padrões}: analisar cada uma dessas partes em busca de problemas parecidos, já solucionados anteriormente;
+    \item \textbf{abstração}: concentrar-se apenas nos detalhes importantes, ignorando as informações irrelevantes;
+    \item \textbf{algoritmos}: criar passos ou regras simples para resolver cada um dos subproblemas encontrados.
+\end{itemize}
+
+\noindent Os mesmos pilares são adotados por \citeonline[p.~565]{boeres2024}, na análise da formação docente, e por \citeonline[p.~1752]{osorio2025}, no mapeamento entre o PC e as habilidades da BNCC.
+
+Nos documentos curriculares, o PC aparece de duas formas. Na BNCC de 2018, as menções no Ensino Fundamental concentram-se na área de Matemática: os processos de resolução de problemas, de investigação, de desenvolvimento de projetos e de modelagem são considerados potencialmente ricos para o seu desenvolvimento \cite[p.~266]{brasil2018bncc}, e ressaltam-se a importância dos algoritmos e de seus fluxogramas e a identificação de padrões para estabelecer generalizações \cite[p.~271]{brasil2018bncc}. Na BNCC Computação, o PC constitui um eixo próprio, e os pilares manifestam-se nas habilidades desde os anos iniciais: no 1º ano, a identificação de semelhanças, ou padrões, na organização de objetos (\texttt{EF01CO01}) e a criação de sequências de passos, associadas à palavra ``Algoritmos'' (\texttt{EF01CO03}); no 2º ano, a identificação de atributos essenciais, própria da abstração, na modelagem de objetos (\texttt{EF02CO01}); no 3º ano, a decomposição de problemas complexos (\texttt{EF03CO03}) \cite[p.~12, 16, 18]{brasil2022complemento}.
+
+Assim, para desenvolver o PC de forma transversal, o professor precisa reconhecer, na estrutura da BNCC do próprio componente, os conteúdos que servem de ponto de partida para os pilares, como os algoritmos e a identificação de padrões na Matemática, e planejar as aulas a partir deles. O EduGraph, apresentado no Capítulo~\ref{sec-edugraph}, reúne recursos para esse percurso: explorar a estrutura da BNCC, planejar as aulas e trocar experiências com outros professores.
 
 
 %%% Início de seção. %%%
@@ -87,7 +154,7 @@ A string de busca foi construída com base no PICOC (\textit{Population, Interve
 \end{verbatim}
 }
 
-A escolha priorizou as fontes nacionais SOL e RENOTE, dado que o foco do mapeamento é o contexto educacional brasileiro. A string foi adaptada à sintaxe específica de cada base mantendo a equivalência semântica entre as versões.
+A escolha priorizou as fontes nacionais SOL e RENOTE, dado que o foco do mapeamento é o contexto educacional brasileiro. A string foi adaptada, quando necessário, à forma de busca de cada base de consulta.
 
 
 %%% Início de seção. %%%
@@ -213,73 +280,6 @@ Logo, torna-se interessante desenvolver uma aplicação web que reúna, em um s�
 
 
 %%% Início de seção. %%%
-\section{A BNCC e a BNCC Computação}
-\label{sec-referencial-bncc}
-
-A BNCC é um ``documento de caráter normativo que define o conjunto orgânico e progressivo de aprendizagens essenciais que todos os alunos devem desenvolver ao longo das etapas e modalidades da Educação Básica'' \cite[p.~7]{brasil2018bncc}. O documento abrange a Educação Infantil, o Ensino Fundamental e o Ensino Médio e constitui referência nacional para a formulação dos currículos dos sistemas e das redes de ensino e das propostas pedagógicas das escolas \cite[p.~8--9]{brasil2018bncc}. As aprendizagens essenciais devem concorrer para o desenvolvimento de dez competências gerais, entendida a competência como ``a mobilização de conhecimentos (conceitos e procedimentos), habilidades (práticas, cognitivas e socioemocionais), atitudes e valores para resolver demandas complexas da vida cotidiana, do pleno exercício da cidadania e do mundo do trabalho'' \cite[p.~8]{brasil2018bncc}.
-
-No Ensino Fundamental, a BNCC organiza-se em cinco áreas do conhecimento --- Linguagens, Matemática, Ciências da Natureza, Ciências Humanas e Ensino Religioso ---, que reúnem os componentes curriculares \cite[p.~27]{brasil2018bncc}. Cada componente apresenta um conjunto de habilidades, que expressam as aprendizagens essenciais a serem asseguradas aos alunos. As habilidades relacionam-se a objetos de conhecimento, isto é, a conteúdos, conceitos e processos, e estes, por sua vez, organizam-se em unidades temáticas \cite[p.~28--29]{brasil2018bncc}. Uma unidade temática contempla uma gama maior ou menor de objetos de conhecimento, e cada objeto relaciona-se a um número variável de habilidades \cite[p.~29]{brasil2018bncc}. Esse encadeamento --- área do conhecimento, componente curricular, unidade temática, objeto de conhecimento e habilidade --- é a estrutura reproduzida no modelo do grafo.
-
-Cada habilidade é identificada por um código alfanumérico \cite[p.~30]{brasil2018bncc}, cuja composição é apresentada na Tabela~\ref{tab:codigo-habilidade}, tomando-se como exemplo o código \texttt{EF01CI05}. Duas ressalvas do documento são relevantes para este trabalho: a numeração sequencial não representa uma ordem ou hierarquia esperada das aprendizagens, e a organização das habilidades em objetos de conhecimento e unidades temáticas expressa ``um arranjo possível (dentre outros)'', que não deve ser tomado como modelo obrigatório para o desenho dos currículos \cite[p.~31]{brasil2018bncc}. Ambas se estendem ao grafo, que reproduz esse arranjo.
-
-\begin{table}[h]
-    \centering
-    \caption{Composição do código das habilidades do Ensino Fundamental}
-    \label{tab:codigo-habilidade}
-    \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{|p{4.2cm}|p{6cm}|p{4.2cm}|}
-        \hline
-        \textbf{Parte do código} & \textbf{O que indica} & \textbf{No código \texttt{EF01CI05}} \\
-        \hline
-        Primeiro par de letras & Etapa de ensino & \texttt{EF}: Ensino Fundamental \\
-        \hline
-        Primeiro par de números & Ano ou bloco de anos & \texttt{01}: 1º ano \\
-        \hline
-        Segundo par de letras & Componente curricular & \texttt{CI}: Ciências \\
-        \hline
-        Último par de números & Posição na numeração sequencial do ano ou do bloco de anos & \texttt{05}: quinta habilidade \\
-        \hline
-    \end{tabular}
-\end{table}
-
-A Computação já era tratada na BNCC de 2018, que tematiza três dimensões da computação e das tecnologias digitais \cite[p.~473--474]{brasil2018bncc}: o pensamento computacional, discutido na Seção~\ref{sec-referencial-pc}; o mundo digital, que envolve as formas de processar, transmitir e distribuir a informação de maneira segura e confiável; e a cultura digital, voltada a uma participação mais consciente e democrática por meio das tecnologias digitais. No Ensino Fundamental, contudo, essas dimensões foram contempladas nas competências e habilidades dos diferentes componentes \cite[p.~474]{brasil2018bncc}, sem habilidades próprias, uma vez que a Computação não figura entre os componentes curriculares da etapa \cite[p.~27]{brasil2018bncc}.
-
-O conjunto próprio de habilidades veio com a Resolução CNE/CEB nº 1, de 4 de outubro de 2022, que define normas sobre Computação na Educação Básica, em complemento à BNCC (art.~1º). A Resolução determina que o desenvolvimento e a formulação dos currículos considerem as tabelas de competências e habilidades anexas (art.~1º, §~2º), atribui aos Estados, aos Municípios e ao Distrito Federal a definição dos parâmetros e das abordagens pedagógicas de implementação (art.~2º) e prevê que o Ministério da Educação (MEC), em conjunto com esses entes, defina política para a formação docente, o apoio ao desenvolvimento de currículos e o apoio ao desenvolvimento de recursos didáticos compatíveis com as tabelas (art.~4º) \cite{brasil2022computacao}.
-
-As tabelas constam do documento anexo ao Parecer CNE/CEB nº 2/2022 \cite{brasil2022complemento} e cobrem as três etapas da Educação Básica. No Ensino Fundamental, há sete competências e um conjunto de habilidades para cada ano, além de habilidades por etapa (do 1º ao 5º e do 6º ao 9º ano). Cada habilidade vincula-se a um objeto de conhecimento e a um dos três eixos --- Pensamento Computacional, Mundo Digital e Cultura Digital --- e vem acompanhada de explicação e de exemplos. Os códigos seguem a composição da Tabela~\ref{tab:codigo-habilidade}, com o par \texttt{CO} na posição do componente curricular: \texttt{EF01CO01}, por exemplo, identifica a primeira habilidade de Computação do 1º ano, ``Organizar objetos físicos ou digitais considerando diferentes características para esta organização, explicitando semelhanças (padrões) e diferenças'' \cite[p.~12]{brasil2022complemento}. A organização das tabelas é, portanto, análoga à dos demais componentes, com o eixo no lugar da unidade temática.
-
-
-%%% Início de seção. %%%
-\section{Pensamento Computacional}
-\label{sec-referencial-pc}
-
-A popularização do termo Pensamento Computacional é atribuída ao artigo de \citeonline{wing2006}, como registram \citeonline[p.~562]{boeres2024}. Para a autora, trata-se de uma habilidade fundamental para todos, e não apenas para cientistas da computação, a ser acrescentada à leitura, à escrita e à aritmética na formação de toda criança; envolve a resolução de problemas, o projeto de sistemas e a compreensão do comportamento humano com base nos conceitos fundamentais da ciência da computação \cite[p.~33]{wing2006}. Nessa acepção, pensar computacionalmente significa conceituar, e não programar, e constitui um modo pelo qual as pessoas, e não os computadores, resolvem problemas \cite[p.~35]{wing2006}.
-
-No contexto brasileiro, \citeonline{brackmann2017} propõe, a partir da fusão de diversas fontes, a seguinte definição:
-
-\begin{citacao}
-O Pensamento Computacional é uma distinta capacidade criativa, crítica e estratégica humana de saber utilizar os fundamentos da Computação, nas mais diversas áreas do conhecimento, com a finalidade de identificar e resolver problemas, de maneira individual ou colaborativa, através de passos claros, de tal forma que uma pessoa ou uma máquina possam executá-los eficazmente \cite[p.~29]{brackmann2017}.
-\end{citacao}
-
-\noindent A BNCC, por sua vez, afirma que o pensamento computacional ``envolve as capacidades de compreender, analisar, definir, modelar, resolver, comparar e automatizar problemas e suas soluções, de forma metódica e sistemática, por meio do desenvolvimento de algoritmos'' \cite[p.~474]{brasil2018bncc}. As três formulações tratam o PC como um modo de resolver problemas fundamentado na Computação, e as de \citeonline{wing2006} e \citeonline{brackmann2017} ressaltam que os processos envolvidos podem ser executados por uma pessoa ou por uma máquina. Por essa razão, o PC pode ser desenvolvido também por meio da Computação Desplugada, que dispensa o uso de computadores e recorre, por exemplo, a movimentos, cartões, desenhos e enigmas \cite[p.~50]{brackmann2017}.
-
-Segundo \citeonline[p.~33]{brackmann2017}, o PC apoia-se em quatro pilares, interdependentes e voltados à resolução de problemas:
-
-\begin{itemize}
-    \item \textbf{decomposição}: identificar um problema complexo e dividi-lo em partes menores e mais fáceis de gerenciar;
-    \item \textbf{reconhecimento de padrões}: analisar cada uma dessas partes em busca de problemas parecidos, já solucionados anteriormente;
-    \item \textbf{abstração}: concentrar-se apenas nos detalhes importantes, ignorando as informações irrelevantes;
-    \item \textbf{algoritmos}: criar passos ou regras simples para resolver cada um dos subproblemas encontrados.
-\end{itemize}
-
-\noindent Os mesmos pilares são adotados por \citeonline[p.~565]{boeres2024}, na análise da formação docente, e por \citeonline[p.~1752]{osorio2025}, no mapeamento entre o PC e as habilidades da BNCC.
-
-Nos documentos curriculares, o PC aparece de duas formas. Na BNCC de 2018, as menções no Ensino Fundamental concentram-se na área de Matemática: os processos de resolução de problemas, de investigação, de desenvolvimento de projetos e de modelagem são considerados potencialmente ricos para o seu desenvolvimento \cite[p.~266]{brasil2018bncc}, e ressaltam-se a importância dos algoritmos e de seus fluxogramas e a identificação de padrões para estabelecer generalizações \cite[p.~271]{brasil2018bncc}. Na BNCC Computação, o PC constitui um eixo próprio, e os pilares manifestam-se nas habilidades desde os anos iniciais: no 1º ano, a identificação de semelhanças, ou padrões, na organização de objetos (\texttt{EF01CO01}) e a criação de sequências de passos, associadas à palavra ``Algoritmos'' (\texttt{EF01CO03}); no 2º ano, a identificação de atributos essenciais, própria da abstração, na modelagem de objetos (\texttt{EF02CO01}); no 3º ano, a decomposição de problemas complexos (\texttt{EF03CO03}) \cite[p.~12, 16, 18]{brasil2022complemento}.
-
-Assim, para desenvolver o PC de forma transversal, o professor precisa reconhecer, na estrutura da BNCC do próprio componente, os conteúdos que servem de ponto de partida para os pilares, como os algoritmos e a identificação de padrões na Matemática, e planejar as aulas a partir deles. O EduGraph, apresentado no Capítulo~\ref{sec-edugraph}, reúne recursos para esse percurso: explorar a estrutura da BNCC, planejar as aulas e trocar experiências com outros professores.
-
-
-%%% Início de seção. %%%
 \section{Delimitação Conceitual: Repositório de Conhecimento}
 \label{sec-referencial-delimitacao}
 
@@ -290,6 +290,7 @@ Desse conceito distinguem-se outras designações. Um \textit{site} (ou \textit{
 Por fim, um \textit{sistema web} é um software hospedado em servidor e acessado pelo navegador, geralmente restrito a usuários cadastrados \cite{sommerville2011}, e uma \textit{aplicação web} (\textit{webapp}) integra interface de usuário (\textit{front-end}) e lógica de servidor (\textit{back-end}), abrangendo desde sites completos até aplicações especializadas \cite{pressman2011}.
 
 Diante dessas distinções, este trabalho adota o termo \textit{repositório de conhecimento} para o sistema como um todo --- a aplicação web, a API que a atende e o grafo da BNCC armazenado no banco de dados ---, pois nenhuma das demais designações captura a natureza de acervo organizado e semanticamente explícito da solução. O termo \textit{aplicação web} é usado aqui em sentido mais restrito: designa apenas a interface executada no navegador, o \textit{front-end}, que constitui a contribuição deste trabalho. Por simplicidade, e por ser assim que o professor a vê no navegador, o texto também se refere a ela como o \textit{site} do EduGraph.
+
 
 %%% Início de seção. %%%
 \section{Tecnologias Utilizadas}
